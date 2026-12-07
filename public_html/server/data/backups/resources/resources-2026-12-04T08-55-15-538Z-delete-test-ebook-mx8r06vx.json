@@ -1,0 +1,189 @@
+[
+  {
+    "id": "res-test-a85dc2",
+    "slug": "test",
+    "status": "published",
+    "featured": false,
+    "showOnListing": true,
+    "title": "test",
+    "shortTagline": "its a test resource",
+    "shortDescription": "test resouce is here",
+    "fullDescription": "test resouce is here test resouce is here test resouce is here test resouce is here test resouce is here test resouce is here test resouce is here test resouce is here test resouce is here test resouce is here test resouce is here",
+    "category": "Inner Transformation",
+    "resourceType": "eBook",
+    "coverImage": "/assets/Logo/raagesh-ambattu.png",
+    "author": "Raagesh Ambattu",
+    "landingContent": {
+      "mainHeading": "test resouce is here",
+      "subheading": "test resouce is here test resouce is here",
+      "introduction": "test resouce is here test resouce is here test resouce is here test resouce is here test resouce is here test resouce is here test resouce is here test resouce is here test resouce is here",
+      "aboutHeading": "About the Resourtest resouce is here ce",
+      "aboutContent": "test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;test resouce is here&nbsp;",
+      "benefitsHeading": "Key Benefits & Takeaways",
+      "benefitsDescription": "test resouce is here test resouce is here test resouce is here test resouce is here test resouce is here",
+      "benefitsList": [
+        {
+          "number": "01",
+          "title": "Benefit 1",
+          "description": "Benefit Benefit Benefit Benefit Benefit Benefit 1111"
+        },
+        {
+          "number": "02",
+          "title": "Benefit 2",
+          "description": "Benefit 2Benefit 2Benefit 2Benefit 2Benefit 2Benefit 2Benefit 2Benefit 2Benefit 2"
+        },
+        {
+          "number": "03",
+          "title": "Benefit 3",
+          "description": "Benefit 2Benefit 2Benefit 2Benefit 2Benefit 2Benefit 2"
+        }
+      ],
+      "bottomCtaHeading": "for your healing",
+      "bottomCtaDescription": "Benefit 2Benefit 2Benefit 2Benefit 2Benefit 2Benefit 2Benefit 2Benefit 2",
+      "ctaButtonText": "Download Now"
+    },
+    "downloadConfig": {
+      "storedFileName": "gst-hat-mx8n7c4g-47e1f2.pdf",
+      "fileName": "GST HAT.pdf",
+      "fileMime": "application/pdf",
+      "fileSizeBytes": 177793,
+      "downloadButtonText": "Download Now",
+      "thankYouHeading": "Thank You! Your Resource Is Ready",
+      "thankYouDescription": "thank yoy forthe vggvhgvh",
+      "thankYouButtonText": "Download Resource Now"
+    },
+    "leadForm": {
+      "heading": "Get Instant Free Access",
+      "description": "Enter your details below to unlock immediate download access.",
+      "submitButtonText": "Download Now",
+      "subNote": "100% Free Digital Download · Instant Access",
+      "fields": {
+        "name": {
+          "enabled": true,
+          "required": true,
+          "label": "Full Name",
+          "placeholder": "Enter your full name"
+        },
+        "email": {
+          "enabled": true,
+          "required": true,
+          "label": "Email Address",
+          "placeholder": "name@example.com"
+        },
+        "whatsapp": {
+          "enabled": true,
+          "required": true,
+          "label": "WhatsApp Number",
+          "placeholder": "WhatsApp number"
+        },
+        "location": {
+          "enabled": true,
+          "required": false,
+          "label": "Location / City",
+          "placeholder": "e.g., Kochi, Bengaluru, Dubai"
+        }
+      },
+      "customFields": [],
+      "targetSheet": "",
+      "webhookUrl": ""
+    },
+    "seo": {
+      "seoTitle": "test | Resources — Raagesh Ambattu",
+      "metaDescription": "test resouce is here",
+      "ogImage": "/assets/Logo/raagesh-ambattu.png"
+    },
+    "createdAt": "2026-12-04T07:09:22.345Z",
+    "updatedAt": "2026-12-04T07:09:22.345Z"
+  },
+  {
+    "id": "res-testebookmx8-bb894a",
+    "slug": "test-ebook-mx8r06vx",
+    "status": "unpublished",
+    "featured": false,
+    "showOnListing": true,
+    "title": "Subconscious Abundance Guide",
+    "shortTagline": "Practical inner clarity workbook",
+    "shortDescription": "A concise step-by-step PDF guide for clearing emotional and financial blocks calmly.",
+    "fullDescription": "Explore subconscious clarity practices crafted for daily integration.",
+    "category": "Abundance",
+    "resourceType": "eBook",
+    "coverImage": "/assets/Logo/raagesh-ambattu.png",
+    "author": "Raagesh Ambattu",
+    "landingContent": {
+      "mainHeading": "Subconscious Abundance Guide",
+      "subheading": "Transform daily clarity with structured reflection",
+      "introduction": "Download this structured eBook to practice subconscious alignment.",
+      "aboutHeading": "About This eBook",
+      "aboutContent": "<p>Learn foundational emotional clearing techniques.</p>",
+      "benefitsHeading": "What You Will Discover",
+      "benefitsDescription": "Three focused pillars inside this eBook.",
+      "benefitsList": [
+        {
+          "number": "01",
+          "title": "Clarity Mapping",
+          "description": "Spot recurring limiting beliefs."
+        },
+        {
+          "number": "02",
+          "title": "Emotional Reset",
+          "description": "Release daily stress calmly."
+        }
+      ],
+      "bottomCtaHeading": "Ready to Read Your Copy?",
+      "bottomCtaDescription": "Complete the quick form at the top to unlock instant PDF access.",
+      "ctaButtonText": "Download eBook Now"
+    },
+    "downloadConfig": {
+      "storedFileName": "clarity-guide-mx8r06vw-fb4316.pdf",
+      "fileName": "clarity-guide.pdf",
+      "fileMime": "application/pdf",
+      "fileSizeBytes": 77,
+      "downloadButtonText": "Download eBook Now",
+      "thankYouHeading": "Thank You! Your Guide Is Ready",
+      "thankYouDescription": "Click the button below to save your PDF.",
+      "thankYouButtonText": "Save PDF Now"
+    },
+    "leadForm": {
+      "heading": "Unlock Free eBook",
+      "description": "Enter your details below for immediate access.",
+      "submitButtonText": "Download Now",
+      "subNote": "100% Free Digital Download · Instant Access",
+      "fields": {
+        "name": {
+          "enabled": true,
+          "required": true,
+          "label": "Full Name",
+          "placeholder": "Enter your full name"
+        },
+        "email": {
+          "enabled": true,
+          "required": true,
+          "label": "Email Address",
+          "placeholder": "name@example.com"
+        },
+        "whatsapp": {
+          "enabled": true,
+          "required": true,
+          "label": "WhatsApp Number",
+          "placeholder": "WhatsApp number"
+        },
+        "location": {
+          "enabled": true,
+          "required": true,
+          "label": "City / Location",
+          "placeholder": "e.g., Kochi, Bengaluru, Dubai"
+        }
+      },
+      "customFields": [],
+      "targetSheet": "",
+      "webhookUrl": ""
+    },
+    "seo": {
+      "seoTitle": "Subconscious Abundance Guide | Resources — Raagesh Ambattu",
+      "metaDescription": "A concise step-by-step PDF guide for clearing emotional and financial blocks calmly.",
+      "ogImage": "/assets/Logo/raagesh-ambattu.png"
+    },
+    "createdAt": "2026-12-04T08:55:15.184Z",
+    "updatedAt": "2026-12-04T08:55:15.498Z"
+  }
+]

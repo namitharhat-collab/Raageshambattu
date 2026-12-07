@@ -1,0 +1,59 @@
+{
+  "byResource": {
+    "res-testebookmx8-213f67": {
+      "views": 1,
+      "submissions": 1,
+      "downloads": 1,
+      "updatedAt": "2026-12-04T06:52:26.629Z"
+    },
+    "res-testebookmx8-956975": {
+      "views": 1,
+      "submissions": 1,
+      "downloads": 1,
+      "updatedAt": "2026-12-04T06:53:00.982Z"
+    },
+    "res-testebookmx8-9ebd16": {
+      "views": 1,
+      "submissions": 1,
+      "downloads": 1,
+      "updatedAt": "2026-12-04T06:54:46.554Z"
+    },
+    "res-testebookmx8-35d24a": {
+      "views": 1,
+      "submissions": 1,
+      "downloads": 1,
+      "updatedAt": "2026-12-04T07:01:38.530Z"
+    },
+    "res-test-a85dc2": {
+      "views": 2,
+      "submissions": 1,
+      "downloads": 2,
+      "updatedAt": "2026-12-04T09:30:22.330Z"
+    },
+    "res-testebookmx8-17c395": {
+      "views": 1,
+      "submissions": 1,
+      "downloads": 1,
+      "updatedAt": "2026-12-04T07:30:50.433Z"
+    },
+    "res-testebookmx8-bb894a": {
+      "views": 1,
+      "submissions": 1,
+      "downloads": 1,
+      "updatedAt": "2026-12-04T08:55:15.344Z"
+    },
+    "res-testebookmx8-7b8097": {
+      "views": 1,
+      "submissions": 1,
+      "downloads": 1,
+      "updatedAt": "2026-12-04T09:35:16.150Z"
+    }
+  },
+  "daily": {
+    "2026-12-04": {
+      "views": 9,
+      "submissions": 8,
+      "downloads": 9
+    }
+  }
+}

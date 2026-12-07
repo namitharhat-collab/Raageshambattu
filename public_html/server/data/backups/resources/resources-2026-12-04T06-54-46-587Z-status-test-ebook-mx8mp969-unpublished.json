@@ -1,0 +1,93 @@
+[
+  {
+    "id": "res-testebookmx8-9ebd16",
+    "slug": "test-ebook-mx8mp969",
+    "status": "published",
+    "featured": false,
+    "showOnListing": true,
+    "title": "Subconscious Abundance Guide",
+    "shortTagline": "Practical inner clarity workbook",
+    "shortDescription": "A concise step-by-step PDF guide for clearing emotional and financial blocks calmly.",
+    "fullDescription": "Explore subconscious clarity practices crafted for daily integration.",
+    "category": "Abundance",
+    "resourceType": "eBook",
+    "coverImage": "/assets/Logo/raagesh-ambattu.png",
+    "author": "Raagesh Ambattu",
+    "landingContent": {
+      "mainHeading": "Subconscious Abundance Guide",
+      "subheading": "Transform daily clarity with structured reflection",
+      "introduction": "Download this structured eBook to practice subconscious alignment.",
+      "aboutHeading": "About This eBook",
+      "aboutContent": "<p>Learn foundational emotional clearing techniques.</p>",
+      "benefitsHeading": "What You Will Discover",
+      "benefitsDescription": "Three focused pillars inside this eBook.",
+      "benefitsList": [
+        {
+          "number": "01",
+          "title": "Clarity Mapping",
+          "description": "Spot recurring limiting beliefs."
+        },
+        {
+          "number": "02",
+          "title": "Emotional Reset",
+          "description": "Release daily stress calmly."
+        }
+      ],
+      "bottomCtaHeading": "Ready to Read Your Copy?",
+      "bottomCtaDescription": "Complete the quick form at the top to unlock instant PDF access.",
+      "ctaButtonText": "Download eBook Now"
+    },
+    "downloadConfig": {
+      "storedFileName": "clarity-guide-mx8mp967-ffb439.pdf",
+      "fileName": "clarity-guide.pdf",
+      "fileMime": "application/pdf",
+      "fileSizeBytes": 77,
+      "downloadButtonText": "Download eBook Now",
+      "thankYouHeading": "Thank You! Your Guide Is Ready",
+      "thankYouDescription": "Click the button below to save your PDF.",
+      "thankYouButtonText": "Save PDF Now"
+    },
+    "leadForm": {
+      "heading": "Unlock Free eBook",
+      "description": "Enter your details below for immediate access.",
+      "submitButtonText": "Download Now",
+      "subNote": "100% Free Digital Download · Instant Access",
+      "fields": {
+        "name": {
+          "enabled": true,
+          "required": true,
+          "label": "Full Name",
+          "placeholder": "Enter your full name"
+        },
+        "email": {
+          "enabled": true,
+          "required": true,
+          "label": "Email Address",
+          "placeholder": "name@example.com"
+        },
+        "whatsapp": {
+          "enabled": true,
+          "required": true,
+          "label": "WhatsApp Number",
+          "placeholder": "WhatsApp number"
+        },
+        "location": {
+          "enabled": true,
+          "required": true,
+          "label": "City / Location",
+          "placeholder": "e.g., Kochi, Bengaluru, Dubai"
+        }
+      },
+      "customFields": [],
+      "targetSheet": "",
+      "webhookUrl": ""
+    },
+    "seo": {
+      "seoTitle": "Subconscious Abundance Guide | Resources — Raagesh Ambattu",
+      "metaDescription": "A concise step-by-step PDF guide for clearing emotional and financial blocks calmly.",
+      "ogImage": "/assets/Logo/raagesh-ambattu.png"
+    },
+    "createdAt": "2026-12-04T06:54:46.468Z",
+    "updatedAt": "2026-12-04T06:54:46.492Z"
+  }
+]

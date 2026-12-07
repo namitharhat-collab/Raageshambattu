@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Control Studio — Events &amp; Resources | Raagesh Ambattu</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/png" href="/assets/Logo/raagesh-ambattu.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&family=Anek+Malayalam:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/events/admin/admin.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner" style="max-width: 1440px;">
+        <a href="/admin" class="brand">
+          <img src="/assets/Logo/raagesh-logo-emblem.png" alt="Logo" class="brand-logo" />
+          <div>
+            <div class="brand-title">Raagesh Ambattu · Admin Studio</div>
+            <div class="brand-sub">Events Management Studio · Resource Portal</div>
+          </div>
+        </a>
+        <div id="topbar-actions" class="toolbar-group hidden">
+          <button id="btn-open-backups" type="button" class="btn btn-outline btn-sm">Backups &amp; Recovery</button>
+          <a href="/events" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Public /events</a>
+          <a href="/resources" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Public /resources</a>
+          <span id="admin-user-label" style="font-size: 12px; color: #64748B; font-weight: 600;"></span>
+          <button id="btn-logout" type="button" class="btn btn-outline btn-sm">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container-wide">
+      <!-- LOGIN PANEL -->
+      <section id="login-view" class="login-wrap hidden">
+        <h1 style="font-size: 22px; font-weight: 700; color: #102A56; margin-bottom: 6px;">Admin Sign In</h1>
+        <p style="font-size: 13px; color: #64748B; margin-bottom: 20px;">Manage Events, Downloadable Resources, Landing Pages &amp; Leads CRM.</p>
+        <div id="login-alert" class="alert alert-error hidden"></div>
+        <form id="login-form" style="display: grid; gap: 14px;">
+          <div>
+            <label for="login-username" class="field-label">Admin Email / Username</label>
+            <input id="login-username" name="username" type="text" class="input" required autocomplete="username" placeholder="hariprasad90jr@gmail.com" />
+          </div>
+          <div>
+            <label for="login-password" class="field-label">Password</label>
+            <input id="login-password" name="password" type="password" class="input" required autocomplete="current-password" />
+          </div>
+          <button id="btn-login-submit" type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Sign In to Admin Studio</button>
+        </form>
+      </section>
+
+      <!-- DASHBOARD VIEW -->
+      <section id="dashboard-view" class="hidden">
+        <div id="global-toast" class="alert hidden"></div>
+
+        <div class="admin-shell">
+          <!-- CENTRALIZED SIDEBAR NAVIGATION -->
+          <aside id="admin-sidebar" class="admin-sidebar" aria-label="Main Dashboard Navigation">
+            <div class="sidebar-section-label">Main Dashboard</div>
+            <div class="sidebar-nav-list">
+              <button type="button" class="sidebar-nav-btn active" data-main-view="overview">Dashboard Overview</button>
+            </div>
+
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-section-label">Event Management</div>
+            <div class="sidebar-nav-list">
+              <button type="button" class="sidebar-nav-btn" data-main-view="events">All Events</button>
+              <button type="button" class="sidebar-nav-btn sidebar-nav-sub" data-sidebar-action="add-event">+ Add New Event</button>
+              <button type="button" class="sidebar-nav-btn" data-main-view="leads">Event Leads CRM</button>
+              <button type="button" class="sidebar-nav-btn" data-main-view="analytics">Event Analytics</button>
+              <button type="button" class="sidebar-nav-btn" data-main-view="shared">Global / Shared Content</button>
+            </div>
+
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-section-label">Resource Management</div>
+            <div class="sidebar-nav-list">
+              <button type="button" class="sidebar-nav-btn" data-main-view="resources">All Resources</button>
+              <button type="button" class="sidebar-nav-btn sidebar-nav-sub" data-sidebar-action="add-resource">+ Add New Resource</button>
+              <button type="button" class="sidebar-nav-btn" data-main-view="resource-leads">Resource Leads</button>
+              <button type="button" class="sidebar-nav-btn" data-main-view="resource-analytics">Resource Analytics</button>
+            </div>
+          </aside>
+
+          <div class="admin-main-content">
+            <!-- OVERVIEW PANEL -->
+            <div id="overview-panel">
+              <div class="overview-hero">
+                <div>
+                  <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.09em; color:#70BDFF; font-weight:700;">Centralized Control Panel</div>
+                  <h1 style="font-size:24px; font-weight:700; margin-top:2px;">Welcome to Raagesh Ambattu Studio</h1>
+                  <p style="font-size:13px; color:#E6F2FF; margin-top:4px;">Manage live webinars &amp; workshops alongside your downloadable eBooks, PDF guides &amp; lead pipelines.</p>
+                </div>
+                <div class="toolbar-group">
+                  <button type="button" class="btn btn-accent btn-sm" id="ov-btn-new-event">+ Create Event</button>
+                  <button type="button" class="btn btn-accent btn-sm" id="ov-btn-new-resource">+ Add New Resource</button>
+                </div>
+              </div>
+
+              <div class="grid-2" style="margin-bottom:20px;">
+                <div class="card">
+                  <div class="section-title">
+                    <span>Event Management Overview</span>
+                    <button type="button" class="btn btn-outline btn-sm" data-main-view="events">Open Events</button>
+                  </div>
+                  <div id="overview-events-kpis" class="stats-grid" style="margin-bottom:14px;"></div>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-primary btn-sm" data-main-view="leads">Manage Event Leads</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-main-view="analytics">Event Analytics</button>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="section-title">
+                    <span>Resource Management Overview</span>
+                    <button type="button" class="btn btn-outline btn-sm" data-main-view="resources">Open Resources</button>
+                  </div>
+                  <div id="overview-resources-kpis" class="stats-grid" style="margin-bottom:14px;"></div>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-primary btn-sm" data-main-view="resource-leads">Manage Resource Leads</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-main-view="resource-analytics">Resource Analytics</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="card">
+                  <div class="section-title"><span>Recent Event Leads</span><button type="button" class="btn btn-outline btn-sm" data-main-view="leads">View All</button></div>
+                  <div id="overview-recent-event-leads" style="font-size:13px; color:#64748B;">Loading...</div>
+                </div>
+                <div class="card">
+                  <div class="section-title"><span>Recent Resource Leads</span><button type="button" class="btn btn-outline btn-sm" data-main-view="resource-leads">View All</button></div>
+                  <div id="overview-recent-resource-leads" style="font-size:13px; color:#64748B;">Loading...</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- EVENT LIST VIEW -->
+            <div id="list-panel" class="hidden">
+          <div class="stats-grid" id="stats-grid"></div>
+
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <input id="search-input" type="search" class="input" placeholder="Search by title, slug, language..." style="width: 260px;" />
+              <select id="status-filter" class="select" style="width: 160px;">
+                <option value="">All Statuses</option>
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+            <div class="toolbar-group">
+              <button id="btn-new-json" type="button" class="btn btn-outline">+ Upload JSON Event</button>
+              <button id="btn-new-manual" type="button" class="btn btn-primary">+ Create Event</button>
+            </div>
+          </div>
+
+          <div id="events-list" class="events-list"></div>
+        </div>
+
+        <!-- EDITOR VIEW (MANUAL FORM + JSON UPLOAD) -->
+        <div id="editor-panel" class="hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <button id="btn-back-list" type="button" class="btn btn-outline">← Back to Events</button>
+              <h2 id="editor-heading" style="font-size: 20px; font-weight: 700; color: #102A56;">Create New Event</h2>
+            </div>
+            <div class="toolbar-group">
+              <button id="btn-preview-saved" type="button" class="btn btn-outline hidden">Preview Page</button>
+            </div>
+          </div>
+
+          <div class="tabs">
+            <button type="button" class="tab-btn active" data-editor-tab="manual">Manual Form Entry</button>
+            <button type="button" class="tab-btn" data-editor-tab="json">JSON Upload &amp; Validator</button>
+          </div>
+
+          <div id="editor-alert" class="alert hidden"></div>
+
+          <!-- TAB 1: MANUAL FORM -->
+          <form id="manual-event-form">
+            <input type="hidden" id="ev-id" />
+
+            <!-- SECTION 1: BASIC EVENT INFORMATION -->
+            <div class="section-box">
+              <div class="section-title">1. Basic Event Information</div>
+              <div class="grid-2">
+                <div>
+                  <label class="field-label" for="ev-title">Event Title *</label>
+                  <input id="ev-title" class="input" required placeholder="e.g., Heal Your Life with Ho'oponopono &amp; EFT" />
+                </div>
+                <div>
+                  <label class="field-label" for="ev-slug">URL Slug * (/events/&lt;slug&gt;)</label>
+                  <input id="ev-slug" class="input" required placeholder="e.g., hooponopono-eft-healing" />
+                  <p class="field-hint">Auto-generated from title; you can customize it freely (lowercase, numbers, hyphens).</p>
+                </div>
+              </div>
+              <div class="grid-3" style="margin-top: 14px;">
+                <div>
+                  <label class="field-label" for="ev-event-type">Event Type</label>
+                  <select id="ev-event-type" class="select">
+                    <option value="Webinar" selected>Webinar</option>
+                    <option value="Workshop">Workshop</option>
+                    <option value="Course">Course</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="ev-short-tagline">Short Tagline</label>
+                  <input id="ev-short-tagline" class="input" placeholder="e.g., 90-Minute Live Subconscious Healing Experience" />
+                </div>
+                <div>
+                  <label class="field-label" for="ev-lang-code">HTML Page Locale</label>
+                  <select id="ev-lang-code" class="select">
+                    <option value="en">English (en)</option>
+                    <option value="ml">Malayalam (ml)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2" style="margin-top: 14px;">
+                <div>
+                  <label class="field-label" for="ev-banner-image">Event Banner Image (Upload or URL)</label>
+                  <input id="ev-banner-image" class="input" placeholder="/images/events/hooponopono-webinar-banner.png" />
+                  <div class="upload-row" style="margin-top: 8px;">
+                    <input type="file" id="upload-banner-file" accept="image/png,image/jpeg,image/webp" style="font-size: 12px;" />
+                    <select id="pick-banner-asset" class="select" style="width: auto; font-size: 12px; padding: 6px 10px;">
+                      <option value="">Or pick existing asset...</option>
+                    </select>
+                  </div>
+                  <img id="preview-banner-img" class="preview-img-mini hidden" alt="Banner preview" />
+                </div>
+                <div>
+                  <label class="field-label" for="ev-card-image">Listing Card &amp; Social OG Image (Optional 16:9)</label>
+                  <input id="ev-card-image" class="input" placeholder="/images/events/hooponopono-webinar-event.webp" />
+                  <div class="upload-row" style="margin-top: 8px;">
+                    <input type="file" id="upload-card-file" accept="image/png,image/jpeg,image/webp" style="font-size: 12px;" />
+                    <select id="pick-card-asset" class="select" style="width: auto; font-size: 12px; padding: 6px 10px;">
+                      <option value="">Or pick existing asset...</option>
+                    </select>
+                  </div>
+                  <img id="preview-card-img" class="preview-img-mini hidden" alt="Card preview" />
+                </div>
+              </div>
+              <div style="margin-top: 14px;">
+                <label class="field-label" for="ev-description">Short Description *</label>
+                <textarea id="ev-description" class="textarea" required style="min-height: 76px;" placeholder="Concise 2-3 sentence summary displayed on the Events listing cards and hero section..."></textarea>
+              </div>
+              <div style="margin-top: 14px;">
+                <label class="field-label" for="ev-about-editor">About the Event (Rich Text Editor)</label>
+                <div class="rte-wrap">
+                  <div id="about-rte-toolbar" class="rte-toolbar" role="toolbar" aria-label="About the Event formatting">
+                    <button type="button" class="rte-btn" data-rte-cmd="bold" title="Bold"><strong>B</strong></button>
+                    <button type="button" class="rte-btn" data-rte-cmd="italic" title="Italic"><em>I</em></button>
+                    <button type="button" class="rte-btn" data-rte-cmd="underline" title="Underline"><u>U</u></button>
+                    <button type="button" class="rte-btn" data-rte-cmd="formatBlock" data-rte-val="H3" title="Heading">H3</button>
+                    <button type="button" class="rte-btn" data-rte-cmd="formatBlock" data-rte-val="P" title="Paragraph">P</button>
+                    <button type="button" class="rte-btn" data-rte-cmd="insertUnorderedList" title="Bullet List">• List</button>
+                    <button type="button" class="rte-btn" data-rte-cmd="insertOrderedList" title="Numbered List">1. List</button>
+                    <button type="button" class="rte-btn" data-rte-cmd="formatBlock" data-rte-val="BLOCKQUOTE" title="Quote">“Quote”</button>
+                    <button type="button" class="rte-btn" data-rte-cmd="removeFormat" title="Clear formatting">Clear</button>
+                  </div>
+                  <div id="ev-about-editor" class="rte-editor" contenteditable="true" data-placeholder="Write the full About the Event narrative, who will benefit, what makes this experience transformative..."></div>
+                </div>
+                <textarea id="ev-about-html" class="hidden"></textarea>
+              </div>
+              <input id="ev-headline" type="hidden" />
+              <input id="ev-badge" type="hidden" />
+            </div>
+
+            <!-- SECTION 2: DATE & TIME -->
+            <div class="section-box">
+              <div class="section-title">2. Date &amp; Time</div>
+              <div class="grid-3">
+                <div>
+                  <label class="field-label" for="ev-start-date">Start Date *</label>
+                  <input id="ev-start-date" type="date" class="input" required />
+                </div>
+                <div>
+                  <label class="field-label" for="ev-start-hour">Start Time (AM/PM) *</label>
+                  <div class="time-picker-row">
+                    <select id="ev-start-hour" class="select" aria-label="Start Hour" required></select>
+                    <span class="time-sep">:</span>
+                    <select id="ev-start-min" class="select" aria-label="Start Minute" required></select>
+                    <select id="ev-start-ampm" class="select" aria-label="Start AM or PM" required>
+                      <option value="AM">AM</option>
+                      <option value="PM" selected>PM</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="field-label" for="ev-timezone">Timezone</label>
+                  <select id="ev-timezone" class="select">
+                    <option value="IST" selected>IST (Asia/Kolkata)</option>
+                    <option value="UTC">UTC</option>
+                    <option value="GST">GST (Asia/Dubai)</option>
+                    <option value="EST">EST (America/New_York)</option>
+                    <option value="PST">PST (America/Los_Angeles)</option>
+                    <option value="GMT">GMT (Europe/London)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-3" style="margin-top: 14px;">
+                <div>
+                  <label class="field-label" for="ev-end-date">End Date *</label>
+                  <input id="ev-end-date" type="date" class="input" required />
+                </div>
+                <div>
+                  <label class="field-label" for="ev-end-hour">End Time (AM/PM) *</label>
+                  <div class="time-picker-row">
+                    <select id="ev-end-hour" class="select" aria-label="End Hour" required></select>
+                    <span class="time-sep">:</span>
+                    <select id="ev-end-min" class="select" aria-label="End Minute" required></select>
+                    <select id="ev-end-ampm" class="select" aria-label="End AM or PM" required>
+                      <option value="AM">AM</option>
+                      <option value="PM" selected>PM</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="field-label" for="ev-duration">Duration</label>
+                  <input id="ev-duration" class="input" placeholder="90 Minutes" value="90 Minutes" />
+                </div>
+              </div>
+              <div id="schedule-validation-error" class="alert alert-error hidden" style="margin-top: 12px; margin-bottom: 0;"></div>
+              <div id="schedule-preview-box" class="schedule-preview-box">
+                <span><strong>Formatted Display Preview:</strong> <span id="schedule-preview-text">—</span></span>
+                <span style="font-size: 11px; color: #64748B;">Synced to Listing, Event Page, Thank You &amp; Calendar</span>
+              </div>
+              <input id="ev-date-short" type="hidden" />
+              <input id="ev-time-short" type="hidden" />
+            </div>
+
+            <!-- SECTION 3: EVENT DETAILS -->
+            <div class="section-box">
+              <div class="section-title">3. Event Details</div>
+              <div class="grid-3">
+                <div>
+                  <label class="field-label" for="ev-mode">Mode</label>
+                  <select id="ev-mode" class="select">
+                    <option value="Online" selected>Online</option>
+                    <option value="Offline">Offline</option>
+                  </select>
+                </div>
+                <div id="ev-platform-wrap">
+                  <label class="field-label" for="ev-platform">Platform (Online)</label>
+                  <select id="ev-platform" class="select">
+                    <option value="Zoom" selected>Zoom</option>
+                    <option value="Google Meet">Google Meet</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div id="ev-location-wrap" class="hidden">
+                  <label class="field-label" for="ev-location">Venue / Location (Offline) *</label>
+                  <input id="ev-location" class="input" placeholder="e.g., Crowne Plaza, Kochi, Kerala" />
+                </div>
+                <div>
+                  <label class="field-label" for="ev-language">Language</label>
+                  <input id="ev-language" class="input" placeholder="Malayalam" value="Malayalam" />
+                </div>
+              </div>
+              <div class="grid-3" style="margin-top: 14px;">
+                <div>
+                  <label class="field-label" for="ev-category">Category</label>
+                  <input id="ev-category" class="input" placeholder="e.g., Emotional Healing, Mindset, Meditation" />
+                </div>
+                <div>
+                  <label class="field-label" for="ev-fee-type">Fee Type</label>
+                  <select id="ev-fee-type" class="select">
+                    <option value="free" selected>Free</option>
+                    <option value="paid">Paid</option>
+                  </select>
+                </div>
+                <div id="ev-price-wrap" class="hidden">
+                  <label class="field-label" for="ev-price-amount">Fee Amount &amp; Currency</label>
+                  <div style="display: flex; gap: 8px;">
+                    <input id="ev-price-amount" type="number" min="0" class="input" value="0" style="width: 110px;" />
+                    <input id="ev-price-currency" class="input" placeholder="INR" value="INR" style="width: 75px;" />
+                    <input id="ev-price-label" class="input" placeholder="e.g., ₹499" value="100% Free" />
+                  </div>
+                </div>
+              </div>
+              <div class="grid-2" style="margin-top: 14px;">
+                <div>
+                  <label class="field-label" for="ev-format">Format Summary Label</label>
+                  <input id="ev-format" class="input" placeholder="Live Online Webinar" value="Live Online Webinar" />
+                </div>
+                <div>
+                  <label class="field-label" for="ev-access-note">Access Note (shown below card/CTA)</label>
+                  <input id="ev-access-note" class="input" placeholder="Joining details are sent via WhatsApp and email upon registration." />
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 4: WHAT YOU WILL LEARN (5 CARDS) -->
+            <div class="section-box">
+              <div class="section-title">
+                <span>4. What You Will Learn (5 Key Cards)</span>
+                <span style="font-size: 12px; font-weight: 500; color: #64748B;">Each card requires a Heading &amp; Short Description</span>
+              </div>
+              <div id="learning-cards-container" class="learning-cards-grid"></div>
+            </div>
+
+            <!-- SECTION 5: REGISTRATION & THANK YOU PAGE SETTINGS -->
+            <div class="section-box">
+              <div class="section-title">5. Registration &amp; Thank You Page Settings</div>
+              <div class="grid-3">
+                <div>
+                  <label class="field-label" for="ev-reg-heading">Registration Card Heading</label>
+                  <input id="ev-reg-heading" class="input" value="Reserve Your Spot" />
+                </div>
+                <div>
+                  <label class="field-label" for="ev-reg-btn">Submit CTA Button Text</label>
+                  <input id="ev-reg-btn" class="input" value="Reserve My Spot" />
+                </div>
+                <div>
+                  <label class="field-label" for="ev-reg-badge">Card Top Badge</label>
+                  <input id="ev-reg-badge" class="input" placeholder="REGISTRATION OPEN" />
+                </div>
+              </div>
+              <div class="grid-2" style="margin-top: 14px;">
+                <div>
+                  <label class="field-label" for="ev-reg-subheading">Form Subheading</label>
+                  <input id="ev-reg-subheading" class="input" placeholder="Short invitation shown above registration fields" />
+                </div>
+                <div>
+                  <label class="field-label" for="ev-reg-subnote">Below-Button Subnote</label>
+                  <input id="ev-reg-subnote" class="input" placeholder="100% Free · 90 Minutes Live" />
+                </div>
+              </div>
+              <div class="grid-4" style="margin-top: 14px; display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px;">
+                <div><label class="field-label" for="ev-reg-fullname-label">Name Field Label</label><input id="ev-reg-fullname-label" class="input" placeholder="Full Name" /></div>
+                <div><label class="field-label" for="ev-reg-email-label">Email Field Label</label><input id="ev-reg-email-label" class="input" placeholder="Email Address" /></div>
+                <div><label class="field-label" for="ev-reg-phone-label">WhatsApp Field Label</label><input id="ev-reg-phone-label" class="input" placeholder="WhatsApp Number" /></div>
+                <div><label class="field-label" for="ev-reg-city-label">City Field Label</label><input id="ev-reg-city-label" class="input" placeholder="City / Place" /></div>
+              </div>
+              <div class="grid-2" style="margin-top: 12px; align-items:center;">
+                <div style="display:flex; gap:18px; flex-wrap:wrap;">
+                  <label style="display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; cursor:pointer;"><input id="ev-reg-show-city" type="checkbox" checked /> Show City field</label>
+                  <label style="display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; cursor:pointer;"><input id="ev-reg-show-wa-consent" type="checkbox" checked /> Show WhatsApp consent checkbox</label>
+                </div>
+                <div>
+                  <label class="field-label" for="ev-reg-wa-consent-label">WhatsApp Consent Text</label>
+                  <input id="ev-reg-wa-consent-label" class="input" placeholder="Send me the Zoom link and event reminders via WhatsApp." />
+                </div>
+              </div>
+
+              <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid #E6F2FF;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <span class="field-label" style="margin-bottom:0;">Configurable Extra Registration Fields (Captured into Lead CRM)</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-add-custom-field">+ Add Custom Field</button>
+                </div>
+                <div id="custom-fields-list"></div>
+              </div>
+
+              <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid #E6F2FF;">
+                <p class="field-label" style="margin-bottom: 10px;">Zoom, WhatsApp &amp; Thank You Page Settings</p>
+                <div class="grid-2">
+                  <div>
+                    <label class="field-label" for="ev-zoom-url">Zoom Pre-registration URL</label>
+                    <input id="ev-zoom-url" class="input" placeholder="https://zoom.us/meeting/register/..." />
+                  </div>
+                  <div>
+                    <label class="field-label" for="ev-whatsapp-url">WhatsApp Community URL</label>
+                    <input id="ev-whatsapp-url" class="input" placeholder="https://chat.whatsapp.com/..." />
+                  </div>
+                </div>
+                <div class="grid-3" style="margin-top: 12px;">
+                  <div>
+                    <label class="field-label" for="ev-zoom-id">Zoom Meeting ID (Optional)</label>
+                    <input id="ev-zoom-id" class="input" placeholder="939 7419 2273" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="ev-zoom-passcode">Zoom Passcode (Optional)</label>
+                    <input id="ev-zoom-passcode" class="input" placeholder="442293" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="ev-thankyou-preview-url">Auto-Generated Thank You Page</label>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                      <input id="ev-thankyou-preview-url" class="input" readonly value="/events/your-slug/thank-you" style="background:#F1F5F9; font-family:monospace; font-size:12px;" />
+                      <a id="link-preview-thankyou" href="#" target="_blank" class="btn btn-outline btn-sm hidden" style="white-space:nowrap;">Preview</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="grid-3" style="margin-top: 12px; align-items:end;">
+                  <div>
+                    <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; cursor:pointer; padding:10px 12px; background:#F7FAFE; border:1px solid #D0E4FA; border-radius:10px;">
+                      <input id="ev-redirect-after-reg" type="checkbox" checked /> Redirect After Registration (Thank You Page)
+                    </label>
+                  </div>
+                  <div>
+                    <label class="field-label" for="ev-zoom-redirect">Auto Redirect to Zoom (Seconds, 0 = manual)</label>
+                    <input id="ev-zoom-redirect" type="number" min="0" max="60" class="input" value="10" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="ev-zoom-ty-headline">Thank You Page Headline</label>
+                    <input id="ev-zoom-ty-headline" class="input" placeholder="You’re In! Complete Your Joining Steps" />
+                  </div>
+                </div>
+                <div class="grid-3" style="margin-top: 12px;">
+                  <div>
+                    <label class="field-label" for="ev-zoom-ty-subheading">Thank You Page Subheading</label>
+                    <input id="ev-zoom-ty-subheading" class="input" placeholder="Custom confirmation note shown on Thank You page" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="ev-reg-sheet">Google Sheet Tab Name (Optional)</label>
+                    <input id="ev-reg-sheet" class="input" placeholder="e.g., Webinar Leads" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="ev-reg-webhook">Custom Webhook URL (Optional)</label>
+                    <input id="ev-reg-webhook" class="input" placeholder="https://..." />
+                  </div>
+                </div>
+                <input id="ev-reg-schedule" type="hidden" />
+                <input id="ev-reg-external" type="hidden" />
+              </div>
+            </div>
+
+            <!-- SECTION 6: PUBLISHING SETTINGS -->
+            <div class="section-box">
+              <div class="section-title">6. Publishing Settings</div>
+              <div class="grid-3">
+                <div>
+                  <label class="field-label" for="ev-status">Event Status</label>
+                  <select id="ev-status" class="select">
+                    <option value="draft">Draft (Unpublished)</option>
+                    <option value="published">Published (Live)</option>
+                    <option value="completed">Completed</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="ev-reg-status">Registration Status</label>
+                  <select id="ev-reg-status" class="select">
+                    <option value="open" selected>Open</option>
+                    <option value="closed">Closed</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="ev-show-on-listing">Display on Events Listing</label>
+                  <select id="ev-show-on-listing" class="select">
+                    <option value="true" selected>Yes — Show on /events</option>
+                    <option value="false">No — Direct link only</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-3" style="margin-top: 14px; align-items:end;">
+                <div>
+                  <label class="field-label" for="ev-max-participants">Maximum Participants (Optional)</label>
+                  <input id="ev-max-participants" type="number" min="1" class="input" placeholder="Unlimited if blank" />
+                </div>
+                <div>
+                  <label class="field-label" for="ev-reg-deadline">Registration Deadline (Optional, IST)</label>
+                  <input id="ev-reg-deadline" type="datetime-local" class="input" />
+                </div>
+                <div style="padding-bottom: 8px;">
+                  <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; cursor:pointer;">
+                    <input id="ev-featured" type="checkbox" /> Feature on /events hero banner
+                  </label>
+                </div>
+              </div>
+
+              <details style="margin-top: 18px; border-top: 1px solid #E6F2FF; padding-top: 12px;">
+                <summary style="cursor:pointer; font-size:12.5px; font-weight:700; color:#2459A9;">Optional SEO Metadata, Final CTA Text &amp; FAQs</summary>
+                <div style="margin-top: 14px; display:grid; gap:14px;">
+                  <div class="grid-2">
+                    <div>
+                      <label class="field-label" for="ev-seo-title">SEO Meta Title</label>
+                      <input id="ev-seo-title" class="input" placeholder="Auto-generated from Event Title if blank" />
+                    </div>
+                    <div>
+                      <label class="field-label" for="ev-seo-keywords">SEO Keywords</label>
+                      <input id="ev-seo-keywords" class="input" placeholder="Raagesh Ambattu, Live Webinar, Malayalam" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="field-label" for="ev-seo-desc">SEO Meta Description</label>
+                    <textarea id="ev-seo-desc" class="textarea" style="min-height: 60px;" placeholder="Auto-generated from Short Description if blank"></textarea>
+                  </div>
+                  <div class="grid-2">
+                    <div>
+                      <label class="field-label" for="ev-cta-final-title">Final CTA Headline</label>
+                      <input id="ev-cta-final-title" class="input" placeholder="Reserve Your Spot for This Session" />
+                    </div>
+                    <div>
+                      <label class="field-label" for="ev-cta-final-btn">Final CTA Button Text</label>
+                      <input id="ev-cta-final-btn" class="input" value="RESERVE MY SPOT" />
+                    </div>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                      <span class="field-label" style="margin-bottom:0;">Event FAQs (Optional)</span>
+                      <button type="button" class="btn btn-outline btn-sm" id="btn-add-faq">+ Add FAQ</button>
+                    </div>
+                    <div id="faqs-list"></div>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px;">
+              <button type="button" id="btn-cancel-edit" class="btn btn-outline">Cancel</button>
+              <button type="submit" id="btn-save-manual" class="btn btn-primary" style="padding: 12px 24px;">Save Event</button>
+            </div>
+          </form>
+
+          <!-- TAB 2: JSON UPLOAD -->
+          <div id="json-upload-panel" class="hidden">
+            <div class="section-box">
+              <div class="section-title">
+                <span>JSON Event Import &amp; Live Validator</span>
+                <div class="toolbar-group">
+                  <button type="button" id="btn-load-sample" class="btn btn-outline btn-sm">Load Sample Template</button>
+                  <button type="button" id="btn-download-sample" class="btn btn-outline btn-sm">Download Sample .json</button>
+                </div>
+              </div>
+              <div style="margin-bottom: 14px;">
+                <label class="field-label" for="json-file-input">Upload .json File</label>
+                <input id="json-file-input" type="file" accept=".json,application/json" />
+              </div>
+              <div>
+                <label class="field-label" for="json-textarea">Event JSON Payload</label>
+                <textarea id="json-textarea" class="textarea textarea-code" placeholder='{ "slug": "my-new-event", "title": "...", ... }'></textarea>
+              </div>
+              <div id="json-validation-output" class="alert hidden" style="margin-top: 14px;"></div>
+              <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 16px;">
+                <button type="button" id="btn-validate-json" class="btn btn-outline">Validate JSON</button>
+                <button type="button" id="btn-save-json" class="btn btn-primary">Create / Update Event from JSON</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEADS CRM PANEL (ALL LEADS OR INDIVIDUAL EVENT WORKSPACE) -->
+        <div id="leads-panel" class="hidden">
+          <div id="event-crm-banner" class="event-crm-banner hidden"></div>
+          <div id="leads-kpi-grid" class="stats-grid"></div>
+          <div id="leads-status-breakdown" class="status-summary-bar"></div>
+          <div id="event-inline-analytics" class="grid-2 hidden" style="margin-bottom: 18px;">
+            <div class="card">
+              <div class="section-title"><span>Event Registration Trend</span><span id="inline-trend-subtitle" style="font-size:11px; color:#64748B;">Daily</span></div>
+              <div id="inline-trend-chart" class="trend-bars"></div>
+            </div>
+            <div class="card">
+              <div class="section-title"><span>Event Lead Source Breakdown</span></div>
+              <div id="inline-source-list" style="display:grid; gap:10px;"></div>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <input id="lead-search" type="search" class="input" placeholder="Search name, phone, email, city..." style="width: 220px;" />
+              <select id="lead-event-filter" class="select" style="width: 185px;"><option value="">All Events</option></select>
+              <input id="lead-date-from" type="date" class="input" title="Registered From" style="width: 145px;" />
+              <input id="lead-date-to" type="date" class="input" title="Registered To" style="width: 145px;" />
+              <select id="lead-status-filter" class="select" style="width: 165px;">
+                <option value="">All Statuses</option>
+                <option value="New Lead">New Lead</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Follow-up">Follow-up</option>
+                <option value="Interested">Interested</option>
+                <option value="Qualified">Qualified</option>
+                <option value="Converted">Converted</option>
+                <option value="Not Interested">Not Interested</option>
+                <option value="Lost">Lost</option>
+                <option value="Invalid">Invalid</option>
+              </select>
+              <select id="lead-payment-filter" class="select" style="width: 145px;">
+                <option value="">All Payments</option>
+                <option value="free">Free</option>
+                <option value="unpaid">Unpaid</option>
+                <option value="pending">Pending</option>
+                <option value="paid">Paid</option>
+              </select>
+              <select id="lead-attendance-filter" class="select" style="width: 150px;">
+                <option value="">All Attendance</option>
+                <option value="pending">Pending</option>
+                <option value="attended">Attended</option>
+                <option value="absent">Absent</option>
+              </select>
+              <select id="lead-followup-filter" class="select" style="width: 155px;">
+                <option value="">All Follow-ups</option>
+                <option value="scheduled">Scheduled</option>
+                <option value="due_today">Due Today</option>
+                <option value="overdue">Overdue</option>
+                <option value="completed">Completed</option>
+              </select>
+              <select id="lead-sort" class="select" style="width: 155px;">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="name_asc">Name A–Z</option>
+                <option value="follow_up">Follow-up Date</option>
+              </select>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; cursor:pointer;">
+                <input id="lead-dup-only" type="checkbox" /> Duplicates Only
+              </label>
+            </div>
+            <div class="toolbar-group">
+              <button id="btn-export-csv" type="button" class="btn btn-outline btn-sm">Export CSV / Excel</button>
+              <button id="btn-add-lead" type="button" class="btn btn-primary btn-sm">+ Add Lead</button>
+            </div>
+          </div>
+
+          <div id="bulk-bar" class="bulk-bar hidden">
+            <div style="font-size:13px; font-weight:700;"><span id="bulk-count">0</span> leads selected</div>
+            <div class="toolbar-group">
+              <select id="bulk-status-val" class="select" style="width:155px; padding:6px 10px; font-size:12px;">
+                <option value="">Set Status...</option>
+                <option value="New Lead">New Lead</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Follow-up">Follow-up</option>
+                <option value="Interested">Interested</option>
+                <option value="Qualified">Qualified</option>
+                <option value="Converted">Converted</option>
+                <option value="Not Interested">Not Interested</option>
+                <option value="Lost">Lost</option>
+                <option value="Invalid">Invalid</option>
+              </select>
+              <button id="btn-bulk-status" type="button" class="btn btn-accent btn-sm">Apply Status</button>
+              <select id="bulk-payment-val" class="select" style="width:130px; padding:6px 10px; font-size:12px;">
+                <option value="">Payment...</option>
+                <option value="paid">Paid</option>
+                <option value="unpaid">Unpaid</option>
+                <option value="pending">Pending</option>
+                <option value="free">Free</option>
+              </select>
+              <button id="btn-bulk-payment" type="button" class="btn btn-accent btn-sm">Apply Pay</button>
+              <select id="bulk-attendance-val" class="select" style="width:135px; padding:6px 10px; font-size:12px;">
+                <option value="">Attendance...</option>
+                <option value="attended">Attended</option>
+                <option value="absent">Absent</option>
+                <option value="pending">Pending</option>
+              </select>
+              <button id="btn-bulk-attendance" type="button" class="btn btn-accent btn-sm">Apply Att.</button>
+              <button id="btn-bulk-delete" type="button" class="btn btn-danger btn-sm">Delete Selected</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="crm-table">
+              <thead>
+                <tr>
+                  <th style="width:36px;"><input id="lead-select-all" type="checkbox" /></th>
+                  <th>Lead</th>
+                  <th>Event</th>
+                  <th>Status</th>
+                  <th>Payment</th>
+                  <th>Attendance</th>
+                  <th>Source / UTM</th>
+                  <th>Follow-up</th>
+                  <th>Registered</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="leads-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ANALYTICS DASHBOARD PANEL -->
+        <div id="analytics-panel" class="hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <select id="analytics-event-filter" class="select" style="width: 260px;">
+                <option value="">All Events (Global Analytics)</option>
+              </select>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-outline btn-sm trend-granularity active" data-granularity="daily">Daily</button>
+              <button type="button" class="btn btn-outline btn-sm trend-granularity" data-granularity="weekly">Weekly</button>
+              <button type="button" class="btn btn-outline btn-sm trend-granularity" data-granularity="monthly">Monthly</button>
+            </div>
+          </div>
+          <div id="analytics-kpi-grid" class="stats-grid"></div>
+          <div class="grid-2" style="margin-bottom: 20px;">
+            <div class="card">
+              <div class="section-title"><span>Registration Trend</span><span id="trend-subtitle" style="font-size:11px; color:#64748B;">Daily</span></div>
+              <div id="analytics-trend-chart" class="trend-bars"></div>
+            </div>
+            <div class="card">
+              <div class="section-title"><span>Lead Source Breakdown</span></div>
+              <div id="analytics-source-list" style="display:grid; gap:10px;"></div>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-bottom: 20px;">
+            <div class="card">
+              <div class="section-title"><span>Pipeline Status Breakdown</span></div>
+              <div id="analytics-status-list" style="display:grid; gap:10px;"></div>
+            </div>
+            <div class="card">
+              <div class="section-title"><span>Event-Wise Conversion &amp; Attendance</span></div>
+              <div class="table-wrap" style="box-shadow:none; border:none;">
+                <table class="crm-table">
+                  <thead>
+                    <tr>
+                      <th>Event</th>
+                      <th>Leads</th>
+                      <th>Paid / Free</th>
+                      <th>Attended</th>
+                      <th>Conv. Rate</th>
+                    </tr>
+                  </thead>
+                  <tbody id="analytics-event-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GLOBAL / SHARED CONTENT PANEL (SPEAKER & TESTIMONIALS) -->
+        <div id="shared-panel" class="hidden">
+          <div id="shared-alert" class="alert hidden"></div>
+          <div class="section-box">
+            <div class="section-title">
+              <span>About the Speaker (Global Profile Across All Event Pages)</span>
+              <span style="font-size: 12px; color: #64748B;">Automatically synced across every published event</span>
+            </div>
+            <div class="grid-3">
+              <div><label class="field-label" for="shared-speaker-name">Speaker Name *</label><input id="shared-speaker-name" class="input" placeholder="Raagesh Ambattu" /></div>
+              <div><label class="field-label" for="shared-speaker-subtitle">Subtitle / Title Tag</label><input id="shared-speaker-subtitle" class="input" placeholder="The Inner Awakener" /></div>
+              <div><label class="field-label" for="shared-speaker-role">Role Line</label><input id="shared-speaker-role" class="input" placeholder="Subconscious Transformation Guide &amp; Mentor" /></div>
+            </div>
+            <div class="grid-3" style="margin-top: 12px;">
+              <div><label class="field-label" for="shared-speaker-eyebrow">Section Eyebrow</label><input id="shared-speaker-eyebrow" class="input" placeholder="About the Speaker" /></div>
+              <div><label class="field-label" for="shared-speaker-prefix">Heading Prefix</label><input id="shared-speaker-prefix" class="input" placeholder="Meet Raagesh Ambattu — " /></div>
+              <div><label class="field-label" for="shared-speaker-highlight">Heading Highlight</label><input id="shared-speaker-highlight" class="input" placeholder="The Inner Awakener" /></div>
+            </div>
+            <div class="grid-2" style="margin-top: 12px;">
+              <div>
+                <label class="field-label" for="shared-speaker-image">Speaker Portrait Image</label>
+                <input id="shared-speaker-image" class="input" placeholder="/assets/Images/raagesh-story-portrait.png" />
+                <div class="upload-row" style="margin-top: 8px;">
+                  <input type="file" id="upload-shared-speaker-file" accept="image/png,image/jpeg,image/webp" style="font-size: 12px;" />
+                  <select id="pick-shared-speaker-asset" class="select" style="width: auto; font-size: 12px; padding: 6px 10px;"><option value="">Or pick asset...</option></select>
+                </div>
+                <img id="preview-shared-speaker-img" class="preview-img-mini hidden" alt="Speaker portrait preview" />
+              </div>
+              <div>
+                <label class="field-label" for="shared-speaker-avatar">Mini Avatar URL (Hero Badge)</label>
+                <input id="shared-speaker-avatar" class="input" placeholder="/assets/Images/RAAGESH-AMBATTU-24-1.png" />
+                <label class="field-label" for="shared-speaker-quote" style="margin-top: 12px;">Featured Signature Quote</label>
+                <textarea id="shared-speaker-quote" class="textarea" style="min-height: 76px;" placeholder="You don’t attract what you want. You attract what you internally believe you deserve."></textarea>
+              </div>
+            </div>
+            <div style="margin-top: 12px;">
+              <label class="field-label" for="shared-speaker-bio">Speaker Bio Paragraphs (one paragraph per line)</label>
+              <textarea id="shared-speaker-bio" class="textarea" style="min-height: 110px;" placeholder="Enter biography paragraphs (one paragraph per line)..."></textarea>
+            </div>
+          </div>
+
+          <div class="section-box">
+            <div class="section-title">
+              <span>Global Testimonials (Displayed Across All Event Pages)</span>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-add-shared-testimonial">+ Add Testimonial</button>
+            </div>
+            <div id="shared-testimonials-list"></div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 16px;">
+            <button type="button" id="btn-save-shared" class="btn btn-primary" style="padding: 12px 24px;">Save Global Content &amp; Sync Event Pages</button>
+          </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- RESOURCE MANAGEMENT MODULE PANELS                                -->
+        <!-- ================================================================ -->
+
+        <!-- ALL RESOURCES LIST PANEL -->
+        <div id="resources-panel" class="hidden">
+          <div class="stats-grid" id="resources-stats-grid"></div>
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <input id="res-search-input" type="search" class="input" placeholder="Search title, slug, category..." style="width: 240px;" />
+              <select id="res-status-filter" class="select" style="width: 155px;">
+                <option value="">All Statuses</option>
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+                <option value="unpublished">Unpublished</option>
+              </select>
+              <select id="res-type-filter" class="select" style="width: 145px;">
+                <option value="">All Types</option>
+                <option value="eBook">eBook</option>
+                <option value="PDF">PDF</option>
+                <option value="Guide">Guide</option>
+                <option value="Workbook">Workbook</option>
+                <option value="Checklist">Checklist</option>
+                <option value="Audio Guide">Audio Guide</option>
+                <option value="Toolkit">Toolkit</option>
+              </select>
+            </div>
+            <div class="toolbar-group">
+              <button id="btn-new-resource" type="button" class="btn btn-primary">+ Add New Resource</button>
+            </div>
+          </div>
+          <div id="resources-list" class="events-list"></div>
+        </div>
+
+        <!-- RESOURCE BUILDER PANEL -->
+        <div id="res-editor-panel" class="hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <button id="btn-res-back-list" type="button" class="btn btn-outline">← Back to Resources</button>
+              <h2 id="res-editor-heading" style="font-size: 20px; font-weight: 700; color: #102A56;">Create New Resource</h2>
+            </div>
+            <div class="toolbar-group">
+              <button id="btn-res-load-sample" type="button" class="btn btn-outline btn-sm">Load Sample Template</button>
+              <button id="res-btn-preview-saved" type="button" class="btn btn-outline btn-sm hidden">Preview Landing Page</button>
+            </div>
+          </div>
+
+          <div id="res-editor-alert" class="alert hidden"></div>
+
+          <form id="resource-builder-form">
+            <input type="hidden" id="res-id" />
+
+            <!-- 1. BASIC INFORMATION -->
+            <div class="section-box">
+              <div class="section-title">1. Basic Information</div>
+              <div class="grid-2">
+                <div>
+                  <label class="field-label" for="res-title">Resource Title *</label>
+                  <input id="res-title" class="input" required placeholder="e.g., 7-Day Subconscious Clarity Workbook" />
+                </div>
+                <div>
+                  <label class="field-label" for="res-slug">Resource URL / Slug * (/resources/&lt;slug&gt;)</label>
+                  <input id="res-slug" class="input" required placeholder="e.g., 7-day-clarity-workbook" />
+                  <p class="field-hint">Auto-generated from title; editable manually.</p>
+                </div>
+              </div>
+              <div class="grid-3" style="margin-top: 14px;">
+                <div>
+                  <label class="field-label" for="res-type">Resource Type *</label>
+                  <select id="res-type" class="select">
+                    <option value="eBook">eBook</option>
+                    <option value="PDF">PDF</option>
+                    <option value="Guide">Guide</option>
+                    <option value="Workbook">Workbook</option>
+                    <option value="Checklist">Checklist</option>
+                    <option value="Audio Guide">Audio Guide</option>
+                    <option value="Toolkit">Toolkit</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="res-category">Resource Category</label>
+                  <input id="res-category" class="input" placeholder="e.g., Emotional Healing, Abundance, Mindset" value="Inner Transformation" />
+                </div>
+                <div>
+                  <label class="field-label" for="res-author">Author / Presenter (Optional)</label>
+                  <input id="res-author" class="input" placeholder="Raagesh Ambattu" value="Raagesh Ambattu" />
+                </div>
+              </div>
+              <div class="grid-2" style="margin-top: 14px;">
+                <div>
+                  <label class="field-label" for="res-short-tagline">Short Tagline</label>
+                  <input id="res-short-tagline" class="input" placeholder="e.g., A practical daily reflection &amp; alignment guide" />
+                </div>
+                <div>
+                  <label class="field-label" for="res-cover-image">Cover Image / Thumbnail</label>
+                  <input id="res-cover-image" class="input" placeholder="/images/resources/uploads/..." />
+                  <div class="upload-row" style="margin-top: 8px;">
+                    <input type="file" id="res-upload-cover-file" accept="image/png,image/jpeg,image/webp" style="font-size: 12px;" />
+                    <select id="res-pick-cover-asset" class="select" style="width: auto; font-size: 12px; padding: 6px 10px;">
+                      <option value="">Or pick existing image...</option>
+                    </select>
+                  </div>
+                  <img id="res-preview-cover-img" class="preview-img-mini hidden" alt="Resource cover preview" />
+                </div>
+              </div>
+              <div style="margin-top: 14px;">
+                <label class="field-label" for="res-short-description">Short Description *</label>
+                <textarea id="res-short-description" class="textarea" required style="min-height: 70px;" placeholder="Displayed on /resources listing cards and meta summary..."></textarea>
+              </div>
+              <div style="margin-top: 14px;">
+                <label class="field-label" for="res-full-description">Full Description</label>
+                <textarea id="res-full-description" class="textarea" style="min-height: 82px;" placeholder="Detailed overview of this resource..."></textarea>
+              </div>
+            </div>
+
+            <!-- 2. RESOURCE LANDING PAGE CONTENT -->
+            <div class="section-box">
+              <div class="section-title">2. Resource Landing Page Content</div>
+              <div class="grid-2">
+                <div>
+                  <label class="field-label" for="res-lc-main-heading">Main Heading</label>
+                  <input id="res-lc-main-heading" class="input" placeholder="Defaults to Resource Title if blank" />
+                </div>
+                <div>
+                  <label class="field-label" for="res-lc-subheading">Subheading</label>
+                  <input id="res-lc-subheading" class="input" placeholder="Supporting subheading in hero section" />
+                </div>
+              </div>
+              <div style="margin-top: 14px;">
+                <label class="field-label" for="res-lc-intro">Introduction (Hero Section)</label>
+                <textarea id="res-lc-intro" class="textarea" style="min-height: 72px;" placeholder="Concise introduction above the fold..."></textarea>
+              </div>
+              <div style="margin-top: 14px;">
+                <label class="field-label" for="res-lc-about-heading">About Section Heading</label>
+                <input id="res-lc-about-heading" class="input" value="About the Resource" />
+              </div>
+              <div style="margin-top: 12px;">
+                <label class="field-label" for="res-lc-about-editor">About the Resource (What Visitors Will Learn &amp; Purpose)</label>
+                <div class="rte-wrap">
+                  <div id="res-about-rte-toolbar" class="rte-toolbar">
+                    <button type="button" class="rte-btn" data-rte-cmd="bold"><strong>B</strong></button>
+                    <button type="button" class="rte-btn" data-rte-cmd="italic"><em>I</em></button>
+                    <button type="button" class="rte-btn" data-rte-cmd="formatBlock" data-rte-val="H3">H3</button>
+                    <button type="button" class="rte-btn" data-rte-cmd="formatBlock" data-rte-val="P">P</button>
+                    <button type="button" class="rte-btn" data-rte-cmd="insertUnorderedList">• List</button>
+                    <button type="button" class="rte-btn" data-rte-cmd="insertOrderedList">1. List</button>
+                    <button type="button" class="rte-btn" data-rte-cmd="formatBlock" data-rte-val="BLOCKQUOTE">Quote</button>
+                  </div>
+                  <div id="res-lc-about-editor" class="rte-editor" contenteditable="true" data-placeholder="Explain what visitors will learn or discover and highlight the purpose of this resource..."></div>
+                </div>
+                <textarea id="res-lc-about-html" class="hidden"></textarea>
+              </div>
+
+              <div class="grid-2" style="margin-top: 16px;">
+                <div>
+                  <label class="field-label" for="res-lc-benefits-heading">Benefits Heading</label>
+                  <input id="res-lc-benefits-heading" class="input" value="Key Benefits &amp; Takeaways" />
+                </div>
+                <div>
+                  <label class="field-label" for="res-lc-benefits-desc">Benefits Description</label>
+                  <input id="res-lc-benefits-desc" class="input" placeholder="Short intro above the benefits list..." />
+                </div>
+              </div>
+              <div style="margin-top: 12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <span class="field-label" style="margin-bottom:0;">Benefits List</span>
+                  <button type="button" id="btn-res-add-benefit" class="btn btn-outline btn-sm">+ Add Benefit</button>
+                </div>
+                <div id="res-benefits-list"></div>
+              </div>
+
+              <div class="grid-3" style="margin-top: 16px;">
+                <div>
+                  <label class="field-label" for="res-lc-bottom-heading">Bottom CTA Heading</label>
+                  <input id="res-lc-bottom-heading" class="input" placeholder="e.g., Ready to Transform Your Clarity?" />
+                </div>
+                <div>
+                  <label class="field-label" for="res-lc-bottom-desc">Bottom CTA Description</label>
+                  <input id="res-lc-bottom-desc" class="input" placeholder="Short conversion prompt (button scrolls to hero form)..." />
+                </div>
+                <div>
+                  <label class="field-label" for="res-lc-cta-btn">CTA Button Text</label>
+                  <input id="res-lc-cta-btn" class="input" value="Download Now" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. DOWNLOAD CONFIGURATION -->
+            <div class="section-box">
+              <div class="section-title">3. Download Configuration</div>
+              <div class="upload-drop-box">
+                <div>
+                  <label class="field-label" for="res-upload-file">Upload Resource File (PDF, EPUB, DOCX, ZIP, TXT, MP3 — max 25 MB)</label>
+                  <input type="file" id="res-upload-file" accept=".pdf,.epub,.zip,.doc,.docx,.txt,.mp3" />
+                </div>
+                <div id="res-uploaded-file-status" class="alert alert-info" style="margin-bottom:0;">No file attached yet.</div>
+                <div>
+                  <a id="res-admin-test-download" href="#" target="_blank" class="btn btn-outline btn-sm hidden">Verify / Download Attached File</a>
+                </div>
+                <input type="hidden" id="res-dl-stored-file" />
+                <input type="hidden" id="res-dl-file-name" />
+                <input type="hidden" id="res-dl-file-mime" />
+                <input type="hidden" id="res-dl-file-bytes" value="0" />
+              </div>
+
+              <div class="grid-2" style="margin-top: 14px;">
+                <div>
+                  <label class="field-label" for="res-dl-btn-text">Download Button Text</label>
+                  <input id="res-dl-btn-text" class="input" value="Download Now" />
+                </div>
+                <div>
+                  <label class="field-label" for="res-ty-preview-url">Auto-Generated Thank You URL</label>
+                  <div style="display:flex; gap:8px; align-items:center;">
+                    <input id="res-ty-preview-url" class="input" readonly value="/resources/your-slug/thank-you" style="background:#F1F5F9; font-family:monospace; font-size:12px;" />
+                    <a id="res-link-preview-ty" href="#" target="_blank" class="btn btn-outline btn-sm hidden" style="white-space:nowrap;">Preview TY</a>
+                  </div>
+                </div>
+              </div>
+              <div class="grid-2" style="margin-top: 14px;">
+                <div>
+                  <label class="field-label" for="res-dl-ty-heading">Thank You Page Heading</label>
+                  <input id="res-dl-ty-heading" class="input" value="Thank You! Your Resource Is Ready" />
+                </div>
+                <div>
+                  <label class="field-label" for="res-dl-ty-btn-text">Download Button Text on Thank You Page</label>
+                  <input id="res-dl-ty-btn-text" class="input" value="Download Resource Now" />
+                </div>
+              </div>
+              <div style="margin-top: 12px;">
+                <label class="field-label" for="res-dl-ty-desc">Thank You Page Description</label>
+                <textarea id="res-dl-ty-desc" class="textarea" style="min-height: 64px;" placeholder="Confirmation message displayed above the direct download button..."></textarea>
+              </div>
+            </div>
+
+            <!-- 4. LEAD FORM CONFIGURATION -->
+            <div class="section-box">
+              <div class="section-title">4. Lead Form Configuration</div>
+              <div class="grid-3">
+                <div>
+                  <label class="field-label" for="res-lf-heading">Form Heading</label>
+                  <input id="res-lf-heading" class="input" value="Get Instant Free Access" />
+                </div>
+                <div>
+                  <label class="field-label" for="res-lf-submit-text">Submit Button Text</label>
+                  <input id="res-lf-submit-text" class="input" value="Download Now" />
+                </div>
+                <div>
+                  <label class="field-label" for="res-lf-subnote">Privacy / Access Subnote</label>
+                  <input id="res-lf-subnote" class="input" value="100% Free Digital Download · Instant Access" />
+                </div>
+              </div>
+              <div style="margin-top: 12px;">
+                <label class="field-label" for="res-lf-desc">Form Description</label>
+                <input id="res-lf-desc" class="input" value="Enter your details below to unlock immediate download access." />
+              </div>
+
+              <div class="grid-2" style="margin-top: 14px;">
+                <div class="field-toggle-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong>Name Field</strong>
+                    <label style="font-size:12px; font-weight:600;"><input id="res-lf-name-req" type="checkbox" checked /> Required</label>
+                  </div>
+                  <input id="res-lf-name-label" class="input" value="Full Name" placeholder="Field Label" />
+                </div>
+                <div class="field-toggle-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong>Email Field</strong>
+                    <label style="font-size:12px; font-weight:600;"><input id="res-lf-email-req" type="checkbox" checked /> Required</label>
+                  </div>
+                  <input id="res-lf-email-label" class="input" value="Email Address" placeholder="Field Label" />
+                </div>
+                <div class="field-toggle-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                    <strong>WhatsApp Number</strong>
+                    <div style="display:flex; gap:12px; font-size:12px; font-weight:600;">
+                      <label><input id="res-lf-wa-enabled" type="checkbox" checked /> Show</label>
+                      <label><input id="res-lf-wa-req" type="checkbox" checked /> Required</label>
+                    </div>
+                  </div>
+                  <input id="res-lf-wa-label" class="input" value="WhatsApp Number" placeholder="Field Label" />
+                </div>
+                <div class="field-toggle-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                    <strong>Location Field (Optional)</strong>
+                    <div style="display:flex; gap:12px; font-size:12px; font-weight:600;">
+                      <label><input id="res-lf-loc-enabled" type="checkbox" checked /> Show</label>
+                      <label><input id="res-lf-loc-req" type="checkbox" /> Required</label>
+                    </div>
+                  </div>
+                  <input id="res-lf-loc-label" class="input" value="Location / City" placeholder="Field Label" />
+                </div>
+              </div>
+
+              <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid #E6F2FF;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <span class="field-label" style="margin-bottom:0;">Custom Fields (Optional)</span>
+                  <button type="button" id="btn-res-add-custom-field" class="btn btn-outline btn-sm">+ Add Custom Field</button>
+                </div>
+                <div id="res-custom-fields-list"></div>
+              </div>
+
+              <div class="grid-2" style="margin-top: 12px;">
+                <div>
+                  <label class="field-label" for="res-lf-sheet">Google Sheet Tab Name (Optional)</label>
+                  <input id="res-lf-sheet" class="input" placeholder="e.g., Resource Leads" />
+                </div>
+                <div>
+                  <label class="field-label" for="res-lf-webhook">Custom Webhook URL (Optional)</label>
+                  <input id="res-lf-webhook" class="input" placeholder="https://..." />
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. SEO SETTINGS -->
+            <div class="section-box">
+              <div class="section-title">5. SEO Settings</div>
+              <div class="grid-2">
+                <div>
+                  <label class="field-label" for="res-seo-title">SEO Title</label>
+                  <input id="res-seo-title" class="input" placeholder="Auto-generated from Resource Title if blank" />
+                </div>
+                <div>
+                  <label class="field-label" for="res-seo-og-image">Social Sharing Image URL</label>
+                  <input id="res-seo-og-image" class="input" placeholder="Defaults to Cover Image if blank" />
+                  <div class="upload-row" style="margin-top:6px;">
+                    <input type="file" id="res-upload-og-file" accept="image/png,image/jpeg,image/webp" style="font-size:11px;" />
+                    <select id="res-pick-og-asset" class="select" style="width:auto; font-size:11px; padding:4px 8px;"><option value="">Or pick asset...</option></select>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top: 12px;">
+                <label class="field-label" for="res-seo-desc">Meta Description</label>
+                <textarea id="res-seo-desc" class="textarea" style="min-height: 60px;" placeholder="Defaults to Short Description if blank"></textarea>
+              </div>
+            </div>
+
+            <!-- 6. PUBLISHING SETTINGS -->
+            <div class="section-box">
+              <div class="section-title">6. Publishing Settings</div>
+              <div class="grid-2">
+                <div>
+                  <label class="field-label" for="res-status">Publishing Status</label>
+                  <select id="res-status" class="select">
+                    <option value="draft">Draft</option>
+                    <option value="published">Published (Live on /resources)</option>
+                    <option value="unpublished">Unpublished (Hidden from public)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="res-show-listing">Show on /resources/ Library Listing</label>
+                  <select id="res-show-listing" class="select">
+                    <option value="true" selected>Yes — Display on /resources/</option>
+                    <option value="false">No — Accessible via direct slug link only</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; margin-top: 18px;">
+              <button type="button" id="btn-res-cancel-edit" class="btn btn-outline">Cancel</button>
+              <button type="button" id="btn-res-save-draft" class="btn btn-outline">Save as Draft</button>
+              <button type="button" id="btn-res-save-publish" class="btn btn-accent">Publish Resource</button>
+              <button type="submit" id="btn-res-save" class="btn btn-primary" style="padding: 11px 22px;">Save Resource</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- RESOURCE LEADS PANEL -->
+        <div id="resource-leads-panel" class="hidden">
+          <div id="res-leads-kpi-grid" class="stats-grid"></div>
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <input id="res-lead-search" type="search" class="input" placeholder="Search name, email, phone, location, resource..." style="width: 240px;" />
+              <select id="res-lead-resource-filter" class="select" style="width: 200px;"><option value="">All Resources</option></select>
+              <select id="res-lead-status-filter" class="select" style="width: 160px;">
+                <option value="">All Statuses</option>
+                <option value="New Lead">New Lead</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Follow-up">Follow-up</option>
+                <option value="Interested">Interested</option>
+                <option value="Qualified">Qualified</option>
+                <option value="Converted">Converted</option>
+                <option value="Not Interested">Not Interested</option>
+                <option value="Lost">Lost</option>
+                <option value="Invalid">Invalid</option>
+              </select>
+              <input id="res-lead-date-from" type="date" class="input" title="From Date" style="width: 145px;" />
+              <input id="res-lead-date-to" type="date" class="input" title="To Date" style="width: 145px;" />
+              <select id="res-lead-sort" class="select" style="width: 150px;">
+                <option value="newest">Latest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="name_asc">Name A–Z</option>
+              </select>
+            </div>
+            <div class="toolbar-group">
+              <button id="btn-res-export-csv" type="button" class="btn btn-primary btn-sm">Export CSV / Excel</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="crm-table">
+              <thead>
+                <tr>
+                  <th>Lead Name</th>
+                  <th>Email / WhatsApp</th>
+                  <th>Location</th>
+                  <th>Resource Name</th>
+                  <th>Submitted</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="res-leads-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- RESOURCE ANALYTICS PANEL -->
+        <div id="resource-analytics-panel" class="hidden">
+          <div id="res-analytics-kpi-grid" class="stats-grid"></div>
+          <div class="card">
+            <div class="section-title"><span>Performance Breakdown Per Resource (Live Database Metrics)</span></div>
+            <div class="table-wrap" style="box-shadow:none; border:none;">
+              <table class="crm-table">
+                <thead>
+                  <tr>
+                    <th>Resource</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Page Views</th>
+                    <th>Leads Generated</th>
+                    <th>Downloads</th>
+                    <th>Conversion Rate</th>
+                  </tr>
+                </thead>
+                <tbody id="res-analytics-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+          </div><!-- /.admin-main-content -->
+        </div><!-- /.admin-shell -->
+      </section>
+    </main>
+
+    <!-- RESOURCE LEAD DETAIL MODAL -->
+    <div id="res-lead-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #E6F2FF; padding-bottom:10px;">
+          <h3 style="font-size:18px; font-weight:700; color:#102A56;">Resource Lead Details</h3>
+          <button type="button" id="btn-close-res-lead-modal" class="btn btn-outline btn-sm">Close</button>
+        </div>
+        <div id="res-lead-modal-alert" class="alert alert-error hidden"></div>
+        <form id="res-lead-modal-form" style="display:grid; gap:14px;">
+          <input type="hidden" id="rlm-id" />
+          <div class="grid-2">
+            <div><label class="field-label" for="rlm-name">Lead Name *</label><input id="rlm-name" class="input" required /></div>
+            <div><label class="field-label" for="rlm-email">Email *</label><input id="rlm-email" type="email" class="input" required /></div>
+          </div>
+          <div class="grid-3">
+            <div><label class="field-label" for="rlm-whatsapp">WhatsApp Number</label><input id="rlm-whatsapp" class="input" /></div>
+            <div><label class="field-label" for="rlm-location">Location</label><input id="rlm-location" class="input" /></div>
+            <div>
+              <label class="field-label" for="rlm-status">Lead Status</label>
+              <select id="rlm-status" class="select">
+                <option value="New Lead">New Lead</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Follow-up">Follow-up</option>
+                <option value="Interested">Interested</option>
+                <option value="Qualified">Qualified</option>
+                <option value="Converted">Converted</option>
+                <option value="Not Interested">Not Interested</option>
+                <option value="Lost">Lost</option>
+                <option value="Invalid">Invalid</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="rlm-notes">Notes</label>
+            <textarea id="rlm-notes" class="textarea" style="min-height:76px;"></textarea>
+          </div>
+          <div id="rlm-meta" style="font-size:12px; color:#64748B; background:#F7FAFE; padding:10px 12px; border-radius:10px; border:1px solid #D0E4FA;"></div>
+          <div style="display:flex; justify-content:flex-end; gap:10px;">
+            <button type="button" id="btn-cancel-res-lead-modal" class="btn btn-outline">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- LEAD EDIT / DETAIL MODAL -->
+    <div id="lead-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #E6F2FF; padding-bottom:10px;">
+          <h3 id="lead-modal-title" style="font-size:18px; font-weight:700; color:#102A56;">Edit Lead</h3>
+          <button type="button" id="btn-close-lead-modal" class="btn btn-outline btn-sm">Close</button>
+        </div>
+        <div id="lead-modal-alert" class="alert alert-error hidden"></div>
+        <form id="lead-modal-form" style="display:grid; gap:14px;">
+          <input type="hidden" id="lm-id" />
+          <div class="grid-2">
+            <div><label class="field-label" for="lm-name">Full Name *</label><input id="lm-name" class="input" required /></div>
+            <div><label class="field-label" for="lm-email">Email *</label><input id="lm-email" type="email" class="input" required /></div>
+          </div>
+          <div class="grid-3">
+            <div><label class="field-label" for="lm-phone">Phone / WhatsApp *</label><input id="lm-phone" class="input" required /></div>
+            <div><label class="field-label" for="lm-city">City</label><input id="lm-city" class="input" /></div>
+            <div><label class="field-label" for="lm-event">Associated Event *</label><select id="lm-event" class="select"></select></div>
+          </div>
+          <div class="grid-3">
+            <div>
+              <label class="field-label" for="lm-status">Lead Status</label>
+              <select id="lm-status" class="select">
+                <option value="New Lead">New Lead</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Follow-up">Follow-up</option>
+                <option value="Interested">Interested</option>
+                <option value="Qualified">Qualified</option>
+                <option value="Converted">Converted</option>
+                <option value="Not Interested">Not Interested</option>
+                <option value="Lost">Lost</option>
+                <option value="Invalid">Invalid</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="lm-payment-status">Payment Status</label>
+              <select id="lm-payment-status" class="select">
+                <option value="free">Free</option>
+                <option value="unpaid">Unpaid</option>
+                <option value="pending">Pending</option>
+                <option value="paid">Paid</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="lm-payment-amount">Payment Amount (INR)</label>
+              <input id="lm-payment-amount" type="number" min="0" class="input" value="0" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="lm-attendance">Attendance Status</label>
+              <select id="lm-attendance" class="select">
+                <option value="pending">Pending</option>
+                <option value="attended">Attended</option>
+                <option value="absent">Absent</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="lm-source">Lead Source</label>
+              <input id="lm-source" class="input" />
+            </div>
+          </div>
+          <div class="section-box" style="margin-bottom:0; padding:14px; background:#F7FAFE;">
+            <div class="field-label" style="margin-bottom:8px;">Follow-Up Management</div>
+            <div class="grid-3">
+              <div>
+                <label class="field-label" for="lm-fu-status">Follow-Up Status</label>
+                <select id="lm-fu-status" class="select">
+                  <option value="none">None</option>
+                  <option value="scheduled">Scheduled</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="lm-fu-date">Follow-Up Date/Time</label>
+                <input id="lm-fu-date" type="datetime-local" class="input" />
+              </div>
+              <div>
+                <label class="field-label" for="lm-fu-note">Follow-Up Reminder</label>
+                <input id="lm-fu-note" class="input" placeholder="Call to confirm Zoom link..." />
+              </div>
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="lm-notes">Admin Notes</label>
+            <textarea id="lm-notes" class="textarea" style="min-height:80px;" placeholder="Internal notes on calls, objections, payment follow-up..."></textarea>
+          </div>
+          <div id="lm-meta-details" style="font-size:12px; color:#64748B; background:#F7FAFE; padding:10px 12px; border-radius:10px; border:1px solid #D0E4FA;"></div>
+          <div style="display:flex; justify-content:flex-end; gap:10px;">
+            <button type="button" id="btn-cancel-lead-modal" class="btn btn-outline">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Lead</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- BACKUPS & RECOVERY MODAL -->
+    <div id="backups-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #E6F2FF; padding-bottom:10px;">
+          <h3 style="font-size:18px; font-weight:700; color:#102A56;">Backups &amp; Point-in-Time Recovery</h3>
+          <button type="button" id="btn-close-backups-modal" class="btn btn-outline btn-sm">Close</button>
+        </div>
+        <div id="backups-modal-alert" class="alert hidden"></div>
+        <div class="grid-2">
+          <div>
+            <div class="field-label" style="margin-bottom:8px;">Event Database Backups</div>
+            <div id="event-backups-list" style="display:grid; gap:8px; max-height:220px; overflow:auto;"></div>
+          </div>
+          <div>
+            <div class="field-label" style="margin-bottom:8px;">Event Leads CRM Backups</div>
+            <div id="lead-backups-list" style="display:grid; gap:8px; max-height:220px; overflow:auto;"></div>
+          </div>
+          <div>
+            <div class="field-label" style="margin-bottom:8px;">Resources Database Backups</div>
+            <div id="resource-backups-list" style="display:grid; gap:8px; max-height:220px; overflow:auto;"></div>
+          </div>
+          <div>
+            <div class="field-label" style="margin-bottom:8px;">Resource Leads Backups</div>
+            <div id="resource-lead-backups-list" style="display:grid; gap:8px; max-height:220px; overflow:auto;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/events/admin/admin.js"></script>
+  </body>
+</html>

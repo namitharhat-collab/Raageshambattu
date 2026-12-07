@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="ml" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/assets/Logo/raagesh-ambattu.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Android In-App WebView Bridge & PostMessage Error Guard -->
+    <script>
+      (function() {
+        if (typeof window !== 'undefined') {
+          var _origPostMessage = window.postMessage;
+          if (typeof _origPostMessage === 'function') {
+            window.postMessage = function() {
+              try {
+                return _origPostMessage.apply(window, arguments);
+              } catch (err) {
+                var m = err && err.message ? String(err.message) : '';
+                if (m.indexOf('Java object is gone') !== -1 || m.indexOf('Error invoking postMessage') !== -1) {
+                  return;
+                }
+                throw err;
+              }
+            };
+          }
+          window.addEventListener('error', function(e) {
+            var msg = (e && e.message) ? String(e.message) : '';
+            if (
+              msg.indexOf('Java object is gone') !== -1 ||
+              msg.indexOf('Error invoking postMessage') !== -1 ||
+              msg === 'Script error.'
+            ) {
+              if (e && e.stopImmediatePropagation) e.stopImmediatePropagation();
+              if (e && e.preventDefault) e.preventDefault();
+              return true;
+            }
+          }, true);
+        }
+      })();
+    </script>
+
+    <!-- Critical Asset Preload -->
+    <link rel="preload" as="image" href="/images/events/hooponopono-webinar-banner.png?v=20261125" fetchpriority="high" />
+
+    <!-- Primary SEO Meta Tags -->
+    <title>Heal Your Life with Ho'oponopono & EFT — Free Live Malayalam Webinar | Raagesh Ambattu</title>
+    <meta name="title" content="Heal Your Life with Ho'oponopono & EFT — Free Live Malayalam Webinar | Raagesh Ambattu" />
+    <meta name="description" content="പുരാതന ഹവായിയൻ ക്ഷമാപണ വിദ്യയായ ഹോ'ഓപോനോപോനോയും EFT ടാപ്പിംഗും സമന്വയിപ്പിച്ചുകൊണ്ടുള്ള സൗജന്യ ലൈവ് വെബിനാർ. 2026 നവംബർ 25, ബുധൻ വൈകുന്നേരം 8:00 PM IST." />
+    <meta name="keywords" content="Ho'oponopono Malayalam, EFT Tapping, Emotional Healing, Raagesh Ambattu, The Inner Awakener, Subconscious Mind Healing, Malayalam Webinar, Relationship Healing, Money Blocks" />
+    <meta name="author" content="Raagesh Ambattu" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#102A56" />
+    <link rel="canonical" href="https://raageshambattu.com/events/hooponopono-eft-healing" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://raageshambattu.com/events/hooponopono-eft-healing" />
+    <meta property="og:title" content="Heal Your Life with Ho'oponopono & EFT — Free Live Malayalam Webinar | Raagesh Ambattu" />
+    <meta property="og:description" content="മനസ്സിലെ ഭാരങ്ങളും ഉപബോധമനസ്സിലെ തടസ്സങ്ങളും മാറ്റി സമാധാനവും സമൃദ്ധിയും വീണ്ടെടുക്കൂ. സൗജന്യ ലൈവ് വെബിനാർ 2026 നവംബർ 25 ബുധനാഴ്ച." />
+    <meta property="og:image" content="https://raageshambattu.com/images/events/hooponopono-webinar-event.webp" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://raageshambattu.com/events/hooponopono-eft-healing" />
+    <meta property="twitter:title" content="Heal Your Life with Ho'oponopono & EFT — Free Live Malayalam Webinar" />
+    <meta property="twitter:description" content="സൗജന്യ ലൈവ് വെബിനാർ 2026 നവംബർ 25 ബുധനാഴ്ച 8:00 PM IST." />
+    <meta property="twitter:image" content="https://raageshambattu.com/images/events/hooponopono-webinar-event.webp" />
+
+    <!-- Fonts: Anek Malayalam & Anek Latin & DM Serif Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@300;400;500;600;700;800&family=Anek+Malayalam:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@300;400;500;600;700;800&family=Anek+Malayalam:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/css/main.css" />
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://raageshambattu.com/#person",
+          "name": "Raagesh Ambattu",
+          "jobTitle": "The Inner Awakener & Transformation Guide",
+          "url": "https://raageshambattu.com",
+          "image": "https://raageshambattu.com/assets/Images/RAAGESH-AMBATTU-24-1.png",
+          "sameAs": [
+            "https://www.linkedin.com/in/raagesh-ambattu-800039363/"
+          ],
+          "description": "Raagesh Ambattu is a mentor, manifestation coach and inner transformation guide in Kerala."
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://raageshambattu.com/#website",
+          "url": "https://raageshambattu.com",
+          "name": "Raagesh Ambattu — The Inner Awakener",
+          "publisher": {
+            "@id": "https://raageshambattu.com/#person"
+          }
+        },
+        {
+          "@type": "Event",
+          "@id": "https://raageshambattu.com/#hooponopono-webinar",
+          "name": "Heal Your Life with Ho'oponopono & EFT",
+          "description": "ഹോ'ഓപോനോപോനോ & EFT എനർജി ഹീലിംഗ് സൗജന്യ ലൈവ് വെബിനാർ.",
+          "startDate": "2026-11-25T20:00:00+05:30",
+          "endDate": "2026-11-25T21:30:00+05:30",
+          "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "location": {
+            "@type": "VirtualLocation",
+            "url": "https://raageshambattu.com/events/hooponopono-eft-healing"
+          },
+          "performer": {
+            "@id": "https://raageshambattu.com/#person"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR",
+            "availability": "https://schema.org/InStock",
+            "validFrom": "2026-11-01"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1420805400120525');
+    fbq('init', '1591873138545564');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1420805400120525&ev=PageView&noscript=1" alt=""
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "yxjyf7fekj");
+    </script>
+    <!-- End Microsoft Clarity -->
+  </head>
+  <body class="bg-[#F7FAFE] text-[#19263B] antialiased selection:bg-[#70BDFF] selection:text-[#102A56]">
+    <div class="flex flex-col min-h-screen bg-[#F7FAFE] text-[#19263B] antialiased">
+      
+      <!-- Global Website Header -->
+      <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 ease-out border-b bg-[#F7FAFE]/80 backdrop-blur-sm border-transparent py-4 sm:py-5">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+          <div class="flex items-center justify-between">
+            <a class="flex items-center gap-3.5 group focus:outline-none" href="/">
+              <div class="w-10 h-10 rounded-xl bg-white p-1 shadow-sm border border-[#D0E4FA] group-hover:border-[#70BDFF] transition-colors flex items-center justify-center">
+                <img alt="Raagesh Ambattu Monogram" class="w-full h-full object-contain" src="/assets/Logo/raagesh-logo-emblem.png">
+              </div>
+              <div class="flex flex-col text-left">
+                <span class="font-anek tracking-tight text-base sm:text-lg font-bold text-[#102A56] leading-none group-hover:text-[#2459A9] transition-colors">RAAGESH AMBATTU</span>
+                <span class="text-[11px] text-[#2459A9] tracking-wider uppercase mt-1 font-semibold">The Inner Awakener</span>
+              </div>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8 xl:gap-9" aria-label="Primary Navigation">
+              <a class="group font-anek text-[15px] font-medium tracking-normal transition-colors relative py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#19263B]/80 hover:text-[#2459A9]" href="/"><span>Home</span><span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#70BDFF]/70 rounded-full transition-all duration-300 group-hover:w-full"></span></a>
+              <a class="group font-anek text-[15px] font-medium tracking-normal transition-colors relative py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#19263B]/80 hover:text-[#2459A9]" href="/about"><span>About</span><span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#70BDFF]/70 rounded-full transition-all duration-300 group-hover:w-full"></span></a>
+              <a class="group font-anek text-[15px] font-medium tracking-normal transition-colors relative py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#19263B]/80 hover:text-[#2459A9]" href="/programs"><span>Programs</span><span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#70BDFF]/70 rounded-full transition-all duration-300 group-hover:w-full"></span></a>
+              <a class="group font-anek text-[15px] font-medium tracking-normal transition-colors relative py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#2459A9] font-semibold" href="/events"><span>Events</span><span class="absolute bottom-0 left-0 right-0 h-0.5 bg-[#70BDFF] rounded-full"></span></a>
+              <a href="/resources" class="group font-anek text-[15px] font-medium tracking-normal text-[#19263B]/80 hover:text-[#2459A9] transition-colors relative py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md"><span>Resources</span><span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#70BDFF] rounded-full transition-all duration-300 group-hover:w-full"></span></a>
+              <a class="group font-anek text-[15px] font-medium tracking-normal transition-colors relative py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#19263B]/80 hover:text-[#2459A9]" href="/contact"><span>Contact</span><span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#70BDFF]/70 rounded-full transition-all duration-300 group-hover:w-full"></span></a>
+            </nav>
+            <div class="hidden md:flex items-center">
+              <a class="btn-premium font-anek px-6 py-2.5 rounded-xl text-sm font-semibold tracking-normal bg-[#102A56] hover:bg-[#2459A9] text-white shadow-md shadow-[#102A56]/15 hover:shadow-lg hover:shadow-[#2459A9]/25" href="/programs">Explore Programs</a>
+            </div>
+            <div class="md:hidden flex items-center gap-3">
+              <a class="btn-premium font-anek px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#102A56] text-white sm:hidden" href="/programs">Programs</a>
+              <button class="p-2 rounded-xl text-[#102A56] hover:text-[#2459A9] hover:bg-[#E6F2FF] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9]" aria-label="Open Menu" aria-expanded="false" data-mobile-menu-toggle=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu w-6 h-6" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile Navigation Drawer -->
+      <div data-mobile-drawer="" class="fixed inset-0 z-50 md:hidden transition-opacity duration-300 opacity-0 pointer-events-none" aria-hidden="true">
+        <div data-mobile-overlay="" class="fixed inset-0 bg-[#102A56]/60 backdrop-blur-sm transition-opacity duration-300"></div>
+        <div class="mobile-panel fixed inset-y-0 right-0 max-w-xs w-full bg-[#F7FAFE] border-l border-[#D0E4FA] p-8 flex flex-col justify-between shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] translate-x-full">
+          <div>
+            <div class="flex items-center justify-between pb-6 border-b border-[#D0E4FA]">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-white p-1 border border-[#D0E4FA] flex items-center justify-center"><img alt="Logo" class="w-full h-full object-contain" src="/assets/Logo/raagesh-logo-emblem.png"></div>
+                <div class="text-left">
+                  <div class="font-anek font-bold text-sm text-[#102A56]">RAAGESH AMBATTU</div>
+                  <div class="font-anek text-[11px] text-[#2459A9] tracking-wider uppercase font-medium">The Inner Awakener</div>
+                </div>
+              </div>
+              <button class="p-1.5 text-[#64748B] hover:text-[#102A56] rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9]" aria-label="Close" data-mobile-close=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x w-5 h-5" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+            </div>
+            <nav class="py-8 space-y-5 text-left" aria-label="Mobile Navigation">
+              <a class="font-anek block text-lg font-medium tracking-normal transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#19263B] hover:text-[#2459A9]" href="/">Home</a>
+              <a class="font-anek block text-lg font-medium tracking-normal transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#19263B] hover:text-[#2459A9]" href="/about">About</a>
+              <a class="font-anek block text-lg font-medium tracking-normal transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#19263B] hover:text-[#2459A9]" href="/programs">Programs</a>
+              <a class="font-anek block text-lg font-medium tracking-normal transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#2459A9] font-bold" href="/events">Events</a>
+              <a href="/resources" class="font-anek block text-lg font-medium tracking-normal text-[#19263B] hover:text-[#2459A9] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md">Resources</a>
+              <a class="font-anek block text-lg font-medium tracking-normal transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#19263B] hover:text-[#2459A9]" href="/contact">Contact</a>
+            </nav>
+          </div>
+          <div class="pt-6 border-t border-[#D0E4FA] space-y-4">
+            <a class="btn-premium font-anek w-full block text-center py-3.5 px-4 rounded-xl bg-[#2459A9] text-white text-sm font-semibold tracking-normal shadow-md" href="/programs">Explore Programs</a>
+            <p class="font-anek text-xs text-[#64748B] text-center">Subconscious Architecture &amp; Mentoring</p>
+          </div>
+        </div>
+      </div>
+
+      <main class="flex-1">
+        <div class="bg-[#F7FAFE] text-[#19263B] selection:bg-[#70BDFF] selection:text-[#102A56] relative">
+          
+          <!-- HERO SECTION -->
+          <section id="hero" class="relative pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 border-b border-[#D0E4FA] overflow-hidden">
+            <div class="absolute top-0 right-0 w-1/2 h-full blue-gradient-hero pointer-events-none opacity-50"></div>
+            <div class="absolute -top-32 right-1/4 w-[450px] h-[450px] bg-[#70BDFF]/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-start">
+                
+                <!-- Left Column: Compelling Hook, Art Banner & Event Specs -->
+                <div class="lg:col-span-7 space-y-6 text-left">
+                  <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#E6F2FF] text-[#2459A9] border border-[#70BDFF]/40 font-anek text-xs font-bold tracking-wider uppercase animate-hero-eyebrow">
+                    <span>FREE LIVE WEBINAR · IN MALAYALAM</span>
+                  </div>
+
+                  <div class="w-full aspect-[4/1] rounded-xl sm:rounded-2xl overflow-hidden border border-[#D0E4FA] bg-[#102A56] shadow-sm animate-chakra-glow card-lift-hover">
+                    <img alt="Heal Your Life with Ho'oponopono & EFT Live Malayalam Webinar with Raagesh Ambattu" class="w-full h-full object-cover object-center card-zoom-img" fetchpriority="high" decoding="async" src="/images/events/hooponopono-webinar-banner.png?v=20261125">
+                  </div>
+
+                  <h1 class="font-display-hero text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-bold text-[#102A56] leading-[1.12] tracking-tight animate-hero-headline">
+                    മനസ്സിലെ ഭാരങ്ങളും ഉപബോധമനസ്സിലെ തടസ്സങ്ങളും മാറ്റി സമാധാനവും സമൃദ്ധിയും വീണ്ടെടുക്കൂ!
+                  </h1>
+
+                  <p class="font-card-title text-base sm:text-lg lg:text-xl font-semibold text-[#2459A9] leading-snug animate-hero-paragraph">
+                    Heal Your Life with Ho'oponopono &amp; EFT — 90 Minutes Live Transformation Session
+                  </p>
+
+                  <p class="font-body-editorial text-sm sm:text-base text-[#64748B] leading-relaxed max-w-xl animate-hero-paragraph">
+                    പുരാതന ഹവായിയൻ ക്ഷമാപണ വിദ്യയായ <strong class="text-[#102A56] font-semibold">ഹോ'ഓപോനോപോനോയും (Ho'oponopono)</strong>, വികാരവിമുക്തി നൽകുന്ന <strong class="text-[#102A56] font-semibold">EFT എനർജി ടാപ്പിംഗും (Emotional Freedom Techniques)</strong> സമന്വയിപ്പിച്ചുകൊണ്ടുള്ള സൗജന്യ ലൈവ് സെഷൻ. മനസ്സിലെ ഭാരങ്ങൾ മാറ്റി സമാധാനവും സമൃദ്ധിയും വീണ്ടെടുക്കൂ.
+                  </p>
+
+                  <!-- 4-Column Quick Session Meta Card -->
+                  <div class="p-4 rounded-2xl bg-white border border-[#D0E4FA] shadow-sm max-w-xl animate-hero-actions card-lift-hover">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-anek text-xs">
+                      <div class="space-y-0.5">
+                        <span class="text-[10px] uppercase font-bold text-[#64748B] tracking-wider block">Date</span>
+                        <span class="font-bold text-[#102A56] flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar w-3.5 h-3.5 text-[#2459A9] shrink-0" aria-hidden="true"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path></svg>25 Nov 2026</span>
+                      </div>
+                      <div class="space-y-0.5">
+                        <span class="text-[10px] uppercase font-bold text-[#64748B] tracking-wider block">Time (IST)</span>
+                        <span class="font-bold text-[#102A56] flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock w-3.5 h-3.5 text-[#2459A9] shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>8:00–9:30 PM</span>
+                      </div>
+                      <div class="space-y-0.5">
+                        <span class="text-[10px] uppercase font-bold text-[#64748B] tracking-wider block">Language</span>
+                        <span class="font-bold text-[#102A56] flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-earth lucide-globe-2 w-3.5 h-3.5 text-[#2459A9] shrink-0" aria-hidden="true"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"></path><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"></path><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"></path><circle cx="12" cy="12" r="10"></circle></svg>Malayalam</span>
+                      </div>
+                      <div class="space-y-0.5">
+                        <span class="text-[10px] uppercase font-bold text-[#2459A9] tracking-wider block">Access</span>
+                        <span class="font-bold text-[#2459A9] block">100% Free</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Host Summary Badge -->
+                  <div class="flex items-center gap-4 pt-1 animate-hero-actions">
+                    <div class="w-12 h-12 rounded-xl overflow-hidden border border-[#D0E4FA] bg-[#102A56] shrink-0 shadow-sm">
+                      <img alt="Raagesh Ambattu" class="w-full h-full object-cover object-top" loading="lazy" src="/assets/Images/RAAGESH-AMBATTU-24-1.png">
+                    </div>
+                    <div class="font-anek text-xs text-[#64748B] leading-relaxed max-w-md text-left">
+                      <span class="font-semibold text-[#102A56] block">Official Live Mentoring Experience</span>
+                      Led by Raagesh Ambattu — The Inner Awakener &amp; Transformation Guide.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Column: Registration Card -->
+                <div class="lg:col-span-5 w-full">
+                  <div id="register" class="scroll-mt-28 sm:scroll-mt-32 rounded-2xl sm:rounded-3xl bg-white border border-[#D0E4FA] shadow-[0_16px_48px_rgba(16,42,86,0.08)] p-6 sm:p-7 lg:p-8 text-left relative overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#102A56] via-[#2459A9] to-[#70BDFF]"></div>
+                    
+                    <div class="space-y-2 mb-6">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-anek text-[11px] font-bold tracking-wider uppercase text-[#2459A9] bg-[#E6F2FF] px-2.5 py-1 rounded-full border border-[#70BDFF]/40">FREE LIVE WEBINAR</span>
+                        <span class="font-anek text-xs font-semibold text-[#102A56] tracking-tight">25 NOV 2026 · 8:00–9:30 PM IST</span>
+                      </div>
+                      <h2 class="font-editorial-heading text-2xl sm:text-[26px] font-bold text-[#102A56] tracking-tight leading-tight pt-1">
+                        Reserve Your Free Spot
+                      </h2>
+                      <p class="font-body-editorial text-xs sm:text-sm text-[#64748B] leading-relaxed">
+                        സൗജന്യ സീറ്റ് റിസർവ് ചെയ്യൂ. 90 മിനിറ്റ് ലൈവ് മലയാളം വെബിനാർ.
+                      </p>
+                    </div>
+
+                    <div id="form-general-alert" role="alert" aria-live="polite" class="hidden mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm flex items-start gap-2.5"></div>
+                    <div id="generalAlert" data-general-alert class="hidden"></div>
+
+                    <form id="hooponopono-form" novalidate="" class="space-y-4" data-location-tag="hero_registration_card">
+                      <input type="text" name="website_url_check" class="hidden" tabindex="-1" autocomplete="off" style="display:none!important;" aria-hidden="true" />
+                      <div>
+                        <label for="fullName" class="font-anek text-xs font-semibold text-[#102A56] block mb-1">പൂർണ്ണ നാമം (Full Name) <span class="text-rose-600">*</span></label>
+                        <input id="fullName" name="fullName" placeholder="നിങ്ങളുടെ പേര് നൽകുക" aria-required="true" aria-invalid="false" autocomplete="name" autocapitalize="words" spellcheck="false" class="field-input font-anek w-full px-3.5 py-3 rounded-xl border text-sm text-[#19263B] placeholder-[#94A3B8] transition-all duration-200 border-[#D0E4FA] bg-[#F7FAFE] hover:border-[#70BDFF] focus:border-[#2459A9] focus:bg-white focus:ring-2 focus:ring-[#70BDFF]/20 min-h-[48px] touch-manipulation" type="text" value="">
+                        <p id="fullName-error" class="hidden font-anek text-[11px] text-rose-600 mt-1 flex items-center gap-1 field-error-msg input-error-msg"></p>
+                      </div>
+
+                      <div>
+                        <label for="email" class="font-anek text-xs font-semibold text-[#102A56] block mb-1">ഇമെയിൽ വിലാസം (Email Address) <span class="text-rose-600">*</span></label>
+                        <input id="email" name="email" placeholder="name@example.com" aria-required="true" aria-invalid="false" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" class="field-input font-anek w-full px-3.5 py-3 rounded-xl border text-sm text-[#19263B] placeholder-[#94A3B8] transition-all duration-200 border-[#D0E4FA] bg-[#F7FAFE] hover:border-[#70BDFF] focus:border-[#2459A9] focus:bg-white focus:ring-2 focus:ring-[#70BDFF]/20 min-h-[48px] touch-manipulation" type="email" value="">
+                        <p id="email-error" class="hidden font-anek text-[11px] text-rose-600 mt-1 flex items-center gap-1 field-error-msg input-error-msg"></p>
+                      </div>
+
+                      <div>
+                        <label for="whatsapp" class="font-anek text-xs font-semibold text-[#102A56] block mb-1">വാട്സാപ്പ് നമ്പർ (WhatsApp Number) <span class="text-rose-600">*</span></label>
+                        <div class="flex gap-2">
+                          <select id="countryCode" name="countryCode" aria-label="Country calling code" class="font-anek w-28 sm:w-32 px-2.5 py-3 rounded-xl border border-[#D0E4FA] bg-[#F7FAFE] text-xs font-medium text-[#102A56] focus:border-[#2459A9] focus:bg-white focus:ring-2 focus:ring-[#70BDFF]/20 transition-all shrink-0 min-h-[48px] touch-manipulation">
+                            <option value="+91">IN (+91)</option>
+                            <option value="+971">UAE (+971)</option>
+                            <option value="+968">OM (+968)</option>
+                            <option value="+974">QA (+974)</option>
+                            <option value="+965">KW (+965)</option>
+                            <option value="+966">SA (+966)</option>
+                            <option value="+973">BH (+973)</option>
+                            <option value="+44">UK (+44)</option>
+                            <option value="+1">US/CA (+1)</option>
+                            <option value="+65">SG (+65)</option>
+                            <option value="+60">MY (+60)</option>
+                            <option value="+61">AU (+61)</option>
+                            <option value="+49">DE (+49)</option>
+                            <option value="+353">IE (+353)</option>
+                          </select>
+                          <input id="whatsapp" name="whatsapp" placeholder="വാട്സാപ്പ് നമ്പർ നൽകുക" aria-required="true" aria-invalid="false" autocomplete="tel" inputmode="tel" class="field-input font-anek flex-1 px-3.5 py-3 rounded-xl border text-sm text-[#19263B] placeholder-[#94A3B8] transition-all duration-200 border-[#D0E4FA] bg-[#F7FAFE] hover:border-[#70BDFF] focus:border-[#2459A9] focus:bg-white focus:ring-2 focus:ring-[#70BDFF]/20 min-h-[48px] touch-manipulation" type="tel" value="">
+                        </div>
+                        <p id="whatsapp-error" class="hidden font-anek text-[11px] text-rose-600 mt-1 flex items-center gap-1 field-error-msg input-error-msg"></p>
+                      </div>
+
+                      <div>
+                        <label for="city" class="font-anek text-xs font-semibold text-[#102A56] block mb-1">സ്ഥലം / ജില്ല (City / Place) <span class="text-rose-600">*</span></label>
+                        <input id="city" name="city" placeholder="ഉദാ: കൊച്ചി, കോഴിക്കോട്, ദുബായ്" aria-required="true" aria-invalid="false" autocomplete="address-level2" autocapitalize="words" spellcheck="false" class="field-input font-anek w-full px-3.5 py-3 rounded-xl border text-sm text-[#19263B] placeholder-[#94A3B8] transition-all duration-200 border-[#D0E4FA] bg-[#F7FAFE] hover:border-[#70BDFF] focus:border-[#2459A9] focus:bg-white focus:ring-2 focus:ring-[#70BDFF]/20 min-h-[48px] touch-manipulation" type="text" value="">
+                        <p id="city-error" class="hidden font-anek text-[11px] text-rose-600 mt-1 flex items-center gap-1 field-error-msg input-error-msg"></p>
+                      </div>
+
+                      <div class="pt-1">
+                        <label class="flex items-start gap-2.5 cursor-pointer group select-none min-h-[44px] touch-manipulation">
+                          <input id="whatsappConsent" name="whatsappConsent" checked="" class="mt-0.5 w-4 h-4 rounded border-[#D0E4FA] text-[#2459A9] focus:ring-[#70BDFF] cursor-pointer" type="checkbox">
+                          <span class="font-anek text-xs text-[#64748B] leading-tight">ഇവന്റ് ലിങ്കുകളും വെബിനാർ ഓർമ്മപ്പെടുത്തലുകളും വാട്സാപ്പ് വഴി ലഭിക്കാൻ സമ്മതിക്കുന്നു.</span>
+                        </label>
+                      </div>
+
+                      <div class="pt-2 space-y-2.5">
+                        <button type="submit" data-location-tag="hero_registration_card" class="w-full py-4 px-6 rounded-xl bg-[#102A56] hover:bg-[#2459A9] active:scale-[0.98] text-white font-bold text-xs sm:text-sm tracking-wider uppercase shadow-md shadow-[#102A56]/15 hover:shadow-lg hover:shadow-[#2459A9]/20 disabled:opacity-75 disabled:cursor-not-allowed flex items-center justify-center gap-2 group cursor-pointer btn-premium min-h-[48px] touch-manipulation transition-transform">
+                          <span>സൗജന്യ സീറ്റ് റിസർവ് ചെയ്യൂ</span>
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4 transform group-hover:translate-x-1 transition-transform" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                        </button>
+                        <p class="font-anek text-center text-xs text-[#2459A9] font-medium">സൗജന്യ രജിസ്ട്രേഷൻ · 90 മിനിറ്റ് ലൈവ് ട്രാൻസ്ഫോർമേഷൻ</p>
+                        
+                        <div class="pt-1 border-t border-[#D0E4FA]/60 flex items-center justify-center gap-1.5 text-center">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check w-3.5 h-3.5 text-emerald-600 shrink-0" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                          <p class="font-anek text-[11px] text-[#64748B]">താങ്കളുടെ വിവരങ്ങൾ തികച്ചും സുരക്ഷിതമായിരിക്കും. <a class="text-[#2459A9] underline hover:text-[#102A56]" href="/privacy">Privacy Policy</a></p>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 2: SUBCONSCIOUS AWARENESS -->
+          <section class="py-20 sm:py-28 bg-white border-b border-[#D0E4FA]">
+            <div class="max-w-6xl mx-auto px-6 sm:px-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                <div class="lg:col-span-7 space-y-6 text-left">
+                  <div data-reveal="fade-up">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-6 h-px bg-[#2459A9]"></span>
+                      <span class="font-anek text-xs font-semibold tracking-wider text-[#2459A9] uppercase">Subconscious Awareness</span>
+                    </div>
+                    <h2 class="font-editorial-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#102A56] tracking-tight leading-tight mt-4">
+                      Have You Ever Felt Like You're Trying, But Still Not Moving Forward?
+                    </h2>
+                    <div class="space-y-4 font-body-editorial text-sm sm:text-base text-[#64748B] leading-relaxed mt-4">
+                      <p>എത്ര കഠിനാധ്വാനം ചെയ്താലും ചില കാര്യങ്ങളിൽ പ്രതീക്ഷിച്ച വിജയം കാണാൻ സാധിക്കുന്നില്ലേ? റിലേഷൻഷിപ്പുകളിൽ നിരന്തരമായ തെറ്റിദ്ധാരണകൾ, പണവുമായി ബന്ധപ്പെട്ട ഭയം, ആത്മവിശ്വാസക്കുറവ് അല്ലെങ്കിൽ മനസ്സിൽ ഒരിക്കലും മാറാത്ത ഉത്കണ്ഠകൾ അനുഭവപ്പെടുന്നുണ്ടോ?</p>
+                      <p>നമ്മുടെ മനസ്സിന്റെ 95% നിയന്ത്രിക്കുന്നത് ഉപബോധമനസ്സിലെ മുൻകാല ഓർമ്മകളും വിശ്വാസങ്ങളുമാണ്. ഹോ'ഓപോനോപോനോയിലൂടെയും EFT ടാപ്പിംഗിലൂടെയും ആന്തരിക തടസ്സങ്ങൾ തിരിച്ചറിഞ്ഞ് സ്വയം ശുദ്ധീകരിക്കാൻ ഈ ലൈവ് സെഷൻ സഹായിക്കും.</p>
+                    </div>
+                    <div class="p-5 sm:p-6 rounded-2xl bg-[#F7FAFE] border border-[#D0E4FA] shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5 mt-6 card-lift-hover">
+                      <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shrink-0 border-2 border-[#70BDFF]/40 bg-[#102A56] shadow-sm">
+                        <img alt="Raagesh Ambattu" class="w-full h-full object-cover object-top" loading="lazy" src="/assets/Images/RAAGESH-AMBATTU-24-1.png">
+                      </div>
+                      <div class="space-y-1.5 flex-1 text-left">
+                        <blockquote class="font-serif italic text-base sm:text-lg text-[#102A56] leading-snug">
+                          "You don’t attract what you want. You attract what you internally believe you deserve."
+                        </blockquote>
+                        <div class="flex items-center gap-2">
+                          <span class="w-4 h-px bg-[#2459A9]"></span>
+                          <span class="font-anek text-xs font-semibold text-[#2459A9] uppercase tracking-wider">Raagesh Ambattu</span>
+                          <span class="text-[11px] text-[#64748B]">· The Inner Awakener</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-5 text-left">
+                  <div data-reveal="fade-up">
+                    <div class="p-7 sm:p-8 rounded-3xl bg-gradient-to-br from-[#102A56] via-[#143568] to-[#0A1B38] text-white space-y-6 shadow-xl border border-[#2459A9] card-lift-hover">
+                      <div class="space-y-1">
+                        <span class="text-[11px] uppercase tracking-wider text-[#70BDFF] font-semibold block">Core Reflective Pillars</span>
+                        <h3 class="font-editorial-heading text-xl font-bold text-white">What We Unpack Together</h3>
+                      </div>
+                      <div class="space-y-4 font-anek text-xs sm:text-sm">
+                        <div class="flex items-start gap-3">
+                          <div class="w-8 h-8 rounded-xl bg-[#2459A9] text-[#70BDFF] flex items-center justify-center shrink-0 font-bold">01</div>
+                          <div>
+                            <strong class="text-white block font-semibold text-sm">ആന്തരിക ശുദ്ധീകരണം (Inner Cleansing)</strong>
+                            <p class="text-[#E6F2FF]/80 text-xs leading-relaxed mt-0.5">ഹോ'ഓപോനോപോനോ ക്ഷമാപണ വിദ്യയിലൂടെ മനസ്സിലെ കുറ്റബോധവും മുൻകാല കൈപ്പേറിയ അനുഭവങ്ങളും മായ്ച്ചുകളയുക.</p>
+                          </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                          <div class="w-8 h-8 rounded-xl bg-[#2459A9] text-[#70BDFF] flex items-center justify-center shrink-0 font-bold">02</div>
+                          <div>
+                            <strong class="text-white block font-semibold text-sm">വൈകാരിക വിമുക്തി (Emotional Freedom)</strong>
+                            <p class="text-[#E6F2FF]/80 text-xs leading-relaxed mt-0.5">EFT അക്യുപ്രഷർ ടാപ്പിംഗ് പോയിന്റുകളിലൂടെ ശരീരത്തിലെയും മനസ്സിന്റെയും സ്ട്രെസ്സ് തൽക്ഷണം അയച്ചുവിടുക.</p>
+                          </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                          <div class="w-8 h-8 rounded-xl bg-[#2459A9] text-[#70BDFF] flex items-center justify-center shrink-0 font-bold">03</div>
+                          <div>
+                            <strong class="text-white block font-semibold text-sm">സമൃദ്ധി ബോധം (Wealth &amp; Harmony)</strong>
+                            <p class="text-[#E6F2FF]/80 text-xs leading-relaxed mt-0.5">പണത്തോടും ബന്ധങ്ങളോടുമുള്ള ഉപബോധമനസ്സിലെ തെറ്റായ കാഴ്ചപ്പാടുകൾ മാറ്റി സമൃദ്ധി ആകർഷിക്കുക.</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="pt-2">
+                        <button type="button" data-scroll-to="register" data-location-tag="subconscious_awareness" aria-label="RESERVE MY FREE SPOT" class="font-anek group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#70BDFF] hover:bg-[#9AD1FF] text-[#102A56] shadow-lg shadow-[#70BDFF]/20 hover:shadow-xl hover:shadow-[#70BDFF]/30 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 font-bold uppercase tracking-wider cursor-pointer px-7 py-3.5 text-sm font-semibold tracking-wide w-full">
+                          <span>RESERVE MY FREE SPOT</span>
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4 transform group-hover:translate-x-1 transition-transform" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 3: CURRICULAR EXPLORATION -->
+          <section class="py-20 sm:py-28 bg-[#F7FAFE] border-b border-[#D0E4FA]">
+            <div class="max-w-5xl mx-auto px-6 sm:px-8 text-left space-y-12">
+              <div data-reveal="fade-up">
+                <div class="space-y-3 max-w-2xl">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-6 h-px bg-[#2459A9]"></span>
+                    <span class="font-anek text-xs font-semibold tracking-wider text-[#2459A9] uppercase">Curricular Exploration</span>
+                  </div>
+                  <h2 class="font-editorial-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#102A56] tracking-tight">
+                    What You'll Discover During the Webinar
+                  </h2>
+                  <p class="font-body-editorial text-sm sm:text-base text-[#64748B]">
+                    നാല് സുപ്രധാന ഘട്ടങ്ങളിലൂടെ ഉപബോധമനസ്സിനെ ശുദ്ധീകരിക്കുന്ന ആഴത്തിലുള്ള പഠനം.
+                  </p>
+                </div>
+              </div>
+
+              <div data-stagger="90" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+                
+                <!-- Focus Area 01: Sacred Phrases -->
+                <div class="h-full">
+                  <div class="rounded-2xl sm:rounded-3xl bg-white border border-[#D0E4FA] hover:border-[#2459A9] shadow-sm text-left overflow-hidden flex flex-col justify-between card-lift-hover group">
+                    <div>
+                      <div class="relative aspect-video w-full overflow-hidden bg-[#102A56]">
+                        <img alt="The 4 Sacred Healing Phrases" loading="lazy" class="w-full h-full object-cover card-zoom-img" src="/images/events/chakra-curriculum-seven-chakras.webp">
+                        <div class="absolute top-3.5 left-3.5">
+                          <span class="font-anek text-xs font-bold px-2.5 py-1 rounded-full bg-[#102A56]/85 backdrop-blur-md text-[#70BDFF] border border-[#70BDFF]/30 shadow-sm">01</span>
+                        </div>
+                      </div>
+                      <div class="p-6 sm:p-7 space-y-2.5">
+                        <div class="flex items-center gap-2">
+                          <span class="text-[11px] font-bold font-anek uppercase tracking-wider text-[#2459A9]">Focus Area 01</span>
+                        </div>
+                        <h3 class="font-card-title text-lg sm:text-xl font-bold text-[#102A56] group-hover:text-[#2459A9] transition-colors leading-snug">
+                          The 4 Sacred Healing Phrases (ഹോ'ഓപോനോപോനോ രഹസ്യം)
+                        </h3>
+                        <p class="font-body-editorial text-xs sm:text-sm text-[#64748B] leading-relaxed">
+                          I am sorry, Please forgive me, Thank you, I love you — ഈ നാല് വാക്യങ്ങൾ എങ്ങനെയാണ് ഉപബോധമനസ്സിലെ മുൻകാല നെഗറ്റീവ് മെമ്മറികളെ ഡിലീറ്റ് ചെയ്യുന്നതെന്ന് മനസ്സിലാക്കുക.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-0 font-anek text-xs text-[#2459A9] font-medium flex items-center gap-1.5">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2 w-3.5 h-3.5 text-[#2459A9]" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+                      <span>Explored live during the 90-minute session</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Focus Area 02: Emotional Freedom Techniques -->
+                <div class="h-full">
+                  <div class="rounded-2xl sm:rounded-3xl bg-white border border-[#D0E4FA] hover:border-[#2459A9] shadow-sm text-left overflow-hidden flex flex-col justify-between card-lift-hover group">
+                    <div>
+                      <div class="relative aspect-video w-full overflow-hidden bg-[#102A56]">
+                        <img alt="Emotional Freedom Techniques EFT" loading="lazy" class="w-full h-full object-cover card-zoom-img" src="/images/events/chakra-curriculum-inner-patterns.webp">
+                        <div class="absolute top-3.5 left-3.5">
+                          <span class="font-anek text-xs font-bold px-2.5 py-1 rounded-full bg-[#102A56]/85 backdrop-blur-md text-[#70BDFF] border border-[#70BDFF]/30 shadow-sm">02</span>
+                        </div>
+                      </div>
+                      <div class="p-6 sm:p-7 space-y-2.5">
+                        <div class="flex items-center gap-2">
+                          <span class="text-[11px] font-bold font-anek uppercase tracking-wider text-[#2459A9]">Focus Area 02</span>
+                        </div>
+                        <h3 class="font-card-title text-lg sm:text-xl font-bold text-[#102A56] group-hover:text-[#2459A9] transition-colors leading-snug">
+                          Emotional Freedom Techniques (EFT എനർജി ടാപ്പിംഗ്)
+                        </h3>
+                        <p class="font-body-editorial text-xs sm:text-sm text-[#64748B] leading-relaxed">
+                          ശരീരത്തിലെ നിർദ്ദിഷ്ട എനർജി മെറിഡിയനുകളിൽ വിരലുകളാൽ ടാപ്പ് ചെയ്തുകൊണ്ട് വർഷങ്ങളായി അടിഞ്ഞുകൂടിയ ഭയവും ദേഷ്യവും ഉത്കണ്ഠയും മിനിറ്റുകൾക്കുള്ളിൽ അയച്ചുവിടുന്ന വിദ്യ.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-0 font-anek text-xs text-[#2459A9] font-medium flex items-center gap-1.5">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2 w-3.5 h-3.5 text-[#2459A9]" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+                      <span>Explored live during the 90-minute session</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Focus Area 03: Relationship & Money Blocks -->
+                <div class="h-full">
+                  <div class="rounded-2xl sm:rounded-3xl bg-white border border-[#D0E4FA] hover:border-[#2459A9] shadow-sm text-left overflow-hidden flex flex-col justify-between card-lift-hover group">
+                    <div>
+                      <div class="relative aspect-video w-full overflow-hidden bg-[#102A56]">
+                        <img alt="Relationship & Money Blocks" loading="lazy" class="w-full h-full object-cover card-zoom-img" src="/images/events/chakra-curriculum-intention-awareness.webp">
+                        <div class="absolute top-3.5 left-3.5">
+                          <span class="font-anek text-xs font-bold px-2.5 py-1 rounded-full bg-[#102A56]/85 backdrop-blur-md text-[#70BDFF] border border-[#70BDFF]/30 shadow-sm">03</span>
+                        </div>
+                      </div>
+                      <div class="p-6 sm:p-7 space-y-2.5">
+                        <div class="flex items-center gap-2">
+                          <span class="text-[11px] font-bold font-anek uppercase tracking-wider text-[#2459A9]">Focus Area 03</span>
+                        </div>
+                        <h3 class="font-card-title text-lg sm:text-xl font-bold text-[#102A56] group-hover:text-[#2459A9] transition-colors leading-snug">
+                          റിലേഷൻഷിപ്പ് &amp; മണി ബ്ലോക്ക് മാറ്റിയെടുക്കൽ
+                        </h3>
+                        <p class="font-body-editorial text-xs sm:text-sm text-[#64748B] leading-relaxed">
+                          പണവും ബന്ധങ്ങളും നമ്മിൽ നിന്ന് അകന്നുപോകുന്നത് ബാഹ്യ കാരണങ്ങളാലല്ല, മറിച്ച് ആന്തരിക ആവൃത്തിയിലെ ബ്ലോക്കുകൾ മൂലമാണ്. അവ എളുപ്പത്തിൽ സ്വയം എങ്ങനെ അഴിച്ചെടുക്കാമെന്ന് പഠിക്കുക.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-0 font-anek text-xs text-[#2459A9] font-medium flex items-center gap-1.5">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2 w-3.5 h-3.5 text-[#2459A9]" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+                      <span>Explored live during the 90-minute session</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Focus Area 04: Live Guided Healing -->
+                <div class="h-full">
+                  <div class="rounded-2xl sm:rounded-3xl bg-white border border-[#D0E4FA] hover:border-[#2459A9] shadow-sm text-left overflow-hidden flex flex-col justify-between card-lift-hover group">
+                    <div>
+                      <div class="relative aspect-video w-full overflow-hidden bg-[#102A56]">
+                        <img alt="Live Guided Healing Experience" loading="lazy" class="w-full h-full object-cover card-zoom-img" src="/images/events/chakra-curriculum-meditation-reflection.webp">
+                        <div class="absolute top-3.5 left-3.5">
+                          <span class="font-anek text-xs font-bold px-2.5 py-1 rounded-full bg-[#102A56]/85 backdrop-blur-md text-[#70BDFF] border border-[#70BDFF]/30 shadow-sm">04</span>
+                        </div>
+                      </div>
+                      <div class="p-6 sm:p-7 space-y-2.5">
+                        <div class="flex items-center gap-2">
+                          <span class="text-[11px] font-bold font-anek uppercase tracking-wider text-[#2459A9]">Focus Area 04</span>
+                        </div>
+                        <h3 class="font-card-title text-lg sm:text-xl font-bold text-[#102A56] group-hover:text-[#2459A9] transition-colors leading-snug">
+                          ലൈവ് ഗൈഡഡ് ഹീലിംഗ് മെഡിറ്റേഷൻ (Live Guided Experience)
+                        </h3>
+                        <p class="font-body-editorial text-xs sm:text-sm text-[#64748B] leading-relaxed">
+                          രാഗേഷ് അമ്പാട്ടു നേരിട്ട് നയിക്കുന്ന തത്സമയ ഹീലിംഗ് ധ്യാനം. ആഴത്തിലുള്ള ആന്തരിക സമാധാനവും ശുദ്ധീകരണവും ആദ്യമായി അനുഭവവേദ്യമാകുന്ന അസുലഭ നിമിഷങ്ങൾ.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-0 font-anek text-xs text-[#2459A9] font-medium flex items-center gap-1.5">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2 w-3.5 h-3.5 text-[#2459A9]" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+                      <span>Explored live during the 90-minute session</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="pt-2 text-center sm:text-left flex flex-wrap items-center gap-4">
+                <button type="button" data-scroll-to="register" data-location-tag="curriculum_exploration" aria-label="SAVE MY SEAT" class="font-anek group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#70BDFF] hover:bg-[#9AD1FF] text-[#102A56] shadow-lg shadow-[#70BDFF]/20 hover:shadow-xl hover:shadow-[#70BDFF]/30 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 font-bold uppercase tracking-wider cursor-pointer px-7 py-3.5 text-sm font-semibold tracking-wide ">
+                  <span>SAVE MY SEAT</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4 transform group-hover:translate-x-1 transition-transform" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </button>
+                <span class="font-anek text-xs text-[#64748B]">Curated for live Malayalam interaction · Free enrollment</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 4: COMMUNITY REFLECTIONS -->
+          <section class="py-20 sm:py-28 bg-white border-b border-[#D0E4FA]">
+            <div class="max-w-6xl mx-auto px-6 sm:px-8 text-left space-y-12">
+              <div data-reveal="fade-up">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                  <div class="space-y-3 max-w-2xl">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-6 h-px bg-[#2459A9]"></span>
+                      <span class="font-anek text-xs font-semibold tracking-wider text-[#2459A9] uppercase">Community Reflections</span>
+                    </div>
+                    <h2 class="font-editorial-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#102A56] tracking-tight">
+                      Real Experiences. Personal Journeys.
+                    </h2>
+                    <p class="font-body-editorial text-sm sm:text-base text-[#64748B]">
+                      Explore the experiences shared by people from our transformation community.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div data-stagger="90" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                
+                <!-- Story 1 -->
+                <div class="h-full">
+                  <div role="button" tabindex="0" class="group cursor-pointer rounded-2xl sm:rounded-3xl overflow-hidden border border-[#D0E4FA] bg-white hover:border-[#2459A9] card-lift-hover shadow-sm text-left flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-[#2459A9]" aria-label="Watch testimonial video: I Am Very Much Free" data-video-src="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES.mp4" data-video-poster="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES.jpg" data-video-theme="Emotional Freedom & Inner Peace" data-video-headline="I Am Very Much Free" data-video-quote="After years of carrying emotional weight and heavy expectations, the inner shift felt like breathing fresh air for the first time. The feeling of freedom from within changed how I relate to everything." data-video-participant="Client Transformation Story">
+                    <div>
+                      <div class="relative aspect-video bg-black overflow-hidden">
+                        <img alt="Thumbnail of I Am Very Much Free" loading="lazy" class="w-full h-full object-cover card-zoom-img opacity-90 group-hover:opacity-100" src="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES.jpg">
+                        <div class="absolute inset-0 bg-[#102A56]/30 group-hover:bg-[#102A56]/20 transition-colors flex items-center justify-center">
+                          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#70BDFF] text-[#102A56] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play w-5 h-5 ml-0.5 fill-[#102A56]" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>
+                          </div>
+                        </div>
+                        <div class="absolute bottom-3 left-3">
+                          <span class="font-anek text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#102A56]/85 backdrop-blur-md text-[#70BDFF] border border-[#70BDFF]/30">Watch Story</span>
+                        </div>
+                      </div>
+                      <div class="p-6 space-y-2.5">
+                        <span class="font-anek text-xs font-semibold uppercase tracking-wider text-[#2459A9] block">Emotional Freedom &amp; Inner Peace</span>
+                        <h3 class="font-card-title text-lg sm:text-xl font-bold text-[#102A56] leading-snug group-hover:text-[#2459A9] transition-colors">"I Am Very Much Free"</h3>
+                        <p class="font-body-editorial text-xs sm:text-sm text-[#64748B] italic leading-relaxed line-clamp-3">"After years of carrying emotional weight, learning Ho'oponopono and subconscious clearing felt like breathing fresh air for the first time."</p>
+                      </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-0 font-anek text-xs text-[#2459A9] font-medium flex items-center gap-1.5">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play w-3.5 h-3.5" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>
+                      <span>Click to play video reflection</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Story 2 -->
+                <div class="h-full">
+                  <div role="button" tabindex="0" class="group cursor-pointer rounded-2xl sm:rounded-3xl overflow-hidden border border-[#D0E4FA] bg-white hover:border-[#2459A9] card-lift-hover shadow-sm text-left flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-[#2459A9]" aria-label="Watch testimonial video: The Heavy Cloud Has Lifted Completely" data-video-src="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES-2.mp4" data-video-poster="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES-2.jpg" data-video-theme="Subconscious Healing & Emotional Renewal" data-video-headline="The Heavy Cloud Has Lifted Completely" data-video-quote="I lived with chronic heaviness and self-doubt for so long that I thought it was just who I was. Working on the subconscious patterns broke the loop." data-video-participant="Client Transformation Story">
+                    <div>
+                      <div class="relative aspect-video bg-black overflow-hidden">
+                        <img alt="Thumbnail of The Heavy Cloud Has Lifted Completely" loading="lazy" class="w-full h-full object-cover card-zoom-img opacity-90 group-hover:opacity-100" src="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES-2.jpg">
+                        <div class="absolute inset-0 bg-[#102A56]/30 group-hover:bg-[#102A56]/20 transition-colors flex items-center justify-center">
+                          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#70BDFF] text-[#102A56] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play w-5 h-5 ml-0.5 fill-[#102A56]" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>
+                          </div>
+                        </div>
+                        <div class="absolute bottom-3 left-3">
+                          <span class="font-anek text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#102A56]/85 backdrop-blur-md text-[#70BDFF] border border-[#70BDFF]/30">Watch Story</span>
+                        </div>
+                      </div>
+                      <div class="p-6 space-y-2.5">
+                        <span class="font-anek text-xs font-semibold uppercase tracking-wider text-[#2459A9] block">Subconscious Healing</span>
+                        <h3 class="font-card-title text-lg sm:text-xl font-bold text-[#102A56] leading-snug group-hover:text-[#2459A9] transition-colors">"The Heavy Cloud Has Lifted"</h3>
+                        <p class="font-body-editorial text-xs sm:text-sm text-[#64748B] italic leading-relaxed line-clamp-3">"I lived with chronic heaviness for years. Applying Raagesh's emotional tapping techniques broke the repetitive cycle completely."</p>
+                      </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-0 font-anek text-xs text-[#2459A9] font-medium flex items-center gap-1.5">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play w-3.5 h-3.5" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>
+                      <span>Click to play video reflection</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Story 3 -->
+                <div class="h-full">
+                  <div role="button" tabindex="0" class="group cursor-pointer rounded-2xl sm:rounded-3xl overflow-hidden border border-[#D0E4FA] bg-white hover:border-[#2459A9] card-lift-hover shadow-sm text-left flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-[#2459A9]" aria-label="Watch testimonial video: Overthinking Has Decreased Significantly" data-video-src="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES-3.mp4" data-video-poster="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES-3.jpg" data-video-theme="Mind Training & Calming Inner Dialogue" data-video-headline="Overthinking Has Decreased Significantly" data-video-quote="My mind used to race endlessly with scenarios and fears. Learning Raagesh's method gave me the internal pause button." data-video-participant="Client Transformation Story">
+                    <div>
+                      <div class="relative aspect-video bg-black overflow-hidden">
+                        <img alt="Thumbnail of Overthinking Has Decreased" loading="lazy" class="w-full h-full object-cover card-zoom-img opacity-90 group-hover:opacity-100" src="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES-3.jpg">
+                        <div class="absolute inset-0 bg-[#102A56]/30 group-hover:bg-[#102A56]/20 transition-colors flex items-center justify-center">
+                          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#70BDFF] text-[#102A56] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play w-5 h-5 ml-0.5 fill-[#102A56]" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>
+                          </div>
+                        </div>
+                        <div class="absolute bottom-3 left-3">
+                          <span class="font-anek text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#102A56]/85 backdrop-blur-md text-[#70BDFF] border border-[#70BDFF]/30">Watch Story</span>
+                        </div>
+                      </div>
+                      <div class="p-6 space-y-2.5">
+                        <span class="font-anek text-xs font-semibold uppercase tracking-wider text-[#2459A9] block">Calming Inner Dialogue</span>
+                        <h3 class="font-card-title text-lg sm:text-xl font-bold text-[#102A56] leading-snug group-hover:text-[#2459A9] transition-colors">"Overthinking Decreased"</h3>
+                        <p class="font-body-editorial text-xs sm:text-sm text-[#64748B] italic leading-relaxed line-clamp-3">"My mind used to race endlessly. Learning this method gave me the internal pause button. The calm clarity I have now is priceless."</p>
+                      </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-0 font-anek text-xs text-[#2459A9] font-medium flex items-center gap-1.5">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play w-3.5 h-3.5" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>
+                      <span>Click to play video reflection</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+                <span class="font-anek text-xs text-[#64748B]">Reflections shared by community members across personal mentoring programs.</span>
+                <button type="button" data-scroll-to="register" data-location-tag="community_reflections" aria-label="SAVE MY FREE SPOT" class="font-anek group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#70BDFF] hover:bg-[#9AD1FF] text-[#102A56] shadow-lg shadow-[#70BDFF]/20 hover:shadow-xl hover:shadow-[#70BDFF]/30 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 font-bold uppercase tracking-wider cursor-pointer px-7 py-3.5 text-sm font-semibold tracking-wide ">
+                  <span>SAVE MY FREE SPOT</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4 transform group-hover:translate-x-1 transition-transform" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 5: RELEVANCE & FOCUS -->
+          <section class="py-20 sm:py-28 bg-[#F7FAFE] border-b border-[#D0E4FA]">
+            <div class="max-w-5xl mx-auto px-6 sm:px-8 text-left space-y-10">
+              <div data-reveal="fade-up">
+                <div class="space-y-3 max-w-2xl">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-6 h-px bg-[#2459A9]"></span>
+                    <span class="font-anek text-xs font-semibold tracking-wider text-[#2459A9] uppercase">Relevance &amp; Focus</span>
+                  </div>
+                  <h2 class="font-editorial-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#102A56] tracking-tight">
+                    ഈ സെഷൻ ആർക്കൊക്കെ വേണ്ടിയാണ്?
+                  </h2>
+                  <p class="font-body-editorial text-sm sm:text-base text-[#64748B] leading-relaxed">
+                    മനസ്സിലെ ഭാരങ്ങളും അനാവശ്യ ചിന്തകളും മാറ്റി ജീവിതത്തിൽ സ്വസ്ഥതയും സമാധാനവും പുരോഗതിയും ആഗ്രഹിക്കുന്ന എല്ലാവർക്കും.
+                  </p>
+                </div>
+              </div>
+
+              <div data-stagger="80" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="h-full">
+                  <div class="p-5 rounded-2xl bg-white border border-[#D0E4FA] flex items-start gap-3.5 shadow-sm card-lift-hover">
+                    <div class="w-8 h-8 rounded-lg bg-[#E6F2FF] text-[#2459A9] flex items-center justify-center shrink-0 mt-0.5">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2 w-4 h-4 text-[#2459A9]" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+                    </div>
+                    <div>
+                      <strong class="font-anek text-sm font-bold text-[#102A56] block">വൈകാരിക ഭാരം അനുഭവിക്കുന്നവർ</strong>
+                      <p class="font-body-editorial text-xs text-[#64748B] mt-0.5 leading-relaxed">മുൻകാല ഓർമ്മകളോ തെറ്റിദ്ധാരണകളോ കാരണം എപ്പോഴും സങ്കടവും ഭയവും തോന്നുന്നവർക്ക്.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="h-full">
+                  <div class="p-5 rounded-2xl bg-white border border-[#D0E4FA] flex items-start gap-3.5 shadow-sm card-lift-hover">
+                    <div class="w-8 h-8 rounded-lg bg-[#E6F2FF] text-[#2459A9] flex items-center justify-center shrink-0 mt-0.5">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2 w-4 h-4 text-[#2459A9]" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+                    </div>
+                    <div>
+                      <strong class="font-anek text-sm font-bold text-[#102A56] block">പണത്തോടുള്ള ഭയം മാറ്റാൻ ആഗ്രഹിക്കുന്നവർ</strong>
+                      <p class="font-body-editorial text-xs text-[#64748B] mt-0.5 leading-relaxed">പണം വരുന്നുണ്ടെങ്കിലും പെട്ടെന്ന് തീർന്നുപോകുകയോ സാമ്പത്തിക അരക്ഷിതാവസ്ഥയോ ഉള്ളവർക്ക്.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="h-full">
+                  <div class="p-5 rounded-2xl bg-white border border-[#D0E4FA] flex items-start gap-3.5 shadow-sm card-lift-hover">
+                    <div class="w-8 h-8 rounded-lg bg-[#E6F2FF] text-[#2459A9] flex items-center justify-center shrink-0 mt-0.5">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2 w-4 h-4 text-[#2459A9]" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+                    </div>
+                    <div>
+                      <strong class="font-anek text-sm font-bold text-[#102A56] block">ബന്ധങ്ങളിൽ സമാധാനം ആഗ്രഹിക്കുന്നവർ</strong>
+                      <p class="font-body-editorial text-xs text-[#64748B] mt-0.5 leading-relaxed">കുടുംബത്തിലോ സുഹൃദ്‌ബന്ധങ്ങളിലോ നിരന്തരമായ സംഘർഷങ്ങൾ അനുഭവിക്കുന്നവർക്ക്.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="h-full">
+                  <div class="p-5 rounded-2xl bg-white border border-[#D0E4FA] flex items-start gap-3.5 shadow-sm card-lift-hover">
+                    <div class="w-8 h-8 rounded-lg bg-[#E6F2FF] text-[#2459A9] flex items-center justify-center shrink-0 mt-0.5">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2 w-4 h-4 text-[#2459A9]" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
+                    </div>
+                    <div>
+                      <strong class="font-anek text-sm font-bold text-[#102A56] block">മലയാളത്തിൽ നേരിട്ട് അനുഭവവേദ്യമാക്കാൻ</strong>
+                      <p class="font-body-editorial text-xs text-[#64748B] mt-0.5 leading-relaxed">സങ്കീർണ്ണമായ ഭാഷയില്ലാതെ ലളിതവും ആഴമുള്ളതുമായ മലയാളത്തിൽ നയിക്കപ്പെടുന്ന സെഷൻ.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 text-center sm:text-left">
+                <button type="button" data-scroll-to="register" data-location-tag="relevance_focus" aria-label="YES, I WANT TO JOIN" class="font-anek group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#70BDFF] hover:bg-[#9AD1FF] text-[#102A56] shadow-lg shadow-[#70BDFF]/20 hover:shadow-xl hover:shadow-[#70BDFF]/30 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 font-bold uppercase tracking-wider cursor-pointer px-7 py-3.5 text-sm font-semibold tracking-wide ">
+                  <span>YES, I WANT TO JOIN</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4 transform group-hover:translate-x-1 transition-transform" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 6: MENTOR PROFILE -->
+          <section class="py-20 sm:py-28 bg-white border-b border-[#D0E4FA]">
+            <div class="max-w-6xl mx-auto px-6 sm:px-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                <div class="lg:col-span-5 flex justify-center order-2 lg:order-1">
+                  <div data-reveal="fade-up">
+                    <div class="relative w-full max-w-[380px] card-lift-hover">
+                      <div class="absolute inset-0 rounded-3xl bg-[#102A56] -rotate-2 scale-95 shadow-xl -z-10"></div>
+                      <div class="rounded-3xl overflow-hidden shadow-2xl border border-[#D0E4FA] bg-white">
+                        <img alt="Raagesh Ambattu in reflection" class="w-full h-auto object-cover card-zoom-img" loading="lazy" src="/assets/Images/raagesh-story-portrait.png">
+                        <div class="p-5 bg-gradient-to-t from-[#102A56] via-[#102A56]/95 to-[#102A56] text-white text-left font-anek">
+                          <span class="text-[11px] uppercase tracking-wider text-[#70BDFF] font-semibold block">The Inner Awakener</span>
+                          <h3 class="text-lg font-bold text-white">Raagesh Ambattu</h3>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-5 text-left order-1 lg:order-2">
+                  <div data-reveal="fade-up">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-6 h-px bg-[#2459A9]"></span>
+                      <span class="font-anek text-xs font-semibold tracking-wider text-[#2459A9] uppercase">Your Mentor</span>
+                    </div>
+                    <h2 class="font-editorial-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#102A56] tracking-tight mt-4">
+                      Meet Raagesh Ambattu — <span class="text-[#2459A9]">The Inner Awakener</span>
+                    </h2>
+                    <div class="space-y-3.5 font-body-editorial text-sm sm:text-base text-[#64748B] leading-relaxed mt-4">
+                      <p>രണ്ട് പതിറ്റാണ്ടിലേറെ നീണ്ട കോർപ്പറേറ്റ് ലീഡർഷിപ്പ് പരിചയവും, ആയിരക്കണക്കിന് ആളുകളെ അവരുടെ ഉപബോധമനസ്സിലെ പരിമിതികൾ മറികടക്കാൻ സഹായിച്ച അനുഭവസമ്പത്തുമാണ് രാഗേഷ് അമ്പാട്ടുവിനുള്ളത്.</p>
+                      <p>സങ്കീർണ്ണമായ ആത്മീയതത്വങ്ങളെ ജീവിതത്തിൽ പ്രായോഗികമായി പകർത്താൻ കഴിയുന്ന ലളിതമായ പരിശീലനങ്ങളാക്കി മാറ്റി പഠിപ്പിക്കുന്നു. മനസ്സിന്റെ അദൃശ്യ ശക്തികളെ ഉണർത്തി സമൃദ്ധിയും ആന്തരിക സമാധാനവും സ്വന്തമാക്കാൻ നിങ്ങളെ സഹായിക്കുകയാണ് അദ്ദേഹത്തിന്റെ ലക്ഷ്യം.</p>
+                    </div>
+                    <div class="pt-4">
+                      <button type="button" data-scroll-to="register" data-location-tag="meet_raagesh" aria-label="JOIN RAAGESH LIVE" class="font-anek group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#70BDFF] hover:bg-[#9AD1FF] text-[#102A56] shadow-lg shadow-[#70BDFF]/20 hover:shadow-xl hover:shadow-[#70BDFF]/30 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 font-bold uppercase tracking-wider cursor-pointer px-7 py-3.5 text-sm font-semibold tracking-wide ">
+                        <span>JOIN RAAGESH LIVE</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4 transform group-hover:translate-x-1 transition-transform" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 7: SESSION SPECIFICS -->
+          <section class="py-16 sm:py-20 bg-[#102A56] text-white border-b border-[#2459A9] relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-80 h-80 bg-[#70BDFF]/10 rounded-full blur-3xl pointer-events-none animate-ambient-drift"></div>
+            <div class="max-w-5xl mx-auto px-6 sm:px-8 text-left space-y-8 relative z-10">
+              <div data-reveal="fade-up">
+                <div class="space-y-2">
+                  <span class="font-anek text-xs font-bold tracking-widest uppercase text-[#70BDFF]">OFFICIAL SESSION SPECIFICS</span>
+                  <h2 class="font-editorial-heading text-2xl sm:text-3xl font-bold text-white tracking-tight">Event Details at a Glance</h2>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 font-anek text-xs py-6 border-y border-white/15 my-6">
+                  <div class="space-y-1">
+                    <span class="text-[10px] uppercase font-bold text-[#70BDFF] tracking-wider block">Date</span>
+                    <span class="font-bold text-white text-sm block">25 Nov 2026</span>
+                  </div>
+                  <div class="space-y-1">
+                    <span class="text-[10px] uppercase font-bold text-[#70BDFF] tracking-wider block">Time (IST)</span>
+                    <span class="font-bold text-white text-sm block">8:00–9:30 PM</span>
+                  </div>
+                  <div class="space-y-1">
+                    <span class="text-[10px] uppercase font-bold text-[#70BDFF] tracking-wider block">Duration</span>
+                    <span class="font-bold text-white text-sm block">90 Minutes</span>
+                  </div>
+                  <div class="space-y-1">
+                    <span class="text-[10px] uppercase font-bold text-[#70BDFF] tracking-wider block">Language</span>
+                    <span class="font-bold text-white text-sm block">Malayalam</span>
+                  </div>
+                  <div class="space-y-1">
+                    <span class="text-[10px] uppercase font-bold text-[#70BDFF] tracking-wider block">Format</span>
+                    <span class="font-bold text-white text-sm block">Live Zoom</span>
+                  </div>
+                  <div class="space-y-1">
+                    <span class="text-[10px] uppercase font-bold text-[#70BDFF] tracking-wider block">Access Fee</span>
+                    <span class="font-bold text-[#70BDFF] text-sm block">100% Free</span>
+                  </div>
+                </div>
+                <div class="pt-1 flex flex-wrap items-center justify-between gap-4">
+                  <p class="font-body-editorial text-xs sm:text-sm text-[#E6F2FF]/80 max-w-xl">
+                    സൂം ലൈവ് റൂം ലിങ്കും മാർഗ്ഗനിർദ്ദേശങ്ങളും രജിസ്റ്റർ ചെയ്ത വാട്സാപ്പിലേക്കും ഇമെയിലിലേക്കും അയക്കുന്നതാണ്.
+                  </p>
+                  <button type="button" data-scroll-to="register" data-location-tag="session_specifics" aria-label="SAVE MY FREE SPOT" class="font-anek group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#70BDFF] hover:bg-[#9AD1FF] text-[#102A56] shadow-lg shadow-[#70BDFF]/20 hover:shadow-xl hover:shadow-[#70BDFF]/30 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 font-bold uppercase tracking-wider cursor-pointer px-7 py-3.5 text-sm font-semibold tracking-wide ">
+                    <span>SAVE MY FREE SPOT</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4 transform group-hover:translate-x-1 transition-transform" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 8: FAQ ACCORDION -->
+          <section class="py-20 sm:py-28 bg-[#F7FAFE] border-b border-[#D0E4FA]">
+            <div class="max-w-4xl mx-auto px-6 sm:px-8 text-left space-y-10">
+              <div data-reveal="fade-up">
+                <div class="space-y-2">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-6 h-px bg-[#2459A9]"></span>
+                    <span class="font-anek text-xs font-semibold tracking-wider text-[#2459A9] uppercase">Got Questions?</span>
+                  </div>
+                  <h2 class="font-editorial-heading text-2xl sm:text-3xl font-bold text-[#102A56] tracking-tight">
+                    Frequently Asked Questions
+                  </h2>
+                </div>
+              </div>
+
+              <div class="space-y-3.5">
+                <!-- FAQ 1 -->
+                <div data-faq-item="" class="rounded-2xl border border-[#D0E4FA] bg-white overflow-hidden transition-colors shadow-sm card-lift-hover">
+                  <button type="button" data-faq-trigger="" aria-expanded="false" aria-controls="faq-answer-0" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-card-title text-base sm:text-lg font-bold text-[#102A56] hover:text-[#2459A9] transition-colors focus:outline-none cursor-pointer">
+                    <span>ഈ വെബിനാർ തികച്ചും സൗജന്യമാണോ?</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-faq-icon="" class="lucide lucide-chevron-down w-5 h-5 text-[#2459A9] transform transition-transform duration-200 shrink-0"><path d="m6 9 6 6 6-6"></path></svg>
+                  </button>
+                  <div id="faq-answer-0" data-faq-content="" class="hidden px-5 sm:px-6 pb-5 pt-1 font-body-editorial text-sm text-[#64748B] leading-relaxed border-t border-[#D0E4FA]/60">
+                    <p>അതെ, ഈ ലൈവ് ഇൻട്രൊഡക്ടറി വെബിനാർ 100% സൗജന്യമാണ്. ഇതിൽ പങ്കെടുക്കാൻ യാതൊരു ഫീസും നൽകേണ്ടതില്ല.</p>
+                  </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div data-faq-item="" class="rounded-2xl border border-[#D0E4FA] bg-white overflow-hidden transition-colors shadow-sm card-lift-hover">
+                  <button type="button" data-faq-trigger="" aria-expanded="false" aria-controls="faq-answer-1" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-card-title text-base sm:text-lg font-bold text-[#102A56] hover:text-[#2459A9] transition-colors focus:outline-none cursor-pointer">
+                    <span>ഏത് ഭാഷയിലാണ് വെബിനാർ നടക്കുന്നത്?</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-faq-icon="" class="lucide lucide-chevron-down w-5 h-5 text-[#2459A9] transform transition-transform duration-200 shrink-0"><path d="m6 9 6 6 6-6"></path></svg>
+                  </button>
+                  <div id="faq-answer-1" data-faq-content="" class="hidden px-5 sm:px-6 pb-5 pt-1 font-body-editorial text-sm text-[#64748B] leading-relaxed border-t border-[#D0E4FA]/60">
+                    <p>സെഷൻ പൂർണ്ണമായും ശുദ്ധമായ മലയാളത്തിലാണ് നയിക്കപ്പെടുന്നത്. ഓരോരുത്തർക്കും മനസ്സിലാകാൻ വളരെ ലളിതമായ ശൈലിയാണ് ഉപയോഗിക്കുന്നത്.</p>
+                  </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div data-faq-item="" class="rounded-2xl border border-[#D0E4FA] bg-white overflow-hidden transition-colors shadow-sm card-lift-hover">
+                  <button type="button" data-faq-trigger="" aria-expanded="false" aria-controls="faq-answer-2" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-card-title text-base sm:text-lg font-bold text-[#102A56] hover:text-[#2459A9] transition-colors focus:outline-none cursor-pointer">
+                    <span>എപ്പോഴാണ് സെഷൻ ആരംഭിക്കുന്നത്?</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-faq-icon="" class="lucide lucide-chevron-down w-5 h-5 text-[#2459A9] transform transition-transform duration-200 shrink-0"><path d="m6 9 6 6 6-6"></path></svg>
+                  </button>
+                  <div id="faq-answer-2" data-faq-content="" class="hidden px-5 sm:px-6 pb-5 pt-1 font-body-editorial text-sm text-[#64748B] leading-relaxed border-t border-[#D0E4FA]/60">
+                    <p>2026 നവംബർ 25, ബുധനാഴ്ച വൈകുന്നേരം കൃത്യം 8:00 PM IST മുതൽ 9:30 PM വരെയാണ് സെഷൻ നടക്കുന്നത് (90 മിനിറ്റ്).</p>
+                  </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div data-faq-item="" class="rounded-2xl border border-[#D0E4FA] bg-white overflow-hidden transition-colors shadow-sm card-lift-hover">
+                  <button type="button" data-faq-trigger="" aria-expanded="false" aria-controls="faq-answer-3" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-card-title text-base sm:text-lg font-bold text-[#102A56] hover:text-[#2459A9] transition-colors focus:outline-none cursor-pointer">
+                    <span>ലൈവ് സൂം ലിങ്ക് എങ്ങനെ ലഭിക്കും?</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-faq-icon="" class="lucide lucide-chevron-down w-5 h-5 text-[#2459A9] transform transition-transform duration-200 shrink-0"><path d="m6 9 6 6 6-6"></path></svg>
+                  </button>
+                  <div id="faq-answer-3" data-faq-content="" class="hidden px-5 sm:px-6 pb-5 pt-1 font-body-editorial text-sm text-[#64748B] leading-relaxed border-t border-[#D0E4FA]/60">
+                    <p>രജിസ്റ്റർ ചെയ്തയുടൻ താങ്കൾക്ക് കൺഫർമേഷൻ ലഭിക്കും. കൂടാതെ WhatsApp VIP കമ്മ്യൂണിറ്റി വഴിയും ഇമെയിൽ വഴിയും നേരിട്ടുള്ള സൂം ലിങ്ക് അയച്ചു നൽകും.</p>
+                  </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div data-faq-item="" class="rounded-2xl border border-[#D0E4FA] bg-white overflow-hidden transition-colors shadow-sm card-lift-hover">
+                  <button type="button" data-faq-trigger="" aria-expanded="false" aria-controls="faq-answer-4" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-card-title text-base sm:text-lg font-bold text-[#102A56] hover:text-[#2459A9] transition-colors focus:outline-none cursor-pointer">
+                    <span>മുമ്പ് ധ്യാനമോ ഹീലിംഗോ ചെയ്തിട്ടില്ലാത്തവർക്ക് പങ്കെടുക്കാമോ?</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-faq-icon="" class="lucide lucide-chevron-down w-5 h-5 text-[#2459A9] transform transition-transform duration-200 shrink-0"><path d="m6 9 6 6 6-6"></path></svg>
+                  </button>
+                  <div id="faq-answer-4" data-faq-content="" class="hidden px-5 sm:px-6 pb-5 pt-1 font-body-editorial text-sm text-[#64748B] leading-relaxed border-t border-[#D0E4FA]/60">
+                    <p>തീർച്ചയായും! യാതൊരു മുൻപരിചയവുമില്ലാത്തവർക്കും വളരെ എളുപ്പത്തിൽ പ്രാവർത്തികമാക്കാവുന്ന ലളിതമായ ടെക്നിക്കുകളാണ് ഇതിൽ പഠിപ്പിക്കുന്നത്.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 text-center sm:text-left">
+                <button type="button" data-scroll-to="register" data-location-tag="faqs" aria-label="RESERVE MY FREE SPOT" class="font-anek group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#70BDFF] hover:bg-[#9AD1FF] text-[#102A56] shadow-lg shadow-[#70BDFF]/20 hover:shadow-xl hover:shadow-[#70BDFF]/30 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 font-bold uppercase tracking-wider cursor-pointer px-7 py-3.5 text-sm font-semibold tracking-wide ">
+                  <span>RESERVE MY FREE SPOT</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4 transform group-hover:translate-x-1 transition-transform" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 9: FINAL CTA BANNER -->
+          <section class="py-20 sm:py-28 bg-gradient-to-b from-[#102A56] via-[#0E244B] to-[#0A1B38] text-white text-center relative overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-[#70BDFF]/10 rounded-full blur-3xl pointer-events-none animate-ambient-drift"></div>
+            <div class="max-w-3xl mx-auto px-6 sm:px-8 relative z-10 space-y-6">
+              <div data-reveal="fade-up">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#70BDFF]/20 text-[#70BDFF] border border-[#70BDFF]/30 font-anek text-xs font-semibold tracking-wide">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles lucide-stars w-3.5 h-3.5" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+                  <span>JOIN THE LIVE EXPERIENCE</span>
+                </div>
+                <h2 class="font-editorial-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight mt-4">
+                  Take the Next Step in Your Inner Healing Journey
+                </h2>
+                <p class="font-body-editorial text-sm sm:text-base text-[#E6F2FF]/85 max-w-xl mx-auto leading-relaxed mt-4">
+                  Join Raagesh Ambattu for a transformative 90-minute live session exploring Ho'oponopono and EFT Energy Tapping.
+                </p>
+                <div class="font-anek text-xs text-[#70BDFF] font-medium flex items-center justify-center gap-2 mt-4">
+                  <span>Wednesday, 25 November 2026</span><span>·</span><span>8:00 PM–9:30 PM IST</span><span>·</span><span>Malayalam</span>
+                </div>
+                <div class="pt-6">
+                  <button type="button" data-scroll-to="register" data-location-tag="final_cta" aria-label="RESERVE MY FREE SPOT" class="font-anek group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#70BDFF] hover:bg-[#9AD1FF] text-[#102A56] shadow-lg shadow-[#70BDFF]/20 hover:shadow-xl hover:shadow-[#70BDFF]/30 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 font-bold uppercase tracking-wider cursor-pointer px-9 py-4 text-base font-bold tracking-wide ">
+                    <span>RESERVE MY FREE SPOT</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4 transform group-hover:translate-x-1 transition-transform" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- STICKY MOBILE CTA BAR -->
+        <aside id="mobile-sticky-bar" aria-label="Webinar reservation bar" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#102A56]/95 backdrop-blur-md border-t border-[#2459A9] p-3 shadow-2xl transition-transform duration-300 translate-y-full">
+          <div class="flex items-center justify-between gap-3 max-w-md mx-auto">
+            <div class="text-left font-anek truncate">
+              <span class="text-[10px] uppercase font-bold text-[#70BDFF] block truncate">Free Live Webinar · 25 Nov 8:00 PM</span>
+              <span class="text-xs font-bold text-white truncate block">Ho'oponopono &amp; EFT Healing</span>
+            </div>
+            <button type="button" data-scroll-to="register" data-location-tag="sticky_mobile" aria-label="RESERVE SPOT" class="font-anek group inline-flex items-center justify-center gap-2 rounded-xl bg-[#70BDFF] hover:bg-[#9AD1FF] text-[#102A56] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider cursor-pointer shadow-md">
+              <span>RESERVE SPOT</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </button>
+          </div>
+        </aside>
+
+        <!-- RESERVATION MODAL CONTAINER -->
+        <div id="hooponopono-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-[#102A56]/70 backdrop-blur-sm" aria-hidden="true">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full border border-[#D0E4FA] shadow-2xl relative text-left">
+            <button type="button" data-close-modal="" class="absolute top-4 right-4 p-2 text-[#64748B] hover:text-[#102A56] rounded-xl transition-colors focus:outline-none" aria-label="Close modal">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+            <h3 class="font-editorial-heading text-xl font-bold text-[#102A56] mb-2">Reserve Your Free Spot</h3>
+            <p class="font-body-editorial text-xs text-[#64748B] mb-4">Fill in your details below to confirm your free seat.</p>
+            <form id="hooponopono-modal-form" class="space-y-3.5" novalidate data-location-tag="modal_form">
+              <input type="text" name="website_url_check" class="hidden" tabindex="-1" autocomplete="off" style="display:none!important;" aria-hidden="true" />
+              <div>
+                <label class="font-anek text-xs font-semibold text-[#102A56] block mb-1">Full Name <span class="text-rose-600">*</span></label>
+                <input name="fullName" required placeholder="Enter full name" class="font-anek w-full px-3.5 py-2.5 rounded-xl border text-sm text-[#19263B] border-[#D0E4FA] bg-[#F7FAFE] focus:border-[#2459A9] focus:bg-white" type="text">
+              </div>
+              <div>
+                <label class="font-anek text-xs font-semibold text-[#102A56] block mb-1">Email Address <span class="text-rose-600">*</span></label>
+                <input name="email" required type="email" placeholder="name@example.com" class="font-anek w-full px-3.5 py-2.5 rounded-xl border text-sm text-[#19263B] border-[#D0E4FA] bg-[#F7FAFE] focus:border-[#2459A9] focus:bg-white">
+              </div>
+              <div>
+                <label class="font-anek text-xs font-semibold text-[#102A56] block mb-1">WhatsApp Number <span class="text-rose-600">*</span></label>
+                <div class="flex gap-2">
+                  <select name="countryCode" class="font-anek w-24 px-2 py-2.5 rounded-xl border border-[#D0E4FA] bg-[#F7FAFE] text-xs font-medium text-[#102A56]">
+                    <option value="+91">+91</option>
+                    <option value="+971">+971</option>
+                    <option value="+968">+968</option>
+                    <option value="+974">+974</option>
+                    <option value="+44">+44</option>
+                    <option value="+1">+1</option>
+                  </select>
+                  <input name="whatsapp" required type="tel" placeholder="WhatsApp number" class="font-anek flex-1 px-3.5 py-2.5 rounded-xl border text-sm text-[#19263B] border-[#D0E4FA] bg-[#F7FAFE] focus:border-[#2459A9] focus:bg-white">
+                </div>
+              </div>
+              <div>
+                <label class="font-anek text-xs font-semibold text-[#102A56] block mb-1">City / Place <span class="text-rose-600">*</span></label>
+                <input name="city" required placeholder="Your city" class="font-anek w-full px-3.5 py-2.5 rounded-xl border text-sm text-[#19263B] border-[#D0E4FA] bg-[#F7FAFE] focus:border-[#2459A9] focus:bg-white" type="text">
+              </div>
+              <div class="pt-1">
+                <label class="flex items-start gap-2 cursor-pointer">
+                  <input name="whatsappConsent" checked="" class="mt-0.5 w-4 h-4 rounded text-[#2459A9]" type="checkbox">
+                  <span class="font-anek text-xs text-[#64748B]">Receive session reminders on WhatsApp</span>
+                </label>
+              </div>
+              <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-[#102A56] hover:bg-[#2459A9] text-white font-bold text-xs uppercase tracking-wider shadow-md">Confirm Reservation</button>
+            </form>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Global Website Footer -->
+      <footer class="bg-gradient-to-b from-[#102A56] via-[#0D2247] to-[#0A1B38] text-[#E6F2FF] pt-20 pb-12 border-t border-[#2459A9]/40 relative overflow-hidden text-left">
+        <div class="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#70BDFF]/10 rounded-full blur-3xl pointer-events-none -z-10 animate-ambient-drift"></div>
+        <div class="absolute -top-32 -left-32 w-80 h-80 rounded-full border border-[#70BDFF]/10 pointer-events-none -z-10"></div>
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
+          <div data-reveal="fade-up">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 pb-16 border-b border-white/10 items-start">
+              <div class="md:col-span-5 space-y-5">
+                <a class="flex items-center gap-4 group inline-flex" href="/">
+                  <div class="w-12 h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-lg border border-[#70BDFF]/30 group-hover:border-[#70BDFF] transition-colors">
+                    <img alt="Raagesh Ambattu Logo" class="w-full h-full object-contain" src="/assets/Logo/raagesh-logo-emblem.png">
+                  </div>
+                  <div class="flex flex-col text-left">
+                    <span class="font-anek text-xl font-bold text-white tracking-tight leading-tight group-hover:text-[#70BDFF] transition-colors">RAAGESH AMBATTU</span>
+                    <span class="font-anek text-[11px] text-[#70BDFF] tracking-wider uppercase font-semibold">The Inner Awakener</span>
+                  </div>
+                </a>
+                <p class="font-anek text-[15px] text-[#E6F2FF]/85 leading-relaxed font-normal max-w-sm">Supporting greater awareness of the beliefs and subconscious patterns that influence how we experience life.</p>
+                <div class="pt-1 font-anek text-xs text-[#70BDFF] font-medium flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#70BDFF] animate-pulse"></span>
+                  <span>Over two decades of corporate leadership &amp; transformation mentoring</span>
+                </div>
+              </div>
+              <div class="md:col-span-3 space-y-4">
+                <div class="font-anek text-xs font-semibold uppercase tracking-wider text-[#70BDFF]">Navigation</div>
+                <nav class="flex flex-col space-y-2.5 font-anek text-sm font-medium" aria-label="Footer Navigation">
+                  <a class="text-[#E6F2FF]/85 hover:text-[#70BDFF] transition-colors" href="/">Home</a>
+                  <a class="text-[#E6F2FF]/85 hover:text-[#70BDFF] transition-colors" href="/about">About</a>
+                  <a class="text-[#E6F2FF]/85 hover:text-[#70BDFF] transition-colors" href="/programs">Programs</a>
+                  <a class="text-[#E6F2FF]/85 hover:text-[#70BDFF] transition-colors" href="/events">Events</a>
+                  <a class="text-[#E6F2FF]/85 hover:text-[#70BDFF] transition-colors" href="/contact">Contact</a>
+                </nav>
+              </div>
+              <div class="md:col-span-4 space-y-5">
+                <div class="font-anek text-xs font-semibold uppercase tracking-wider text-[#70BDFF]">Connection</div>
+                <div class="space-y-3 font-anek text-xs text-[#E6F2FF]/85">
+                  <div>
+                    <span class="text-[11px] text-[#70BDFF] uppercase tracking-wider block font-semibold mb-1">Email Correspondence</span>
+                    <a href="mailto:contact@raageshambattu.com" class="hover:text-[#70BDFF] transition-colors inline-flex items-center gap-2 normal-case text-sm font-medium">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail w-4 h-4 text-[#70BDFF]" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+                      <span>contact@raageshambattu.com</span>
+                    </a>
+                  </div>
+                  <div>
+                    <span class="text-[11px] text-[#70BDFF] uppercase tracking-wider block font-semibold mb-1">Professional Network</span>
+                    <a href="https://www.linkedin.com/in/raagesh-ambattu-800039363/" target="_blank" rel="noopener noreferrer" class="hover:text-[#70BDFF] transition-colors inline-flex items-center gap-2 normal-case text-sm font-medium">
+                      <svg class="w-4 h-4 text-[#70BDFF]" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+                      <span>Raagesh Ambattu on LinkedIn</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="pt-2">
+                  <a class="font-anek inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-[#70BDFF] text-white hover:text-[#102A56] text-sm font-semibold tracking-normal border border-white/10 hover:border-[#70BDFF] btn-premium group/btn" href="/contact">
+                    <span>Let's Connect</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4 group-hover/btn:translate-x-1 transition-transform" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-anek text-xs text-[#E6F2FF]/70">
+            <div>© 2026 Raagesh Ambattu. All rights reserved.</div>
+            <div class="flex items-center gap-6">
+              <a class="hover:text-[#70BDFF] transition-colors" href="/privacy">Privacy Policy</a>
+              <a class="hover:text-[#70BDFF] transition-colors" href="/terms">Terms &amp; Conditions</a>
+              <a class="hover:text-[#70BDFF] transition-colors" href="/disclaimer">Disclaimer</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+
+    <!-- Pabbly Webhook: sends registration form data on submit (does not alter existing form behaviour) -->
+    <script>
+    (function () {
+      var WEBHOOK_URL = "https://connect.pabbly.com/webhook-listener/webhook/IjU3NjYwNTZjMDYzMzA0MzA1MjZlNTUzNyI_3D_pc/IjU3NjcwNTZiMDYzNTA0Mzc1MjY1NTUzMTUxMzQi_pc";
+      var FORM_IDS = ["hooponopono-form", "hooponopono-modal-form"];
+
+      function val(form, name) {
+        var el = form.elements[name];
+        return el && el.value ? String(el.value).trim() : "";
+      }
+
+      function sendToWebhook(form) {
+        try {
+          var honeypot = form.elements["website_url_check"];
+          if (honeypot && honeypot.value) return; // bot
+
+          var fullName = val(form, "fullName");
+          var email = val(form, "email");
+          var whatsapp = val(form, "whatsapp");
+          var city = val(form, "city");
+          if (!fullName || !email || !whatsapp || !city) return; // incomplete form
+
+          var consent = form.elements["whatsappConsent"];
+          var countryCode = val(form, "countryCode");
+          var params = new URLSearchParams();
+          params.append("fullName", fullName);
+          params.append("email", email);
+          params.append("countryCode", countryCode);
+          params.append("whatsapp", whatsapp);
+          params.append("phone", (countryCode + " " + whatsapp).trim());
+          params.append("city", city);
+          params.append("whatsappConsent", consent && consent.checked ? "yes" : "no");
+          params.append("formLocation", form.getAttribute("data-location-tag") || form.id);
+          params.append("pageUrl", window.location.href);
+          params.append("submittedAt", new Date().toISOString());
+
+          fetch(WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            keepalive: true,
+            headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+            body: params.toString()
+          }).catch(function () {});
+        } catch (e) { /* never block the registration flow */ }
+      }
+
+      document.addEventListener("submit", function (e) {
+        var form = e.target;
+        if (form && form.id && FORM_IDS.indexOf(form.id) !== -1) sendToWebhook(form);
+      }, true);
+    })();
+    </script>
+
+    <!-- Page Scripts -->
+    <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/scroll-reveal.js"></script>
+    <script type="module" src="/js/video-modal.js"></script>
+    <script type="module" src="/js/hooponopono-registration.js"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "raagesh-ambattu",
+  "version": "2.0.0",
+  "description": "Raagesh Ambattu — The Inner Awakener Official Website (Pure HTML5, CSS3 & Vanilla JavaScript)",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "export-registrations": "node scripts/export_registrations.js"
+  },
+  "keywords": [
+    "raagesh-ambattu",
+    "the-inner-awakener",
+    "subconscious-transformation",
+    "manifestation",
+    "html5",
+    "css3",
+    "vanilla-js"
+  ],
+  "author": "Raagesh Ambattu",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^26.6.4"
+  }
+}

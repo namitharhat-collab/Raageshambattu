@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /server/
+Disallow: /scripts/
+Disallow: /tests/
+Disallow: /events/admin
+Disallow: /admin
+Disallow: /events/preview/
+Disallow: /resources/preview/
+Disallow: /events/*/thank-you
+Disallow: /resources/*/thank-you
+Disallow: /heal-your-money-blocks/thank-you
+Disallow: /heal-your-money-blocks/watch
+
+Sitemap: https://raageshambattu.com/sitemap.xml

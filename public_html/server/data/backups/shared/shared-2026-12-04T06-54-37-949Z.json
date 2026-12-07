@@ -1,0 +1,44 @@
+{
+  "speaker": {
+    "eyebrow": "About the Speaker",
+    "headingPrefix": "Meet",
+    "name": "Raagesh Ambattu",
+    "subtitle": "The Inner Awakener",
+    "roleLine": "Led by Raagesh Ambattu — The Inner Awakener & Transformation Guide.",
+    "badgeTitle": "Official Live Mentoring Experience",
+    "image": "/assets/Images/RAAGESH-AMBATTU-24-1.png",
+    "avatarImage": "/assets/Images/RAAGESH-AMBATTU-24-1.png",
+    "quote": "You don’t attract what you want. You attract what you internally believe you deserve.",
+    "bioParagraphs": [
+      "Over two decades of corporate leadership and transformation mentoring, helping thousands overcome subconscious limitations.",
+      "Translating deep spiritual and subconscious principles into practical daily exercises for inner peace, clarity, and abundance."
+    ]
+  },
+  "testimonials": [
+    {
+      "theme": "Emotional Freedom & Inner Peace",
+      "headline": "I Am Very Much Free",
+      "quote": "After years of carrying emotional weight, learning Ho'oponopono and subconscious clearing felt like breathing fresh air for the first time.",
+      "participant": "Client Transformation Story",
+      "videoSrc": "/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES.mp4",
+      "videoPoster": "/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES.jpg"
+    },
+    {
+      "theme": "Subconscious Healing",
+      "headline": "The Heavy Cloud Has Lifted",
+      "quote": "I lived with chronic heaviness for years. Applying Raagesh's emotional tapping techniques broke the repetitive cycle completely.",
+      "participant": "Client Transformation Story",
+      "videoSrc": "/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES-2.mp4",
+      "videoPoster": "/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES-2.jpg"
+    },
+    {
+      "theme": "Calming Inner Dialogue",
+      "headline": "Overthinking Decreased",
+      "quote": "My mind used to race endlessly. Learning this method gave me the internal pause button. The calm clarity I have now is priceless.",
+      "participant": "Client Transformation Story",
+      "videoSrc": "/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES-3.mp4",
+      "videoPoster": "/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES-3.jpg"
+    }
+  ],
+  "updatedAt": "2026-12-04T06:52:52.381Z"
+}

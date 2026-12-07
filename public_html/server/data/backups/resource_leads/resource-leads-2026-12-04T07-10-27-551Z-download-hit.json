@@ -1,0 +1,34 @@
+[
+  {
+    "id": "rlead-f866712b1b75",
+    "leadType": "resource",
+    "referenceId": "RES-MX8N96WS-0CF5",
+    "resourceId": "res-test-a85dc2",
+    "resourceSlug": "test",
+    "resourceTitle": "test",
+    "resourceType": "eBook",
+    "resourceCategory": "Inner Transformation",
+    "fullName": "Namitha KV",
+    "email": "namithakv.nami@gmail.com",
+    "whatsapp": "+918281441113",
+    "countryCode": "+91",
+    "location": "Kannur",
+    "customFields": {},
+    "status": "New Lead",
+    "source": "Resource Landing Page",
+    "sourcePage": "/resources/test",
+    "utm": {
+      "source": "",
+      "medium": "",
+      "campaign": "",
+      "content": "",
+      "term": ""
+    },
+    "notes": "",
+    "downloadedCount": 1,
+    "lastDownloadedAt": "2026-12-04T07:10:27.494Z",
+    "submittedAt": "2026-12-04T07:10:16.632Z",
+    "createdAt": "2026-12-04T07:10:16.632Z",
+    "updatedAt": "2026-12-04T07:10:27.494Z"
+  }
+]

@@ -1,0 +1,137 @@
+# ==============================================================================
+# RAAGESH AMBATTU — PRODUCTION WEB SERVER CONFIGURATION (.htaccess)
+# Designed for Apache 2.4+ / LiteSpeed / cPanel Environments
+# ==============================================================================
+
+# 1. Enable URL Rewriting & Prevent Directory Indexing
+<IfModule mod_rewrite.c>
+  Options -MultiViews
+  Options -Indexes
+  RewriteEngine On
+  RewriteBase /
+
+  # Security Hardening: Immediately block direct web access to backend source, scripts, tests and secrets
+  RewriteRule ^server(/.*)?$ - [F,L,NC]
+  RewriteRule ^scripts(/.*)?$ - [F,L,NC]
+  RewriteRule ^tests(/.*)?$ - [F,L,NC]
+  RewriteRule ^(\.env|\.git|package\.json|package-lock\.json) - [F,L,NC]
+
+  # Case-insensitive rewrite fallbacks for assets on Linux servers
+  RewriteRule ^Assets/(.*)$ assets/$1 [L,NC]
+  RewriteRule ^assets/images/(.*)$ assets/Images/$1 [L,NC]
+  RewriteRule ^assets/videos/(.*)$ assets/Videos/$1 [L,NC]
+  RewriteRule ^assets/logo/(.*)$ assets/Logo/$1 [L,NC]
+  RewriteRule ^Images/(.*)$ images/$1 [L,NC]
+
+  # API Endpoints: route to standalone PHP handlers on standard Apache/cPanel hosting
+  RewriteRule ^api/register-webinar/?$ /api/register-webinar.php [L,QSA]
+  RewriteRule ^api/contact/?$ /api/contact.php [L,QSA]
+  RewriteRule ^api/money-blocks-lead/?$ /api/money-blocks-lead.php [L,QSA]
+  RewriteRule ^api/update-lead-interest/?$ /api/update-lead-interest.php [L,QSA]
+  RewriteRule ^api/events/?$ /api/events.php [L,QSA]
+  RewriteRule ^api/events-admin(/(.*))?$ /api/events-admin.php?route=$2 [L,QSA]
+  RewriteRule ^events/preview/([^/]+)/thank-you/?$ /api/events-admin.php?route=preview&slug=$1&thankyou=1 [L,QSA]
+  RewriteRule ^events/preview/([^/]+)/?$ /api/events-admin.php?route=preview&slug=$1 [L,QSA]
+  RewriteRule ^admin/?$ /events/admin/index.html [L]
+  RewriteRule ^api/resources/?$ /api/resources.php [L,QSA]
+  RewriteRule ^api/resources/submit/?$ /api/resources.php?action=submit [L,QSA]
+  RewriteRule ^api/resources/track-view/?$ /api/resources.php?action=track-view [L,QSA]
+  RewriteRule ^api/resources/download/?$ /api/resources.php?action=download [L,QSA]
+  RewriteRule ^api/resources-admin(/(.*))?$ /api/resources-admin.php?route=$2 [L,QSA]
+  RewriteRule ^resources/preview/([^/]+)/thank-you/?$ /api/resources-admin.php?route=preview&slug=$1&thankyou=1 [L,QSA]
+  RewriteRule ^resources/preview/([^/]+)/?$ /api/resources-admin.php?route=preview&slug=$1 [L,QSA]
+
+  # Existing files and directories: serve directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Clean URLs: map /about to /about/index.html, /programs to /programs/index.html, etc.
+  RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+  RewriteRule ^([^.]+)$ $1/index.html [L]
+
+  # Fallback: if .html file exists, serve it
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^([^.]+)$ $1.html [L]
+</IfModule>
+
+# 2. Case-Insensitive URL Matching (if mod_speling is enabled)
+<IfModule mod_speling.c>
+  CheckCaseOnly On
+</IfModule>
+
+# 3. Accurate MIME Types for Images, Videos, Fonts, and Data
+<IfModule mod_mime.c>
+  # Images
+  AddType image/webp .webp
+  AddType image/png .png
+  AddType image/jpeg .jpg .jpeg
+  AddType image/svg+xml .svg
+  AddType image/x-icon .ico
+
+  # Videos & Audio (H.264/MP4)
+  AddType video/mp4 .mp4
+  AddType video/webm .webm
+
+  # Web Standards
+  AddType text/html .html
+  AddType text/css .css
+  AddType application/javascript .js .mjs
+  AddType application/json .json
+  AddType text/calendar .ics
+  AddType application/xml .xml
+  AddType text/plain .txt
+</IfModule>
+
+# 4. Byte-Range Support & Security / Caching Headers
+<IfModule mod_headers.c>
+  # Support video streaming and seeking (HTTP 206 Partial Content)
+  Header set Accept-Ranges "bytes"
+
+  # Production Security Headers
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # Static asset caching
+  <FilesMatch "\.(ico|jpg|jpeg|png|webp|svg|gif|mp4|webm|woff|woff2)$">
+    Header set Cache-Control "public, max-age=2592000, stale-while-revalidate=604800"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|mjs)$">
+    Header set Cache-Control "public, max-age=300, stale-while-revalidate=86400"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=60, must-revalidate"
+  </FilesMatch>
+
+  # Prevent caching of dynamic sensitive files
+  <FilesMatch "\.(json|env)$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# 4b. HTTP Compression (Brotli / Gzip) for faster HTML, CSS, JS, SVG & API JSON delivery
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/xml text/css text/calendar application/javascript application/x-javascript application/json application/xml image/svg+xml
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/calendar application/javascript application/x-javascript application/json application/xml image/svg+xml
+  <IfModule mod_headers.c>
+    Header append Vary Accept-Encoding
+  </IfModule>
+</IfModule>
+
+# 5. Security: Deny Access to Sensitive Files and Directories
+<FilesMatch "^\.env|\.git|\.DS_Store|registrations\.json|webhook_logs\.json|money_blocks_leads\.json|events\.json|event_leads\.json|event_leads_meta\.json|resources\.json|resource_leads\.json|resource_views\.json">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# 6. Custom 404 Error Page
+ErrorDocument 404 /404.html

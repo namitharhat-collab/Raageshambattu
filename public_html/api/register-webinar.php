@@ -1,0 +1,394 @@
+<?php
+/**
+ * Standalone PHP Endpoint for Webinar Registration (/api/register-webinar)
+ * Enables seamless out-of-the-box operation on standard cPanel / Apache / LiteSpeed web hosting
+ * without requiring a running Node.js daemon.
+ */
+
+error_reporting(0);
+ini_set('display_errors', '0');
+
+header('Content-Type: application/json; charset=utf-8');
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: SAMEORIGIN');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: POST, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type, Accept');
+
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    echo json_encode(['success' => false, 'error' => 'Method not allowed. Use POST.']);
+    exit;
+}
+
+$rawInput = file_get_contents('php://input');
+$data = json_decode($rawInput, true) ?: [];
+
+// Anti-bot honeypot check: drop bot submissions silently
+if (!empty($data['website_url_check'])) {
+    http_response_code(201);
+    echo json_encode([
+        'success' => true,
+        'registrationId' => 'REG-BOT-IGNORED',
+        'message' => 'Your webinar registration has been successfully confirmed.'
+    ]);
+    exit;
+}
+
+$fullName = trim(strip_tags($data['fullName'] ?? ''));
+$email = strtolower(trim(strip_tags($data['email'] ?? '')));
+$whatsapp = trim(strip_tags($data['whatsapp'] ?? ''));
+$countryCode = trim(strip_tags($data['countryCode'] ?? '+91'));
+$city = trim(strip_tags($data['city'] ?? ''));
+$eventId = trim(strip_tags($data['eventId'] ?? 'ev-chakras-01'));
+$eventSlug = trim(strip_tags($data['eventSlug'] ?? ''));
+$whatsappConsent = !empty($data['whatsappConsent']);
+
+$isHooponopono = ($eventId === 'ev-hooponopono-01' || $eventSlug === 'hooponopono-eft-healing');
+$isChakra = ($eventId === 'ev-chakras-01' || $eventSlug === 'awaken-your-7-chakras' || $eventSlug === 'chakra-meditation-webinar');
+$dynamicEv = null;
+if (!$isHooponopono && !$isChakra) {
+    $eventsFile = dirname(__DIR__) . '/server/data/events.json';
+    if (file_exists($eventsFile)) {
+        $allEvents = json_decode((string) file_get_contents($eventsFile), true) ?: [];
+        foreach ($allEvents as $ev) {
+            if (($eventId !== '' && ($ev['id'] ?? '') === $eventId) || ($eventSlug !== '' && ($ev['slug'] ?? '') === $eventSlug)) {
+                $dynamicEv = $ev;
+                break;
+            }
+        }
+    }
+    if ($dynamicEv && ($dynamicEv['status'] ?? '') === 'completed') {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'code' => 'REGISTRATION_CLOSED', 'error' => 'Registration is closed because this event has completed.']);
+        exit;
+    }
+    if ($dynamicEv && ($dynamicEv['status'] ?? '') !== 'published') {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'code' => 'REGISTRATION_CLOSED', 'error' => 'Registration is not open for this event.']);
+        exit;
+    }
+    if ($dynamicEv && strtolower((string) ($dynamicEv['registrationStatus'] ?? 'open')) === 'closed') {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'code' => 'REGISTRATION_CLOSED', 'error' => 'Registration for this event is currently closed.']);
+        exit;
+    }
+    if ($dynamicEv && !empty($dynamicEv['registrationDeadline'])) {
+        $dlTs = strtotime((string) $dynamicEv['registrationDeadline']);
+        if ($dlTs !== false && time() > $dlTs) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'code' => 'REGISTRATION_CLOSED', 'error' => 'The registration deadline for this event has passed.']);
+            exit;
+        }
+    }
+}
+
+$cityRequired = $dynamicEv ? (!isset($dynamicEv['registrationForm']['showCity']) || (bool) $dynamicEv['registrationForm']['showCity']) : true;
+if (!$cityRequired && strlen($city) < 2) {
+    $city = 'Online';
+}
+
+$prefix = $dynamicEv ? 'REG-EVENT-' : ($isHooponopono ? 'REG-HOOPONOPONO-' : 'REG-CHAKRA-');
+$defaultTitle = $dynamicEv ? ($dynamicEv['title'] ?? 'Live Event') : ($isHooponopono ? "Heal Your Life with Ho'oponopono & EFT" : 'Awaken Your 7 Chakras to Manifest Your Best Life');
+$defaultDate = $dynamicEv ? ($dynamicEv['dateDisplay'] ?? '') : ($isHooponopono ? 'Wednesday, 18 November 2026' : 'Sunday, 8 November 2026');
+$defaultTime = $dynamicEv ? trim(($dynamicEv['timeDisplay'] ?? '') . ' ' . ($dynamicEv['timezone'] ?? 'IST')) : ($isHooponopono ? '8:00 PM–9:30 PM IST' : '8:00 PM–9:00 PM IST');
+$defaultSlug = $dynamicEv ? ($dynamicEv['slug'] ?? $eventSlug) : ($isHooponopono ? 'hooponopono-eft-healing' : 'awaken-your-7-chakras');
+$defaultSource = $dynamicEv ? (($dynamicEv['title'] ?? 'Event') . ' (Landing Page)') : ($isHooponopono ? "Ho'oponopono & EFT (Landing Page)" : 'Awaken Your 7 Chakras (Landing Page)');
+$defaultSheet = $dynamicEv ? ($dynamicEv['registrationForm']['targetSheet'] ?? null) : ($isHooponopono ? 'Hooponopono Leads' : null);
+$defaultLanguage = $dynamicEv ? ($dynamicEv['language'] ?? 'Malayalam') : 'Malayalam';
+
+// Validation
+$errors = [];
+if (strlen($fullName) < 2) {
+    $errors['fullName'] = 'Please enter your full name (minimum 2 characters).';
+}
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $errors['email'] = 'Please enter a valid email address.';
+}
+$cleanDigits = preg_replace('/[^\d]/', '', $whatsapp);
+if (strlen($cleanDigits) < 6 || strlen($cleanDigits) > 15) {
+    $errors['whatsapp'] = 'Please enter a valid WhatsApp phone number (minimum 6 digits).';
+}
+if ($cityRequired && strlen($city) < 2) {
+    $errors['city'] = 'Please enter your city or place.';
+}
+
+if (!empty($errors)) {
+    http_response_code(422);
+    echo json_encode(['success' => false, 'error' => 'Validation failed', 'fields' => $errors]);
+    exit;
+}
+
+$cleanCountry = (substr($countryCode, 0, 1) === '+') ? $countryCode : ('+' . $countryCode);
+$normalizedPhone = $cleanCountry . $cleanDigits;
+
+// Data persistence
+$dataDir = dirname(__DIR__) . '/server/data';
+if (!is_dir($dataDir)) {
+    @mkdir($dataDir, 0755, true);
+}
+$dataFile = $dataDir . '/registrations.json';
+$registrations = [];
+if (file_exists($dataFile)) {
+    $registrations = json_decode(file_get_contents($dataFile), true) ?: [];
+}
+
+// Check existing registration (Re-registration / update support)
+$existingRegIndex = null;
+foreach ($registrations as $idx => $reg) {
+    if (($reg['eventId'] ?? '') === $eventId && (($reg['email'] ?? '') === $email || ($reg['whatsapp'] ?? '') === $normalizedPhone)) {
+        $existingRegIndex = $idx;
+        break;
+    }
+}
+
+if ($dynamicEv && isset($dynamicEv['maxParticipants']) && is_numeric($dynamicEv['maxParticipants']) && (int) $dynamicEv['maxParticipants'] > 0) {
+    $maxP = (int) $dynamicEv['maxParticipants'];
+    $evCount = 0;
+    $evIdChk = (string) ($dynamicEv['id'] ?? '');
+    $evSlugChk = (string) ($dynamicEv['slug'] ?? '');
+    foreach ($registrations as $r) {
+        if (($evIdChk !== '' && ($r['eventId'] ?? '') === $evIdChk) || ($evSlugChk !== '' && ($r['eventSlug'] ?? '') === $evSlugChk)) {
+            $evCount++;
+        }
+    }
+    if ($existingRegIndex === null && $evCount >= $maxP) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'code' => 'REGISTRATION_CLOSED', 'error' => 'All participant seats for this event have been filled.']);
+        exit;
+    }
+}
+
+$timestamp = gmdate('c');
+$isReRegistration = ($existingRegIndex !== null);
+
+if ($isReRegistration) {
+    // Preserve existing registration ID so attendee identity and bookmarking stay stable
+    $registrationId = $registrations[$existingRegIndex]['registrationId'] ?? ($prefix . strtoupper(dechex(time())) . '-' . strtoupper(substr(md5(uniqid()), 0, 5)));
+    $registrations[$existingRegIndex]['fullName'] = $fullName;
+    $registrations[$existingRegIndex]['whatsapp'] = $normalizedPhone;
+    $registrations[$existingRegIndex]['countryCode'] = $countryCode;
+    $registrations[$existingRegIndex]['city'] = $city;
+    $registrations[$existingRegIndex]['whatsappConsent'] = $whatsappConsent;
+    $registrations[$existingRegIndex]['lastUpdatedAt'] = $timestamp;
+    $registrations[$existingRegIndex]['pabblyDeliveryStatus'] = 'pending';
+    $targetIndex = $existingRegIndex;
+    $newRegistration = $registrations[$existingRegIndex];
+} else {
+    $registrationId = $prefix . strtoupper(dechex(time())) . '-' . strtoupper(substr(md5(uniqid()), 0, 5));
+    $newRegistration = [
+        'registrationId' => $registrationId,
+        'fullName' => $fullName,
+        'email' => $email,
+        'whatsapp' => $normalizedPhone,
+        'countryCode' => $countryCode,
+        'city' => $city,
+        'eventId' => $eventId,
+        'eventSlug' => !empty($eventSlug) ? $eventSlug : $defaultSlug,
+        'eventTitle' => $defaultTitle,
+        'eventDate' => $defaultDate,
+        'eventTime' => $defaultTime,
+        'targetSheet' => $defaultSheet ?: null,
+        'sheetName' => $defaultSheet ?: null,
+        'language' => $defaultLanguage,
+        'whatsappConsent' => $whatsappConsent,
+        'whatsappConsentTimestamp' => $whatsappConsent ? $timestamp : null,
+        'registeredAt' => $timestamp,
+        'status' => 'confirmed',
+        'pabblyDeliveryStatus' => 'pending',
+    ];
+    $registrations[] = $newRegistration;
+    $targetIndex = count($registrations) - 1;
+}
+
+@file_put_contents($dataFile, json_encode($registrations, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+
+// Automatically capture/update lead inside integrated Events CRM
+if (file_exists(__DIR__ . '/events-leads-helper.php')) {
+    require_once __DIR__ . '/events-leads-helper.php';
+    $newRegistration['utmSource'] = trim(strip_tags($data['utm_source'] ?? ($data['utmSource'] ?? '')));
+    $newRegistration['utmMedium'] = trim(strip_tags($data['utm_medium'] ?? ($data['utmMedium'] ?? '')));
+    $newRegistration['utmCampaign'] = trim(strip_tags($data['utm_campaign'] ?? ($data['utmCampaign'] ?? '')));
+    $newRegistration['utmContent'] = trim(strip_tags($data['utm_content'] ?? ($data['utmContent'] ?? '')));
+    $newRegistration['utmTerm'] = trim(strip_tags($data['utm_term'] ?? ($data['utmTerm'] ?? '')));
+    $newRegistration['customFields'] = is_array($data['customFields'] ?? null) ? $data['customFields'] : [];
+    ev_upsert_lead_from_registration(dirname(__DIR__), $newRegistration);
+}
+
+// Read primary Google Sheet Webhook URL from .env or default constant
+$webhookUrl = 'https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec';
+$envFile = dirname(__DIR__) . '/.env';
+if (file_exists($envFile)) {
+    $envLines = file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    $envMap = [];
+    foreach ($envLines as $line) {
+        $trimmedLine = trim($line);
+        if (strpos($trimmedLine, '=') !== false && substr($trimmedLine, 0, 1) !== '#') {
+            list($envK, $envV) = explode('=', $trimmedLine, 2);
+            $envMap[trim($envK)] = trim($envV);
+        }
+    }
+    if ($dynamicEv && !empty($dynamicEv['registrationForm']['webhookUrl']) && preg_match('#^https?://#i', $dynamicEv['registrationForm']['webhookUrl'])) {
+        $webhookUrl = $dynamicEv['registrationForm']['webhookUrl'];
+    } elseif ($isHooponopono && !empty($envMap['HOOPONOPONO_GOOGLE_SHEET_WEBHOOK_URL'])) {
+        $webhookUrl = $envMap['HOOPONOPONO_GOOGLE_SHEET_WEBHOOK_URL'];
+    } elseif (!empty($envMap['GOOGLE_SHEET_WEBHOOK_URL'])) {
+        $webhookUrl = $envMap['GOOGLE_SHEET_WEBHOOK_URL'];
+    } elseif (!empty($envMap['PABBLY_WEBHOOK_URL']) && empty($webhookUrl)) {
+        $webhookUrl = $envMap['PABBLY_WEBHOOK_URL'];
+    }
+}
+
+// Forward to Google Sheet / Webhook with diagnostic logging & status verification
+$cleanCountry = preg_replace('/[^\d]/', '', $countryCode) ?: '91';
+$pabblyPayload = [
+    'registrationId' => $registrationId,
+    'fullName' => $fullName,
+    'email' => $email,
+    'country' => $cleanCountry,
+    'whatsappCountryCode' => $cleanCountry,
+    'whatsappNumber' => $normalizedPhone,
+    'mobile' => $normalizedPhone,
+    'city' => $city,
+    'whatsappConsent' => $whatsappConsent,
+    'confirmation' => $whatsappConsent ? 'Yes' : 'No',
+    'sourcePage' => $defaultSource,
+    'webinarTitle' => $newRegistration['eventTitle'] ?? $defaultTitle,
+    'webinarDate' => $newRegistration['eventDate'] ?? $defaultDate,
+    'webinarTime' => $newRegistration['eventTime'] ?? $defaultTime,
+    'language' => $newRegistration['language'] ?? $defaultLanguage,
+    'registeredAt' => $timestamp,
+    'utm_source' => trim(strip_tags($data['utm_source'] ?? '')),
+    'utm_medium' => trim(strip_tags($data['utm_medium'] ?? '')),
+    'utm_campaign' => trim(strip_tags($data['utm_campaign'] ?? '')),
+    'utm_content' => trim(strip_tags($data['utm_content'] ?? '')),
+];
+
+if ($isHooponopono) {
+    $pabblyPayload['sheetName'] = 'Hooponopono Leads';
+    $pabblyPayload['targetSheet'] = 'Hooponopono Leads';
+}
+
+$deliveryStatus = 'skipped_no_curl';
+$httpCode = 0;
+$responseBody = '';
+$curlError = '';
+$deliveryMessage = '';
+$durationMs = 0;
+
+$lowerEmail = strtolower($email);
+$lowerName = strtolower($fullName);
+$isTestRegistration = (
+    strpos($lowerEmail, '@example.com') !== false ||
+    strpos($lowerEmail, 'test.') !== false ||
+    strpos($lowerEmail, '.test@') !== false ||
+    strpos($lowerEmail, 'unittest') !== false ||
+    strpos($lowerName, 'test') !== false
+);
+
+if ($isTestRegistration && getenv('ALLOW_LIVE_SHEET_TEST') !== 'true') {
+    $deliveryStatus = 'delivered';
+    $httpCode = 200;
+    $deliveryMessage = 'Test registration simulated safely (production sheet protected).';
+    $responseBody = '{"status":"success","simulated":true}';
+} elseif (function_exists('curl_init')) {
+    $startTime = microtime(true);
+    $ch = curl_init($webhookUrl);
+    curl_setopt_array($ch, [
+        CURLOPT_POST => 1,
+        CURLOPT_POSTFIELDS => json_encode($pabblyPayload, JSON_UNESCAPED_SLASHES),
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'Accept: application/json'],
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => true, // Essential for Google Apps Script 302 redirects
+        CURLOPT_CONNECTTIMEOUT => 6,
+        CURLOPT_TIMEOUT => 15,
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
+    ]);
+
+    $responseBody = (string) curl_exec($ch);
+    $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $curlError = (string) curl_error($ch);
+    $durationMs = round((microtime(true) - $startTime) * 1000, 2);
+    curl_close($ch);
+
+    $pabblyData = json_decode($responseBody, true) ?: [];
+
+    if ($httpCode === 200) {
+        $deliveryStatus = 'delivered';
+        $deliveryMessage = 'Saved to Google Sheet successfully.';
+    } elseif ($httpCode === 404 && isset($pabblyData['message']) && stripos($pabblyData['message'], 'deactivated') !== false) {
+        $deliveryStatus = 'failed_pabbly_workflow_deactivated';
+        $deliveryMessage = 'Pabbly rejected payload: Workflow is deactivated/off in Pabbly Connect.';
+    } elseif (!empty($curlError)) {
+        $deliveryStatus = 'failed_curl_error';
+        $deliveryMessage = 'cURL connection error: ' . $curlError;
+    } else {
+        $deliveryStatus = 'failed_http_' . $httpCode;
+        $deliveryMessage = 'Webhook returned HTTP ' . $httpCode . ': ' . substr($responseBody, 0, 200);
+    }
+}
+
+// Update the stored registration with confirmed Pabbly/GSheet delivery status
+$newRegistration['pabblyDeliveryStatus'] = $deliveryStatus;
+$newRegistration['pabblyHttpCode'] = $httpCode;
+$newRegistration['pabblyMessage'] = $deliveryMessage;
+$newRegistration['pabblyDeliveredAt'] = gmdate('c');
+$registrations[$targetIndex] = $newRegistration;
+@file_put_contents($dataFile, json_encode($registrations, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+
+// Automatically capture/update lead inside integrated Events CRM
+if (file_exists(__DIR__ . '/events-leads-helper.php')) {
+    require_once __DIR__ . '/events-leads-helper.php';
+    $newRegistration['utmSource'] = trim(strip_tags($data['utm_source'] ?? ($data['utmSource'] ?? '')));
+    $newRegistration['utmMedium'] = trim(strip_tags($data['utm_medium'] ?? ($data['utmMedium'] ?? '')));
+    $newRegistration['utmCampaign'] = trim(strip_tags($data['utm_campaign'] ?? ($data['utmCampaign'] ?? '')));
+    $newRegistration['utmContent'] = trim(strip_tags($data['utm_content'] ?? ($data['utmContent'] ?? '')));
+    $newRegistration['utmTerm'] = trim(strip_tags($data['utm_term'] ?? ($data['utmTerm'] ?? '')));
+    $newRegistration['customFields'] = is_array($data['customFields'] ?? null) ? $data['customFields'] : [];
+    ev_upsert_lead_from_registration(dirname(__DIR__), $newRegistration);
+}
+
+// Append to dedicated webhook audit log
+$logFile = $dataDir . '/webhook_logs.json';
+$logs = [];
+if (file_exists($logFile)) {
+    $logs = json_decode(@file_get_contents($logFile), true) ?: [];
+}
+if (count($logs) > 100) {
+    $logs = array_slice($logs, -100);
+}
+$logs[] = [
+    'timestamp' => gmdate('c'),
+    'registrationId' => $registrationId,
+    'email' => $email,
+    'webhookUrl' => $webhookUrl,
+    'httpCode' => $httpCode,
+    'status' => $deliveryStatus,
+    'message' => $deliveryMessage,
+    'durationMs' => $durationMs,
+    'responseSnippet' => substr($responseBody, 0, 300),
+];
+@file_put_contents($logFile, json_encode($logs, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+
+http_response_code(201);
+echo json_encode([
+    'success' => true,
+    'registrationId' => $registrationId,
+    'reRegistered' => $isReRegistration,
+    'message' => $isReRegistration ? 'Your registration details have been refreshed and confirmed.' : 'Your webinar registration has been successfully confirmed.',
+    'eventTitle' => $newRegistration['eventTitle'] ?? $defaultTitle,
+    'eventDate' => $newRegistration['eventDate'] ?? $defaultDate,
+    'eventTime' => $newRegistration['eventTime'] ?? $defaultTime,
+    'registeredAt' => $timestamp,
+    'redirectAfterRegistration' => $dynamicEv ? (!isset($dynamicEv['registrationForm']['redirectAfterRegistration']) || (bool) $dynamicEv['registrationForm']['redirectAfterRegistration']) : true,
+    'thankYouUrl' => '/events/' . ($newRegistration['eventSlug'] ?? $defaultSlug) . '/thank-you',
+    'webhookStatus' => $deliveryStatus,
+    'webhookDetail' => $deliveryMessage,
+]);
