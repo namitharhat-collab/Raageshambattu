@@ -10,10 +10,7 @@ import { sanitizeText } from './resourceSchema.js';
 import { LEAD_STATUSES, normalizeLeadStatus } from '../events/leadStore.js';
 import { getAllResources, getResourceByIdOrSlug } from './resourceStore.js';
 import { readResourceAnalytics, recordResourceMetric } from './resourceAnalyticsStore.js';
-
-const ROOT_DIR = process.cwd().endsWith('public_html')
-  ? process.cwd()
-  : path.join(process.cwd(), 'public_html');
+import { ROOT_DIR } from '../envLoader.js';
 
 export const RESOURCE_LEADS_DATA_FILE = path.join(ROOT_DIR, 'server', 'data', 'resource_leads.json');
 export const RESOURCE_LEADS_BACKUP_DIR = path.join(ROOT_DIR, 'server', 'data', 'backups', 'resource_leads');

@@ -521,7 +521,7 @@ if ($subPath === 'login' && $method === 'POST') {
         'path' => '/',
         'httponly' => true,
         'samesite' => 'Strict',
-        'secure' => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'),
+        'secure' => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https'),
     ]);
     send_json(200, ['success' => true, 'user' => $ADMIN_USER]);
 }

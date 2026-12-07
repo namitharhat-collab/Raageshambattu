@@ -2,6 +2,8 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { fileURLToPath } from 'node:url';
+import { ROOT_DIR, loadEnv } from './server/envLoader.js';
 import { handleRegistrationRequest, retryPendingDeliveries, handleTestWebhook } from './server/registrationHandler.js';
 import { handleContactRequest } from './server/contactHandler.js';
 import { handleMoneyBlocksLead, handleUpdateInterest } from './server/moneyBlocksHandler.js';
@@ -18,13 +20,7 @@ import {
 } from './server/resources/resourcesHandler.js';
 import { getResourceByIdOrSlug } from './server/resources/resourceStore.js';
 
-const ROOT_DIR = process.cwd();
-const envPath = path.join(ROOT_DIR, '.env');
-if (fs.existsSync(envPath)) {
-  try {
-    process.loadEnvFile(envPath);
-  } catch {}
-}
+loadEnv(ROOT_DIR);
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 
@@ -336,11 +332,14 @@ export const server = http.createServer((req, res) => {
     normalizedPath.startsWith('/server') ||
     normalizedPath.startsWith('/scripts') ||
     normalizedPath.startsWith('/tests') ||
+    normalizedPath.startsWith('/node_modules') ||
     normalizedPath.startsWith('/.env') ||
     normalizedPath.startsWith('/.git') ||
+    normalizedPath.startsWith('/.htaccess') ||
     normalizedPath.startsWith('/.ds_store') ||
     normalizedPath === '/package.json' ||
     normalizedPath === '/package-lock.json' ||
+    normalizedPath.endsWith('.php') ||
     (normalizedPath.endsWith('.json') && !normalizedPath.startsWith('/assets') && !normalizedPath.startsWith('/images'))
   ) {
     serve404(res);
@@ -414,7 +413,8 @@ export const server = http.createServer((req, res) => {
   serve404(res);
 });
 
-if (process.argv[1] && process.argv[1].endsWith('server.js')) {
+const __serverFile = fileURLToPath(import.meta.url);
+if (process.argv[1] && (path.resolve(process.argv[1]) === __serverFile || process.argv[1].endsWith('server.js'))) {
   server.listen(PORT, '0.0.0.0', () => {
     console.log(`\n======================================================`);
     console.log(`  RAAGESH AMBATTU — PRODUCTION WEB SERVER`);

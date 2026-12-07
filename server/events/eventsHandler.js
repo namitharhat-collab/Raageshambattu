@@ -45,10 +45,7 @@ import {
 } from './eventRenderer.js';
 import { handleLeadsAndAnalyticsAdmin } from './leadsHandler.js';
 import { LEADS_BACKUP_DIR, LEADS_DATA_FILE, createLeadsBackup } from './leadStore.js';
-
-const ROOT_DIR = process.cwd().endsWith('public_html')
-  ? process.cwd()
-  : path.join(process.cwd(), 'public_html');
+import { ROOT_DIR } from '../envLoader.js';
 
 const UPLOADS_DIR = path.join(ROOT_DIR, 'images', 'events', 'uploads');
 const MAX_JSON_BODY = 1024 * 1024; // 1MB

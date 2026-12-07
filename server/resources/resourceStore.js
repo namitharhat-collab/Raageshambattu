@@ -10,10 +10,7 @@ import {
   normalizeAndValidateResource,
   slugify,
 } from './resourceSchema.js';
-
-const ROOT_DIR = process.cwd().endsWith('public_html')
-  ? process.cwd()
-  : path.join(process.cwd(), 'public_html');
+import { ROOT_DIR } from '../envLoader.js';
 
 export const RESOURCES_DATA_FILE = path.join(ROOT_DIR, 'server', 'data', 'resources.json');
 export const RESOURCES_BACKUP_DIR = path.join(ROOT_DIR, 'server', 'data', 'backups', 'resources');

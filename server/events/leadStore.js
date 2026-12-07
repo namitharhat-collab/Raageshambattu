@@ -8,10 +8,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { sanitizeText } from './eventSchema.js';
 import { getAllEvents, getEventByIdOrSlug } from './eventStore.js';
-
-const ROOT_DIR = process.cwd().endsWith('public_html')
-  ? process.cwd()
-  : path.join(process.cwd(), 'public_html');
+import { ROOT_DIR } from '../envLoader.js';
 
 export const LEADS_DATA_FILE = path.join(ROOT_DIR, 'server', 'data', 'event_leads.json');
 export const LEADS_META_FILE = path.join(ROOT_DIR, 'server', 'data', 'event_leads_meta.json');

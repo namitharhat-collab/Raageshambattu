@@ -1,8 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { ROOT_DIR } from './envLoader.js';
 import { getGoogleSheetWebhookUrl } from './registrationHandler.js';
 
-const DATA_DIR = path.join(process.cwd(), 'server', 'data');
+const DATA_DIR = path.join(ROOT_DIR, 'server', 'data');
 const LEADS_FILE = path.join(DATA_DIR, 'money_blocks_leads.json');
 const MONEY_BLOCKS_TAB = process.env.GOOGLE_SHEET_MONEY_BLOCKS_TAB || 'Page 2';
 

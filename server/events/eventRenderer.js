@@ -13,10 +13,7 @@ import {
 } from './eventSchema.js';
 import { getSharedContent } from './sharedContentStore.js';
 import { getStoredRegistrations } from '../registrationHandler.js';
-
-const ROOT_DIR = process.cwd().endsWith('public_html')
-  ? process.cwd()
-  : path.join(process.cwd(), 'public_html');
+import { ROOT_DIR } from '../envLoader.js';
 
 const EVENTS_DIR = path.join(ROOT_DIR, 'events');
 const SITEMAP_PATH = path.join(ROOT_DIR, 'sitemap.xml');

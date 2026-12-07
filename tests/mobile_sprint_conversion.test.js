@@ -2,9 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { normalizePhone, buildPabblyPayload } from '../server/registrationHandler.js';
 
-const ROOT_DIR = process.cwd().endsWith('public_html') ? process.cwd() : path.join(process.cwd(), 'public_html');
+const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LANDING_PAGE_HTML = path.join(ROOT_DIR, 'events/awaken-your-7-chakras/index.html');
 const THANK_YOU_HTML = path.join(ROOT_DIR, 'events/awaken-your-7-chakras/thank-you/index.html');
 const REGISTRATION_JS = path.join(ROOT_DIR, 'js/registration.js');

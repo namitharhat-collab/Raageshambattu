@@ -3,24 +3,32 @@
 # Designed for Apache 2.4+ / LiteSpeed / cPanel Environments
 # ==============================================================================
 
-# 1. Enable URL Rewriting & Prevent Directory Indexing
+# 1. Default Index & URL Rewriting / Prevent Directory Indexing
+DirectoryIndex index.html index.php
+
 <IfModule mod_rewrite.c>
   Options -MultiViews
   Options -Indexes
   RewriteEngine On
   RewriteBase /
 
-  # Security Hardening: Immediately block direct web access to backend source, scripts, tests and secrets
+  # Security Hardening: Immediately block direct web access to backend source, scripts, tests, dependencies and secrets
   RewriteRule ^server(/.*)?$ - [F,L,NC]
   RewriteRule ^scripts(/.*)?$ - [F,L,NC]
   RewriteRule ^tests(/.*)?$ - [F,L,NC]
-  RewriteRule ^(\.env|\.git|package\.json|package-lock\.json) - [F,L,NC]
+  RewriteRule ^node_modules(/.*)?$ - [F,L,NC]
+  RewriteRule ^(\.env|\.git|\.gitignore|package\.json|package-lock\.json) - [F,L,NC]
 
-  # Case-insensitive rewrite fallbacks for assets on Linux servers
+  # Case-insensitive rewrite fallbacks for missing-case assets on Linux servers
+  RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^Assets/(.*)$ assets/$1 [L,NC]
+  RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^assets/images/(.*)$ assets/Images/$1 [L,NC]
+  RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^assets/videos/(.*)$ assets/Videos/$1 [L,NC]
+  RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^assets/logo/(.*)$ assets/Logo/$1 [L,NC]
+  RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^Images/(.*)$ images/$1 [L,NC]
 
   # API Endpoints: route to standalone PHP handlers on standard Apache/cPanel hosting
@@ -123,7 +131,7 @@
 </IfModule>
 
 # 5. Security: Deny Access to Sensitive Files and Directories
-<FilesMatch "^\.env|\.git|\.DS_Store|registrations\.json|webhook_logs\.json|money_blocks_leads\.json|events\.json|event_leads\.json|event_leads_meta\.json|resources\.json|resource_leads\.json|resource_views\.json">
+<FilesMatch "^(\.env|\.git|\.gitignore|\.htaccess|\.DS_Store|package(-lock)?\.json|registrations\.json|webhook_logs\.json|money_blocks_leads\.json|events\.json|event_leads\.json|event_leads_meta\.json|resources\.json|resource_leads\.json|resource_views\.json)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>

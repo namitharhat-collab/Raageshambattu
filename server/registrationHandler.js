@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { ROOT_DIR, loadEnv } from './envLoader.js';
 import { upsertLeadFromRegistration } from './events/leadStore.js';
 import { evaluateRegistrationAvailability } from './events/eventSchema.js';
 
-const ROOT_DIR = process.cwd().endsWith('public_html') ? process.cwd() : path.join(process.cwd(), 'public_html');
 const DATA_DIR = path.join(ROOT_DIR, 'server', 'data');
 const DATA_FILE = path.join(DATA_DIR, 'registrations.json');
 const LOG_FILE = path.join(DATA_DIR, 'webhook_logs.json');
@@ -43,14 +43,7 @@ export function appendWebhookLog(logEntry) {
 }
 
 // Automatically load .env if available
-const envPath = fs.existsSync(path.join(ROOT_DIR, '.env'))
-  ? path.join(ROOT_DIR, '.env')
-  : path.resolve(process.cwd(), '.env');
-if (fs.existsSync(envPath)) {
-  try {
-    process.loadEnvFile(envPath);
-  } catch {}
-}
+loadEnv(ROOT_DIR);
 
 export const DEFAULT_GOOGLE_SHEET_URL =
   'https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec';

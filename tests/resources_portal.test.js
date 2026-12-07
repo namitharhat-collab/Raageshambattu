@@ -2,12 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const PORT = process.env.PORT || 3020;
 const BASE_URL = `http://localhost:${PORT}`;
-const ROOT_DIR = process.cwd().endsWith('public_html')
-  ? process.cwd()
-  : path.join(process.cwd(), 'public_html');
+const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const ADMIN_USER = process.env.EVENTS_ADMIN_USER || 'hariprasad90jr@gmail.com';
 const ADMIN_PASS = process.env.EVENTS_ADMIN_PASSWORD || 'Admin@123';

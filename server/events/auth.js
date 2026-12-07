@@ -5,10 +5,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-
-const ROOT_DIR = process.cwd().endsWith('public_html')
-  ? process.cwd()
-  : path.join(process.cwd(), 'public_html');
+import { ROOT_DIR, loadEnv } from '../envLoader.js';
 
 const SESSION_COOKIE_NAME = 'ra_events_admin_session';
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
@@ -18,12 +15,7 @@ const failedAttempts = new Map();
 
 function loadEnvIfNeeded() {
   if (!process.env.EVENTS_ADMIN_PASSWORD || !process.env.EVENTS_ADMIN_SECRET) {
-    const envPath = path.join(ROOT_DIR, '.env');
-    if (fs.existsSync(envPath)) {
-      try {
-        process.loadEnvFile(envPath);
-      } catch {}
-    }
+    loadEnv(ROOT_DIR);
   }
 }
 

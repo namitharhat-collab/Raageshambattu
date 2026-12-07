@@ -45,10 +45,7 @@ import {
   renderResourceThankYouHtml,
   syncResourcesToDisk,
 } from './resourceRenderer.js';
-
-const ROOT_DIR = process.cwd().endsWith('public_html')
-  ? process.cwd()
-  : path.join(process.cwd(), 'public_html');
+import { ROOT_DIR } from '../envLoader.js';
 
 const MAX_JSON_BODY = 1024 * 1024;
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
