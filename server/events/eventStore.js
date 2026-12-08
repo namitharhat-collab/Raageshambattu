@@ -265,9 +265,24 @@ export function getAllEvents() {
 export function saveAllEvents(events, reason = 'save') {
   ensureEventsStorage();
   createEventsBackup(reason);
-  const tmpFile = `${EVENTS_DATA_FILE}.${process.pid}.${Date.now()}.tmp`;
-  fs.writeFileSync(tmpFile, JSON.stringify(events, null, 2), { mode: 0o600 });
-  fs.renameSync(tmpFile, EVENTS_DATA_FILE);
+  const rand = Math.random().toString(36).slice(2, 7);
+  const tmpFile = `${EVENTS_DATA_FILE}.${process.pid}.${Date.now()}.${rand}.tmp`;
+  const payload = JSON.stringify(events, null, 2);
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      fs.writeFileSync(tmpFile, payload, { mode: 0o600 });
+      fs.renameSync(tmpFile, EVENTS_DATA_FILE);
+      break;
+    } catch (err) {
+      try {
+        if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
+      } catch {}
+      if (!err || !['UNKNOWN', 'EBUSY', 'EPERM', 'EACCES'].includes(err.code) || attempt === 3) {
+        fs.writeFileSync(EVENTS_DATA_FILE, payload, { mode: 0o600 });
+        break;
+      }
+    }
+  }
   try {
     const st = fs.statSync(EVENTS_DATA_FILE);
     _eventsCache = { mtimeMs: st.mtimeMs, size: st.size, data: events };

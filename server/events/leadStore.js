@@ -93,12 +93,33 @@ function readMeta() {
   }
 }
 
+function writeAtomicJson(filePath, content, options = { mode: 0o600 }) {
+  const rand = Math.random().toString(36).slice(2, 7);
+  const tmpFile = `${filePath}.${process.pid}.${Date.now()}.${rand}.tmp`;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      fs.writeFileSync(tmpFile, content, options);
+      fs.renameSync(tmpFile, filePath);
+      return;
+    } catch (err) {
+      try {
+        if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
+      } catch {}
+      const transient = err && ['UNKNOWN', 'EBUSY', 'EPERM', 'EACCES'].includes(err.code);
+      if (!transient || attempt === 3) {
+        fs.writeFileSync(filePath, content, options);
+        return;
+      }
+    }
+  }
+}
+
 function writeMeta(meta) {
   ensureLeadStorage();
   const trimmed = {
     deletedRegistrationIds: (meta.deletedRegistrationIds || []).slice(-500),
   };
-  fs.writeFileSync(LEADS_META_FILE, JSON.stringify(trimmed, null, 2), { mode: 0o600 });
+  writeAtomicJson(LEADS_META_FILE, JSON.stringify(trimmed, null, 2), { mode: 0o600 });
 }
 
 let _leadsCache = null;
@@ -123,9 +144,7 @@ function readRawLeads() {
 function writeRawLeads(leads, reason = 'save') {
   ensureLeadStorage();
   createLeadsBackup(reason);
-  const tmpFile = `${LEADS_DATA_FILE}.${process.pid}.${Date.now()}.tmp`;
-  fs.writeFileSync(tmpFile, JSON.stringify(leads, null, 2), { mode: 0o600 });
-  fs.renameSync(tmpFile, LEADS_DATA_FILE);
+  writeAtomicJson(LEADS_DATA_FILE, JSON.stringify(leads, null, 2), { mode: 0o600 });
   try {
     const st = fs.statSync(LEADS_DATA_FILE);
     _leadsCache = { mtimeMs: st.mtimeMs, size: st.size, data: leads };
@@ -139,12 +158,16 @@ function resolveEventMeta(reg, allEvents) {
   const byId = reg.eventId ? allEvents.find((e) => e.id === reg.eventId) : null;
   const bySlug = !byId && reg.eventSlug ? allEvents.find((e) => e.slug === reg.eventSlug) : null;
   const matched = byId || bySlug || null;
+  const priceAmount = Number(matched?.price?.amount ?? 0);
+  const isPaidEvent = Boolean(matched?.payment?.type === 'paid' || priceAmount > 0 || reg.isPaidEvent);
   return {
     eventId: matched?.id || reg.eventId || 'ev-chakras-01',
     eventSlug: matched?.slug || reg.eventSlug || 'awaken-your-7-chakras',
     eventTitle: matched?.title || reg.eventTitle || 'Live Event',
-    priceAmount: Number(matched?.price?.amount ?? 0),
+    priceAmount,
     priceCurrency: matched?.price?.currency || 'INR',
+    isPaidEvent,
+    paymentGateway: isPaidEvent ? (matched?.payment?.gateway || reg.paymentGateway || 'razorpay') : '',
   };
 }
 
@@ -169,8 +192,11 @@ function sanitizeCustomFields(raw) {
 function buildLeadFromRegistration(reg, allEvents) {
   const evMeta = resolveEventMeta(reg, allEvents);
   const now = new Date().toISOString();
-  const isPaidEvent = evMeta.priceAmount > 0;
+  const isPaidEvent = evMeta.isPaidEvent;
   const regAt = reg.registeredAt || now;
+  const initialPaymentStatus = isPaidEvent
+    ? (PAYMENT_STATUSES.includes(reg.paymentStatus) && reg.paymentStatus !== 'free' ? reg.paymentStatus : 'pending')
+    : 'free';
 
   return {
     id: `lead-${crypto.createHash('sha1').update(String(reg.registrationId || `${evMeta.eventId}:${reg.email}:${regAt}`)).digest('hex').slice(0, 12)}`,
@@ -184,9 +210,13 @@ function buildLeadFromRegistration(reg, allEvents) {
     countryCode: sanitizeText(reg.countryCode || '+91', 15),
     city: sanitizeText(reg.city || '', 120),
     status: LEAD_STATUSES.includes(reg.leadStatus) ? reg.leadStatus : 'New Lead',
-    paymentStatus: isPaidEvent ? 'unpaid' : 'free',
+    paymentStatus: initialPaymentStatus,
     paymentAmount: evMeta.priceAmount,
     paymentCurrency: evMeta.priceCurrency,
+    paymentGateway: evMeta.paymentGateway,
+    paymentVerificationStatus: isPaidEvent
+      ? (initialPaymentStatus === 'paid' ? 'verified' : 'pending_verification')
+      : 'not_applicable',
     attendanceStatus: 'pending',
     source: deriveLeadSource(reg),
     sourcePage: sanitizeText(reg.sourcePage || `${evMeta.eventTitle} (Landing Page)`, 160),
@@ -304,6 +334,9 @@ export function upsertLeadFromRegistration(reg) {
 
   if (existingIdx !== -1) {
     const cur = leads[existingIdx];
+    const preservedPaymentStatus = cur.paymentStatus === 'paid'
+      ? 'paid'
+      : (evMeta.isPaidEvent ? 'pending' : 'free');
     const updated = {
       ...cur,
       registrationId: reg.registrationId || cur.registrationId,
@@ -315,6 +348,13 @@ export function upsertLeadFromRegistration(reg) {
       phone: sanitizeText(reg.whatsapp || reg.phone || cur.phone, 40),
       countryCode: sanitizeText(reg.countryCode || cur.countryCode, 15),
       city: sanitizeText(reg.city || cur.city, 120),
+      paymentStatus: preservedPaymentStatus,
+      paymentAmount: evMeta.priceAmount,
+      paymentCurrency: evMeta.priceCurrency,
+      paymentGateway: evMeta.paymentGateway || cur.paymentGateway || '',
+      paymentVerificationStatus: evMeta.isPaidEvent
+        ? (preservedPaymentStatus === 'paid' ? 'verified' : 'pending_verification')
+        : 'not_applicable',
       whatsappConsent: reg.whatsappConsent !== undefined ? Boolean(reg.whatsappConsent) : cur.whatsappConsent,
       customFields: { ...(cur.customFields || {}), ...sanitizeCustomFields(reg.customFields) },
       submissionCount: (cur.submissionCount || 1) + 1,
@@ -481,7 +521,8 @@ export function createManualLead(input, actor = 'admin') {
   const status = input.status || 'New Lead';
   if (!LEAD_STATUSES.includes(status)) errors.status = 'Invalid lead status.';
 
-  const paymentStatus = input.paymentStatus || (ev?.price?.amount > 0 ? 'unpaid' : 'free');
+  const isPaidEvent = ev?.payment?.type === 'paid' || Number(ev?.price?.amount ?? 0) > 0;
+  const paymentStatus = input.paymentStatus || (isPaidEvent ? 'pending' : 'free');
   if (!PAYMENT_STATUSES.includes(paymentStatus)) errors.paymentStatus = 'Invalid payment status.';
 
   const attendanceStatus = input.attendanceStatus || 'pending';

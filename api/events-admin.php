@@ -220,6 +220,26 @@ function validate_event_payload($raw, $existing, $editingId = null) {
     $amount = isset($priceIn['amount']) ? (float) $priceIn['amount'] : 0.0;
     if ($amount < 0) $errors['price.amount'] = 'Price amount cannot be negative.';
 
+    $payIn = is_array($raw['payment'] ?? null) ? $raw['payment'] : [];
+    $rawPayType = strtolower(trim((string) ($payIn['type'] ?? '')));
+    if ($rawPayType !== '' && !in_array($rawPayType, ['free', 'paid'], true)) {
+        $errors['payment.type'] = 'Payment event type must be free or paid.';
+    }
+    $payType = $rawPayType === 'paid' ? 'paid' : ($rawPayType === 'free' ? 'free' : ($amount > 0 ? 'paid' : 'free'));
+    $isPaidEv = $payType === 'paid';
+    $rawPayGateway = strtolower(trim((string) ($payIn['gateway'] ?? 'razorpay')));
+    if ($isPaidEv && $rawPayGateway !== '' && !in_array($rawPayGateway, ['razorpay', 'other', 'none'], true)) {
+        $errors['payment.gateway'] = 'Payment gateway must be razorpay or other.';
+    }
+    $payGateway = $isPaidEv ? ($rawPayGateway === 'other' ? 'other' : 'razorpay') : 'none';
+    $payPageUrl = $isPaidEv ? trim((string) ($payIn['pageUrl'] ?? ($payIn['paymentPageUrl'] ?? ''))) : '';
+    if ($isPaidEv && $payPageUrl !== '' && !preg_match('#^https?://#i', $payPageUrl)) {
+        $errors['payment.pageUrl'] = 'Payment Page URL must start with http:// or https://.';
+    }
+    $payRedirectEnabled = $isPaidEv
+        ? (array_key_exists('redirectEnabled', $payIn) ? (bool) $payIn['redirectEnabled'] : true)
+        : false;
+
     $extUrl = trim((string) ($raw['registrationForm']['externalUrl'] ?? ''));
     if ($extUrl !== '' && clean_url($extUrl, true) === '') {
         $errors['registrationForm.externalUrl'] = 'External registration URL must start with http://, https://, or /.';
@@ -407,9 +427,15 @@ function validate_event_payload($raw, $existing, $editingId = null) {
     $normalized['bannerImage'] = clean_url($raw['bannerImage'] ?? '', true) ?: '/images/events/hooponopono-webinar-banner.png';
     $normalized['cardImage'] = clean_url($raw['cardImage'] ?? '', true) ?: '/images/events/hooponopono-webinar-event.webp';
     $normalized['price'] = [
-        'amount' => $amount,
+        'amount' => $isPaidEv ? $amount : 0.0,
         'currency' => clean_str($priceIn['currency'] ?? 'INR') ?: 'INR',
-        'label' => clean_str($priceIn['label'] ?? ($amount > 0 ? (($priceIn['currency'] ?? 'INR') . ' ' . $amount) : '100% Free')),
+        'label' => clean_str($priceIn['label'] ?? ($isPaidEv ? (($priceIn['currency'] ?? 'INR') . ' ' . $amount) : '100% Free')),
+    ];
+    $normalized['payment'] = [
+        'type' => $payType,
+        'gateway' => $payGateway,
+        'pageUrl' => $isPaidEv ? $payPageUrl : '',
+        'redirectEnabled' => $payRedirectEnabled,
     ];
     $normalized['awarenessSection'] = ['eyebrow' => clean_str($awIn['eyebrow'] ?? 'DEEPER UNDERSTANDING'), 'heading' => clean_str($awIn['heading'] ?? $title), 'paragraphs' => $awParas];
     $normalized['benefits'] = $benefits;

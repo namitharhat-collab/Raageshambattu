@@ -77,6 +77,11 @@ function ev_sanitize_public($ev, $regCount) {
     $maxP = isset($ev['maxParticipants']) && is_numeric($ev['maxParticipants']) && (int) $ev['maxParticipants'] > 0
         ? (int) $ev['maxParticipants']
         : null;
+    $priceObj = $ev['price'] ?? ['amount' => 0, 'currency' => 'INR', 'label' => '100% Free'];
+    $payIn = is_array($ev['payment'] ?? null) ? $ev['payment'] : [];
+    $priceAmt = (float) ($priceObj['amount'] ?? 0);
+    $payType = (($payIn['type'] ?? '') === 'paid' || $priceAmt > 0) ? 'paid' : 'free';
+    $isPaidEv = ($payType === 'paid');
     return [
         'id' => $evId,
         'slug' => $evSlug,
@@ -106,7 +111,14 @@ function ev_sanitize_public($ev, $regCount) {
         'platform' => $ev['platform'] ?? 'Zoom',
         'location' => $ev['location'] ?? '',
         'category' => $ev['category'] ?? '',
-        'price' => $ev['price'] ?? ['amount' => 0, 'currency' => 'INR', 'label' => '100% Free'],
+        'price' => $priceObj,
+        'isPaidEvent' => $isPaidEv,
+        'payment' => [
+            'type' => $payType,
+            'gateway' => $isPaidEv ? (($payIn['gateway'] ?? '') === 'other' ? 'other' : 'razorpay') : 'none',
+            'pageUrl' => $isPaidEv ? ($payIn['pageUrl'] ?? '') : '',
+            'redirectEnabled' => $isPaidEv ? (!array_key_exists('redirectEnabled', $payIn) || (bool) $payIn['redirectEnabled']) : false,
+        ],
         'registrationStatus' => $ev['registrationStatus'] ?? 'open',
         'maxParticipants' => $maxP,
         'registrationDeadline' => $ev['registrationDeadline'] ?? '',

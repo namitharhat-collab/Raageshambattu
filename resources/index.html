@@ -78,6 +78,12 @@
       "name": "test",
       "description": "test resouce is here",
       "url": "https://raageshambattu.com/resources/test"
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "Subconscious Abundance Guide",
+      "description": "A concise step-by-step PDF guide for clearing emotional and financial blocks calmly.",
+      "url": "https://raageshambattu.com/resources/test-ebook-mxea1qjd"
     }
   ]
 }
@@ -208,7 +214,11 @@
                 <h2 class="font-editorial-heading text-3xl sm:text-4xl font-bold text-[#102A56] tracking-tight">Available Resources</h2>
                 <p class="font-body-editorial text-sm sm:text-base text-[#64748B]">Select any resource below to explore what is inside and unlock your free copy.</p>
               </div>
-              
+              <div id="resources-filter-bar" class="flex flex-wrap items-center gap-2 pt-2">
+        <button type="button" data-res-filter="all" class="res-filter-btn px-4 py-2 rounded-full font-anek text-xs font-bold bg-[#102A56] text-white border border-[#102A56] cursor-pointer transition-all">All Resources</button>
+        <button type="button" data-res-filter="type:ebook" class="res-filter-btn px-4 py-2 rounded-full font-anek text-xs font-semibold bg-white text-[#102A56] border border-[#D0E4FA] hover:border-[#2459A9] cursor-pointer transition-all">eBook</button>
+        <button type="button" data-res-filter="cat:inner transformation" class="res-filter-btn px-4 py-2 rounded-full font-anek text-xs font-semibold bg-white text-[#64748B] border border-[#D0E4FA] hover:border-[#2459A9] cursor-pointer transition-all">Inner Transformation</button><button type="button" data-res-filter="cat:abundance" class="res-filter-btn px-4 py-2 rounded-full font-anek text-xs font-semibold bg-white text-[#64748B] border border-[#D0E4FA] hover:border-[#2459A9] cursor-pointer transition-all">Abundance</button>
+      </div>
             </div>
 
             <div id="resources-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
@@ -236,6 +246,35 @@
                     <span class="ml-1.5 text-[#2459A9]">· 174 KB</span>
                   </div>
                   <a class="font-anek inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#102A56] hover:bg-[#2459A9] text-white font-semibold text-xs tracking-wide shadow-sm btn-premium shrink-0 group/btn" href="/resources/test">
+                    <span>Explore Resource</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-3.5 h-3.5 transform group-hover/btn:translate-x-1 transition-transform" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                  </a>
+                </div>
+              </article>
+
+              <article class="resource-card group rounded-3xl bg-white border border-[#D0E4FA] hover:border-[#2459A9] overflow-hidden shadow-sm card-lift-hover flex flex-col justify-between text-left h-full" data-category="abundance" data-type="ebook">
+                <div>
+                  <a class="block relative aspect-[16/9] overflow-hidden bg-[#102A56]" href="/resources/test-ebook-mxea1qjd" aria-label="Explore Subconscious Abundance Guide">
+                    <img alt="Subconscious Abundance Guide" class="w-full h-full object-cover object-center card-zoom-img" loading="lazy" src="/assets/Logo/raagesh-ambattu.png">
+                    <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                      <span class="font-anek text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#102A56]/90 text-[#70BDFF] border border-white/15 backdrop-blur-sm">eBook</span>
+                      <span class="font-anek text-[11px] font-semibold px-3 py-1 rounded-full bg-white/95 text-[#102A56] border border-[#D0E4FA]">Abundance</span>
+                    </div>
+                  </a>
+                  <div class="p-7 space-y-3">
+                    <h2 class="font-card-title text-xl font-bold text-[#102A56] group-hover:text-[#2459A9] transition-colors leading-snug">
+                      <a href="/resources/test-ebook-mxea1qjd">Subconscious Abundance Guide</a>
+                    </h2>
+                    <p class="font-anek text-xs font-semibold text-[#2459A9]">Practical inner clarity workbook</p>
+                    <p class="font-body-editorial text-sm text-[#64748B] leading-relaxed">A concise step-by-step PDF guide for clearing emotional and financial blocks calmly.</p>
+                  </div>
+                </div>
+                <div class="px-7 pb-7 pt-4 border-t border-[#D0E4FA]/70 flex items-center justify-between gap-3">
+                  <div class="font-anek text-xs text-[#64748B]">
+                    <span class="font-semibold text-[#102A56]">By Raagesh Ambattu</span>
+                    <span class="ml-1.5 text-[#2459A9]">· 77 B</span>
+                  </div>
+                  <a class="font-anek inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#102A56] hover:bg-[#2459A9] text-white font-semibold text-xs tracking-wide shadow-sm btn-premium shrink-0 group/btn" href="/resources/test-ebook-mxea1qjd">
                     <span>Explore Resource</span>
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-3.5 h-3.5 transform group-hover/btn:translate-x-1 transition-transform" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
                   </a>

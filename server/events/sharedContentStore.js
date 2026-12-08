@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { sanitizeText, sanitizeUrl, getDefaultMentor } from './eventSchema.js';
 import { ROOT_DIR } from '../envLoader.js';
+import { writeFileResilient } from '../registrationHandler.js';
 
 export const SHARED_CONTENT_FILE = path.join(ROOT_DIR, 'server', 'data', 'events_shared_content.json');
 export const SHARED_BACKUP_DIR = path.join(ROOT_DIR, 'server', 'data', 'backups', 'shared');
@@ -157,7 +158,7 @@ export function saveSharedContent(input) {
       fs.copyFileSync(SHARED_CONTENT_FILE, path.join(SHARED_BACKUP_DIR, `shared-${stamp}.json`));
     }
   } catch {}
-  fs.writeFileSync(SHARED_CONTENT_FILE, JSON.stringify(norm.content, null, 2), { mode: 0o600 });
+  writeFileResilient(SHARED_CONTENT_FILE, JSON.stringify(norm.content, null, 2), { mode: 0o600 });
   try {
     const st = fs.statSync(SHARED_CONTENT_FILE);
     _sharedCache = { mtimeMs: st.mtimeMs, size: st.size, data: norm.content };

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT_DIR, loadEnv } from './envLoader.js';
 import { upsertLeadFromRegistration } from './events/leadStore.js';
-import { evaluateRegistrationAvailability } from './events/eventSchema.js';
+import { evaluateRegistrationAvailability, isValidHttpUrl } from './events/eventSchema.js';
 
 const DATA_DIR = path.join(ROOT_DIR, 'server', 'data');
 const DATA_FILE = path.join(DATA_DIR, 'registrations.json');
@@ -114,10 +114,35 @@ export function getStoredRegistrations() {
   }
 }
 
-// Save registrations to file with strict file permissions
+/**
+ * Atomically write text content via a temp file + rename with retry on transient Windows locks.
+ */
+export function writeFileResilient(filePath, content, writeOptions = 'utf8') {
+  const rand = Math.random().toString(36).slice(2, 7);
+  const tmpFile = `${filePath}.tmp.${process.pid}.${Date.now()}.${rand}`;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      fs.writeFileSync(tmpFile, content, writeOptions);
+      fs.renameSync(tmpFile, filePath);
+      return;
+    } catch (err) {
+      try {
+        if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
+      } catch {}
+      const transient = err && ['UNKNOWN', 'EBUSY', 'EPERM', 'EACCES'].includes(err.code);
+      if (!transient || attempt === 3) {
+        fs.writeFileSync(filePath, content, writeOptions);
+        return;
+      }
+    }
+  }
+}
+
+// Save registrations to file with strict file permissions & resilient write on Windows
 export function saveRegistrations(registrations) {
   ensureStorage();
-  fs.writeFileSync(DATA_FILE, JSON.stringify(registrations, null, 2), { mode: 0o600 });
+  const payload = JSON.stringify(registrations, null, 2);
+  writeFileResilient(DATA_FILE, payload, { mode: 0o600 });
   try {
     const st = fs.statSync(DATA_FILE);
     _regsCache = { mtimeMs: st.mtimeMs, size: st.size, data: registrations };
@@ -396,8 +421,10 @@ export async function handleRegistrationRequest(req, res) {
       const rawWhatsapp = sanitize(payload.whatsapp, 50);
       const countryCode = sanitize(payload.countryCode || '+91', 10);
       const city = sanitize(payload.city, 100);
-      const eventId = sanitize(payload.eventId || 'ev-chakras-01', 50);
-      const eventSlug = sanitize(payload.eventSlug || 'awaken-your-7-chakras', 50);
+      const rawEventId = sanitize(payload.eventId, 50);
+      const rawEventSlug = sanitize(payload.eventSlug, 50);
+      const eventId = rawEventId || (!rawEventSlug ? 'ev-chakras-01' : '');
+      const eventSlug = rawEventSlug || (!rawEventId ? 'awaken-your-7-chakras' : '');
       const whatsappConsent = Boolean(payload.whatsappConsent);
 
       // Attribution & UTM parameters
@@ -419,7 +446,10 @@ export async function handleRegistrationRequest(req, res) {
 
       const isHooponopono = eventId === 'ev-hooponopono-01' || eventSlug === 'hooponopono-eft-healing';
       const isChakra = eventId === 'ev-chakras-01' || eventSlug === 'awaken-your-7-chakras' || eventSlug === 'chakra-meditation-webinar';
-      const dynamicEv = (!isHooponopono && !isChakra) ? findDynamicEvent(eventId, eventSlug) : null;
+      const matchedEvent = findDynamicEvent(eventId, eventSlug);
+      const dynamicEv = (!isHooponopono && !isChakra) ? matchedEvent : null;
+      const resolvedEventId = dynamicEv ? dynamicEv.id : (eventId || matchedEvent?.id || (isHooponopono ? 'ev-hooponopono-01' : 'ev-chakras-01'));
+      const resolvedEventSlug = dynamicEv ? dynamicEv.slug : (eventSlug || matchedEvent?.slug || (isHooponopono ? 'hooponopono-eft-healing' : 'chakra-meditation-webinar'));
       const cityRequired = dynamicEv ? (dynamicEv.registrationForm?.showCity !== false) : true;
       const resolvedCity = (!cityRequired && (!city || city.length < 2)) ? 'Online' : city;
 
@@ -459,8 +489,27 @@ export async function handleRegistrationRequest(req, res) {
       // Check existing registration (Re-registration / live test update support)
       const existing = getStoredRegistrations();
       let targetReg = existing.find(
-        (reg) => reg.eventId === eventId && (reg.email === email || reg.whatsapp === phoneCheck.normalized)
+        (reg) =>
+          ((resolvedEventId && reg.eventId === resolvedEventId) || (resolvedEventSlug && reg.eventSlug === resolvedEventSlug)) &&
+          (reg.email === email || reg.whatsapp === phoneCheck.normalized)
       );
+
+      const paymentSource = matchedEvent || null;
+      const priceAmount = Number(paymentSource?.price?.amount || 0);
+      const rawPaymentType = paymentSource?.payment?.type || (priceAmount > 0 ? 'paid' : 'free');
+      const isPaidEvent = rawPaymentType === 'paid' || priceAmount > 0;
+      const paymentGateway = isPaidEvent
+        ? (paymentSource?.payment?.gateway === 'other' ? 'other' : 'razorpay')
+        : 'none';
+      const rawPaymentUrl = isPaidEvent ? String(paymentSource?.payment?.pageUrl || '').trim() : '';
+      const hasValidPaymentUrl = isPaidEvent && isValidHttpUrl(rawPaymentUrl);
+      const paymentRedirectEnabled = isPaidEvent
+        ? (paymentSource?.payment?.redirectEnabled !== undefined ? Boolean(paymentSource.payment.redirectEnabled) : true)
+        : false;
+      const shouldRedirectToPayment = isPaidEvent && paymentRedirectEnabled && hasValidPaymentUrl;
+      const paymentConfigWarning = isPaidEvent && paymentRedirectEnabled && !hasValidPaymentUrl
+        ? 'Paid event does not have a valid Payment Page URL configured. Falling back safely to the Thank You page.'
+        : null;
 
       const timestamp = new Date().toISOString();
       const isReRegistration = Boolean(targetReg);
@@ -494,6 +543,18 @@ export async function handleRegistrationRequest(req, res) {
         targetReg.city = resolvedCity;
         targetReg.whatsappConsent = whatsappConsent;
         targetReg.lastUpdatedAt = timestamp;
+        targetReg.eventId = resolvedEventId;
+        targetReg.eventSlug = resolvedEventSlug;
+        if (isPaidEvent) {
+          targetReg.isPaidEvent = true;
+          targetReg.paymentGateway = paymentGateway;
+          if (targetReg.paymentStatus !== 'paid') {
+            targetReg.paymentStatus = 'pending';
+            targetReg.paymentVerificationStatus = 'awaiting_gateway_verification';
+          }
+        } else if (!targetReg.paymentStatus) {
+          targetReg.paymentStatus = 'free';
+        }
         targetReg.pabblyDeliveryStatus = 'pending';
         if (utmSource) targetReg.utmSource = utmSource;
         if (utmMedium) targetReg.utmMedium = utmMedium;
@@ -532,12 +593,16 @@ export async function handleRegistrationRequest(req, res) {
           whatsapp: phoneCheck.normalized,
           countryCode,
           city: resolvedCity,
-          eventId: dynamicEv ? dynamicEv.id : (eventId || (isHooponopono ? 'ev-hooponopono-01' : 'ev-chakras-01')),
-          eventSlug: dynamicEv ? dynamicEv.slug : (eventSlug || (isHooponopono ? 'hooponopono-eft-healing' : 'chakra-meditation-webinar')),
+          eventId: resolvedEventId,
+          eventSlug: resolvedEventSlug,
           eventTitle: defaultEventTitle,
           eventDate: defaultEventDate,
           eventTime: defaultEventTime,
           language: dynamicEv ? (dynamicEv.language || 'Malayalam') : 'Malayalam',
+          isPaidEvent,
+          paymentStatus: isPaidEvent ? 'pending' : 'free',
+          paymentGateway: isPaidEvent ? paymentGateway : 'none',
+          paymentVerificationStatus: isPaidEvent ? 'awaiting_gateway_verification' : 'not_required',
           sourcePage: dynamicEv ? `${dynamicEv.title} (Landing Page)` : undefined,
           sheetName: dynamicEv?.registrationForm?.targetSheet || (isHooponopono ? 'Hooponopono Leads' : undefined),
           targetSheet: dynamicEv?.registrationForm?.targetSheet || (isHooponopono ? 'Hooponopono Leads' : undefined),
@@ -566,34 +631,74 @@ export async function handleRegistrationRequest(req, res) {
       // 1. Persist registration record first (safeguard against data loss)
       saveRegistrations(existing);
 
-      // 1b. Automatically capture/update lead inside integrated Events CRM
+      // 1b. Automatically capture/update lead inside integrated Events CRM before confirming
+      let savedLead = null;
       try {
-        upsertLeadFromRegistration(targetReg);
+        savedLead = upsertLeadFromRegistration(targetReg);
       } catch (leadErr) {
-        console.warn('[Events CRM] Failed to sync lead:', leadErr.message);
+        console.error('[Events CRM] Failed to save lead:', leadErr.message);
+        res.statusCode = 500;
+        res.end(
+          JSON.stringify({
+            success: false,
+            code: 'LEAD_SAVE_FAILED',
+            error: 'Could not save your registration in our system. Please try again.',
+          })
+        );
+        return;
+      }
+      if (!savedLead || !savedLead.id) {
+        res.statusCode = 500;
+        res.end(
+          JSON.stringify({
+            success: false,
+            code: 'LEAD_SAVE_FAILED',
+            error: 'Could not confirm your registration details. Please try again.',
+          })
+        );
+        return;
       }
 
       const isHooponoponoResp = targetReg.eventId === 'ev-hooponopono-01' || targetReg.eventSlug === 'hooponopono-eft-healing';
       const fallbackTitle = isHooponoponoResp ? 'Heal Your Life with Ho\'oponopono & EFT' : 'Awaken Your 7 Chakras to Manifest Your Best Life';
       const fallbackDate = isHooponoponoResp ? 'Wednesday, 18 November 2026' : 'Sunday, 8 November 2026';
       const fallbackTime = isHooponoponoResp ? '8:00 PM–9:30 PM IST' : '8:00 PM–9:00 PM IST';
+      const thankYouUrl = `/events/${targetReg.eventSlug || resolvedEventSlug}/thank-you`;
+      const redirectAfterRegistration = dynamicEv
+        ? (dynamicEv.registrationForm?.redirectAfterRegistration !== false)
+        : (matchedEvent?.registrationForm?.redirectAfterRegistration !== false);
+      const redirectTarget = shouldRedirectToPayment ? 'payment' : 'thank_you';
+      const redirectUrl = shouldRedirectToPayment ? rawPaymentUrl : thankYouUrl;
+      const effectivePaymentStatus = savedLead.paymentStatus || (isPaidEvent ? 'pending' : 'free');
 
-      // 2. Respond 201 Created to client immediately (instant UI confirmation, zero blocking lag)
+      // 2. Respond 201 Created to client only after registration and lead persistence succeed
       res.statusCode = 201;
       res.end(
         JSON.stringify({
           success: true,
           registrationId,
+          leadId: savedLead.id,
           reRegistered: isReRegistration,
-          message: isReRegistration
+          message: isPaidEvent && shouldRedirectToPayment
+            ? 'Registration saved. Redirecting you to complete your payment...'
+            : isReRegistration
             ? 'Your registration details have been refreshed and confirmed.'
             : 'Your webinar registration has been successfully confirmed.',
           eventTitle: targetReg.eventTitle || fallbackTitle,
           eventDate: targetReg.eventDate || fallbackDate,
           eventTime: targetReg.eventTime || fallbackTime,
           registeredAt: timestamp,
-          redirectAfterRegistration: dynamicEv ? (dynamicEv.registrationForm?.redirectAfterRegistration !== false) : true,
-          thankYouUrl: `/events/${targetReg.eventSlug || eventSlug}/thank-you`,
+          redirectAfterRegistration,
+          thankYouUrl,
+          isPaidEvent,
+          paymentStatus: effectivePaymentStatus,
+          paymentGateway: isPaidEvent ? paymentGateway : 'none',
+          paymentPageUrl: hasValidPaymentUrl ? rawPaymentUrl : '',
+          paymentRedirectEnabled,
+          paymentConfigWarning,
+          paymentVerificationRequired: isPaidEvent,
+          redirectTarget,
+          redirectUrl,
           webhookStatus: 'queued',
         })
       );

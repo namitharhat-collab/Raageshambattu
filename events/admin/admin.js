@@ -123,6 +123,15 @@ function renderEventsList() {
       const modeText = (ev.mode || 'Online') === 'Offline'
         ? `Offline${ev.location ? ` (${ev.location})` : ''}`
         : `Online (${ev.platform || 'Zoom'})`;
+      const isPaidEv = ev.payment?.type === 'paid' || Number(ev.price?.amount || 0) > 0;
+      const hasValidPayUrl = /^https?:\/\//i.test(String(ev.payment?.pageUrl || '').trim());
+      const payRedirectOn = ev.payment?.redirectEnabled !== false;
+      const paymentBadge = isPaidEv
+        ? `<span class="badge" style="background:#FEF3C7; color:#92400E;">Paid · ${esc((ev.payment?.gateway || 'razorpay') === 'other' ? 'Other Gateway' : 'Razorpay')}</span>`
+        : '<span class="badge" style="background:#DCFCE7; color:#166534;">Free</span>';
+      const missingPayWarnPill = isPaidEv && payRedirectOn && !hasValidPayUrl
+        ? '<span class="badge" style="background:#FEE2E2; color:#991B1B;">⚠ Missing Payment URL</span>'
+        : '';
       return `
       <article class="event-row" data-event-id="${esc(ev.id)}">
         <img src="${esc(ev.cardImage || ev.bannerImage)}" alt="${esc(ev.title)}" class="event-thumb" loading="lazy" decoding="async" />
@@ -130,6 +139,8 @@ function renderEventsList() {
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:6px;">
             <span class="badge ${badgeCls}">${esc(ev.status)}</span>
             <span class="badge" style="background:#E6F2FF; color:#2459A9;">${esc(ev.eventType || 'Webinar')}</span>
+            ${paymentBadge}
+            ${missingPayWarnPill}
             ${ev.featured ? '<span class="badge badge-featured">Featured</span>' : ''}
             ${regClosedPill}
             ${hiddenListingPill}
@@ -308,14 +319,45 @@ function addSharedTestimonialRow(item = {}) {
   wrap.appendChild(div);
 }
 
+function updatePaymentConfigurationWarning() {
+  const warnBox = $('ev-payment-warning');
+  if (!warnBox) return;
+  const feeType = $('ev-fee-type')?.value || 'free';
+  if (feeType !== 'paid') {
+    warnBox.classList.add('hidden');
+    warnBox.textContent = '';
+    return;
+  }
+  const urlVal = ($('ev-payment-page-url')?.value || '').trim();
+  const redirectOn = ($('ev-payment-redirect')?.value || 'enabled') !== 'disabled';
+  const hasValidUrl = /^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(urlVal);
+  if (!urlVal) {
+    warnBox.innerHTML = redirectOn
+      ? '<strong>Admin Configuration Warning:</strong> Payment Page URL is empty. Registrants will still have their lead saved as <em>Pending</em> and will safely fall back to the Thank You page instead of redirecting to an invalid URL.'
+      : '<strong>Notice:</strong> Payment Redirect is disabled and no Payment Page URL is configured. Registrants will be directed to the Thank You page with Payment Status = <em>Pending</em>.';
+    warnBox.classList.remove('hidden');
+  } else if (!hasValidUrl) {
+    warnBox.innerHTML = '<strong>Invalid Payment URL Warning:</strong> Please enter a valid checkout URL starting with <code>https://</code> (or <code>http://</code>). Invalid URLs are blocked from saving or redirecting.';
+    warnBox.classList.remove('hidden');
+  } else if (!redirectOn) {
+    warnBox.innerHTML = '<strong>Notice:</strong> Payment Redirect is currently set to <em>Disable</em>. Registrants will land on the Thank You page instead of redirecting straight to your payment URL.';
+    warnBox.classList.remove('hidden');
+  } else {
+    warnBox.classList.add('hidden');
+    warnBox.textContent = '';
+  }
+}
+
 function toggleEventDetailDependencies() {
   const mode = $('ev-mode')?.value || 'Online';
   $('ev-platform-wrap')?.classList.toggle('hidden', mode !== 'Online');
   $('ev-location-wrap')?.classList.toggle('hidden', mode !== 'Offline');
 
   const feeType = $('ev-fee-type')?.value || 'free';
-  $('ev-price-wrap')?.classList.toggle('hidden', feeType !== 'paid');
-  if (feeType === 'free') {
+  const isPaid = feeType === 'paid';
+  $('ev-price-wrap')?.classList.toggle('hidden', !isPaid);
+  $('ev-payment-config-wrap')?.classList.toggle('hidden', !isPaid);
+  if (!isPaid) {
     if ($('ev-price-amount')) $('ev-price-amount').value = '0';
     if ($('ev-price-label')) $('ev-price-label').value = '100% Free';
   } else if ($('ev-price-amount') && Number($('ev-price-amount').value || 0) <= 0) {
@@ -324,6 +366,7 @@ function toggleEventDetailDependencies() {
       $('ev-price-label').value = '₹499';
     }
   }
+  updatePaymentConfigurationWarning();
 
   const slugVal = ($('ev-slug')?.value || '').trim() || 'your-slug';
   if ($('ev-thankyou-preview-url')) {
@@ -731,10 +774,20 @@ function populateForm(ev = null) {
   $('ev-format').value = ev?.format || 'Live Online Webinar';
 
   const priceAmt = Number(ev?.price?.amount ?? 0);
-  if ($('ev-fee-type')) $('ev-fee-type').value = priceAmt > 0 ? 'paid' : 'free';
+  const isPaidEv = ev?.payment?.type === 'paid' || priceAmt > 0;
+  if ($('ev-fee-type')) $('ev-fee-type').value = isPaidEv ? 'paid' : 'free';
   $('ev-price-amount').value = priceAmt;
   if ($('ev-price-currency')) $('ev-price-currency').value = ev?.price?.currency || 'INR';
-  $('ev-price-label').value = ev?.price?.label || (priceAmt > 0 ? `₹${priceAmt}` : '100% Free');
+  $('ev-price-label').value = ev?.price?.label || (isPaidEv ? `₹${priceAmt}` : '100% Free');
+  if ($('ev-payment-gateway')) {
+    $('ev-payment-gateway').value = ev?.payment?.gateway === 'other' ? 'other' : 'razorpay';
+  }
+  if ($('ev-payment-page-url')) {
+    $('ev-payment-page-url').value = ev?.payment?.pageUrl || '';
+  }
+  if ($('ev-payment-redirect')) {
+    $('ev-payment-redirect').value = ev?.payment?.redirectEnabled === false ? 'disabled' : 'enabled';
+  }
   updateScheduleUiPreview(false);
 
   $('ev-reg-heading').value = ev?.registrationForm?.heading || 'Reserve Your Spot';
@@ -877,6 +930,12 @@ function collectManualFormPayload() {
       amount: priceAmount,
       currency,
       label: priceLabel,
+    },
+    payment: {
+      type: isPaid ? 'paid' : 'free',
+      gateway: isPaid ? (optVal('ev-payment-gateway') === 'other' ? 'other' : 'razorpay') : 'none',
+      pageUrl: isPaid ? optVal('ev-payment-page-url') : '',
+      redirectEnabled: isPaid ? (($('ev-payment-redirect')?.value || 'enabled') !== 'disabled') : false,
     },
     learningCards,
     faqs,
@@ -1069,6 +1128,9 @@ $('ev-title')?.addEventListener('input', () => {
 $('ev-slug')?.addEventListener('input', toggleEventDetailDependencies);
 $('ev-mode')?.addEventListener('change', toggleEventDetailDependencies);
 $('ev-fee-type')?.addEventListener('change', toggleEventDetailDependencies);
+$('ev-payment-gateway')?.addEventListener('change', updatePaymentConfigurationWarning);
+$('ev-payment-redirect')?.addEventListener('change', updatePaymentConfigurationWarning);
+$('ev-payment-page-url')?.addEventListener('input', updatePaymentConfigurationWarning);
 
 $('about-rte-toolbar')?.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-rte-cmd]');
@@ -1754,11 +1816,17 @@ function openLeadModal(lead = null) {
       : '';
     const utmParts = Object.entries(lead.utm || {}).filter(([, v]) => v).map(([k, v]) => `${k}=${v}`).join(', ');
     const dupText = lead.duplicateCount > 0 ? `<div style="color:#92400E;"><strong>Duplicate Alert:</strong> Matches ${lead.duplicateCount} other lead(s) (${esc(lead.duplicateScope)}).</div>` : '';
+    const payStatus = String(lead.paymentStatus || 'free').toLowerCase();
+    const isPendingPaid = lead.isPaidEvent && payStatus !== 'paid' && payStatus !== 'free';
+    const payVerifyNote = isPendingPaid
+      ? `<div style="color:#92400E; margin-top:4px;"><strong>Payment Verification Required (${esc(lead.paymentGateway || 'razorpay')}):</strong> Marked <em>${esc(payStatus)}</em>. Automatic Paid confirmation requires Razorpay webhook or verified payment callback integration.</div>`
+      : '';
     $('lm-meta-details').innerHTML = `
       <div><strong>Registration ID:</strong> ${esc(lead.registrationId)} · <strong>Registered:</strong> ${esc(lead.registeredAt)}</div>
       ${utmParts ? `<div><strong>UTM / Attribution:</strong> ${esc(utmParts)}</div>` : ''}
       ${cf}
       ${dupText}
+      ${payVerifyNote}
     `;
     $('lm-meta-details').classList.remove('hidden');
   } else {

@@ -50,7 +50,9 @@ export function getUtmParameters() {
  */
 export function appendUtmToUrl(url, extraParams = {}) {
   try {
-    const parsed = new URL(url, typeof window !== 'undefined' ? window.location.origin : 'https://raageshambattu.com');
+    const baseOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://raageshambattu.com';
+    const isExternal = /^https?:\/\//i.test(String(url || '').trim());
+    const parsed = new URL(url, baseOrigin);
     const utms = getUtmParameters();
     const combined = { ...utms, ...extraParams };
     Object.entries(combined).forEach(([k, v]) => {
@@ -58,7 +60,10 @@ export function appendUtmToUrl(url, extraParams = {}) {
         parsed.searchParams.set(k, v);
       }
     });
-    return parsed.pathname + parsed.search;
+    if (isExternal && parsed.origin !== baseOrigin) {
+      return parsed.toString();
+    }
+    return parsed.pathname + parsed.search + parsed.hash;
   } catch {
     return url;
   }

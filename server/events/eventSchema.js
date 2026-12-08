@@ -7,8 +7,22 @@ export const ALLOWED_STATUSES = new Set(['draft', 'published', 'completed']);
 export const ALLOWED_EVENT_TYPES = ['Webinar', 'Workshop', 'Course'];
 export const ALLOWED_MODES = ['Online', 'Offline'];
 export const ALLOWED_REG_STATUSES = ['open', 'closed'];
+export const ALLOWED_PAYMENT_TYPES = ['free', 'paid'];
+export const ALLOWED_PAYMENT_GATEWAYS = ['razorpay', 'other'];
 export const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const RESERVED_SLUGS = new Set(['admin', 'js', 'api', 'preview', 'uploads', 'assets']);
+
+export function isValidHttpUrl(value) {
+  if (typeof value !== 'string') return false;
+  const trimmed = value.trim();
+  if (!trimmed) return false;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
 
 export function slugify(text) {
   if (typeof text !== 'string') return '';
@@ -246,7 +260,7 @@ export function normalizeAndValidateEvent(rawInput, existingEvents = [], editing
     errors.endDateISO = 'End date and time cannot be earlier than the start date and time.';
   }
 
-  // Price handling
+  // Price & Payment handling
   let priceAmount = 0;
   let priceCurrency = 'INR';
   let priceLabel = '100% Free';
@@ -277,6 +291,48 @@ export function normalizeAndValidateEvent(rawInput, existingEvents = [], editing
       priceLabel = strPrice || '100% Free';
     }
   }
+
+  const rawPayment = rawInput.payment && typeof rawInput.payment === 'object' ? rawInput.payment : {};
+  const rawPayType = sanitizeText(rawPayment.type || rawInput.paymentType || '', 20).toLowerCase();
+  let paymentType = ALLOWED_PAYMENT_TYPES.includes(rawPayType)
+    ? rawPayType
+    : (rawInput.isPaid === true || priceAmount > 0 ? 'paid' : 'free');
+  if (rawPayType === '' && priceAmount > 0) {
+    paymentType = 'paid';
+  }
+  const isPaid = paymentType === 'paid';
+  if (!isPaid) {
+    priceAmount = 0;
+    if (!rawInput.price?.label || rawInput.price.label === 'Paid') {
+      priceLabel = '100% Free';
+    }
+  } else if (priceAmount === 0 && (!priceLabel || priceLabel === '100% Free')) {
+    priceLabel = 'Paid Event';
+  }
+
+  const rawGateway = sanitizeText(rawPayment.gateway || rawInput.paymentGateway || 'razorpay', 30).toLowerCase();
+  const paymentGateway = ALLOWED_PAYMENT_GATEWAYS.includes(rawGateway) ? rawGateway : 'razorpay';
+
+  const rawPaymentUrl = String(rawPayment.pageUrl ?? rawInput.paymentPageUrl ?? '').trim();
+  let paymentPageUrl = '';
+  if (rawPaymentUrl) {
+    if (!isValidHttpUrl(rawPaymentUrl)) {
+      errors['payment.pageUrl'] = 'Payment Page URL must be a valid http:// or https:// URL (e.g., Razorpay Payment Link).';
+    } else {
+      paymentPageUrl = sanitizeUrl(rawPaymentUrl);
+    }
+  }
+
+  const paymentRedirectEnabled = rawPayment.redirectEnabled !== undefined
+    ? Boolean(rawPayment.redirectEnabled)
+    : (rawInput.paymentRedirect !== undefined ? Boolean(rawInput.paymentRedirect) : true);
+
+  const payment = {
+    type: paymentType,
+    gateway: paymentGateway,
+    pageUrl: paymentPageUrl,
+    redirectEnabled: isPaid ? paymentRedirectEnabled : false,
+  };
 
   // Images
   const bannerImageInput = rawInput.bannerImage || rawInput.banner || '';
@@ -444,11 +500,11 @@ export function normalizeAndValidateEvent(rawInput, existingEvents = [], editing
   const registrationForm = {
     enabled: rawReg.enabled !== false && registrationStatus !== 'closed',
     redirectAfterRegistration: rawReg.redirectAfterRegistration !== false,
-    badgeText: sanitizeText(rawReg.badgeText || (priceAmount === 0 ? 'FREE LIVE WEBINAR' : 'LIVE SESSION'), 60),
+    badgeText: sanitizeText(rawReg.badgeText || (!isPaid ? 'FREE LIVE WEBINAR' : 'LIVE SESSION'), 60),
     scheduleText: sanitizeText(rawReg.scheduleText || `${dateDisplay} · ${timeDisplay} ${timezone}`, 120),
-    heading: sanitizeText(rawReg.heading || (priceAmount === 0 ? 'Reserve Your Free Spot' : 'Reserve Your Seat'), 120),
+    heading: sanitizeText(rawReg.heading || (!isPaid ? 'Reserve Your Free Spot' : 'Reserve Your Seat'), 120),
     subheading: sanitizeText(rawReg.subheading || `Confirm your seat for this ${duration} ${language} session.`, 240),
-    submitButtonText: sanitizeText(rawReg.submitButtonText || (priceAmount === 0 ? 'Reserve My Free Spot' : 'Complete Registration'), 80),
+    submitButtonText: sanitizeText(rawReg.submitButtonText || (!isPaid ? 'Reserve My Free Spot' : 'Complete Registration'), 80),
     subNote: sanitizeText(rawReg.subNote || `${priceLabel} · ${duration} Live Experience`, 140),
     fullNameLabel: sanitizeText(rawReg.fullNameLabel || 'Full Name', 80),
     emailLabel: sanitizeText(rawReg.emailLabel || 'Email Address', 80),
@@ -573,7 +629,7 @@ export function normalizeAndValidateEvent(rawInput, existingEvents = [], editing
     featured: Boolean(rawInput.featured),
     preserveStaticHtml: Boolean(rawInput.preserveStaticHtml),
     htmlLang,
-    badgeText: sanitizeText(rawInput.badgeText || `${priceAmount === 0 ? 'FREE ' : ''}${eventType.toUpperCase()} · ${mode.toUpperCase()}`, 100),
+    badgeText: sanitizeText(rawInput.badgeText || `${!isPaid ? 'FREE ' : ''}${eventType.toUpperCase()} · ${mode.toUpperCase()}`, 100),
     title,
     shortTagline,
     subtitle: shortTagline || sanitizeText(rawInput.subtitle || `${title} — ${duration} ${format}`, 240),
@@ -604,6 +660,7 @@ export function normalizeAndValidateEvent(rawInput, existingEvents = [], editing
       currency: priceCurrency,
       label: priceLabel,
     },
+    payment,
     accessNote: sanitizeText(rawInput.accessNote || `Live ${language} session · Zoom room link provided`, 160),
     awarenessSection,
     benefitsTitle: sanitizeText(rawInput.benefitsTitle || 'What We Unpack Together', 120),
@@ -656,6 +713,12 @@ export function getSampleEventJson() {
       amount: 0,
       currency: 'INR',
       label: '100% Free',
+    },
+    payment: {
+      type: 'free',
+      gateway: 'razorpay',
+      pageUrl: '',
+      redirectEnabled: false,
     },
     benefits: [
       {

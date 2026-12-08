@@ -74,12 +74,17 @@ export function initDynamicEventThankYou() {
     { once: true, dedupeKey: `thankyou_${registrationId || eventSlug}` }
   );
 
-  // 1. Update registration reference badge
+  // 1. Update registration reference badge & payment pending indicator
   const badgeContainer = document.getElementById('registration-id-badge-container');
   const badgeText = document.getElementById('registration-id-badge');
   if (registrationId && badgeText) {
     badgeText.textContent = `Registration Ref: ${registrationId}`;
     if (badgeContainer) badgeContainer.classList.remove('hidden');
+  }
+  const paymentBadge = document.getElementById('payment-status-badge');
+  if (paymentBadge && (cfg.isPaidEvent || savedData.isPaidEvent)) {
+    const statusLabel = savedData.paymentStatus === 'paid' ? 'Paid (Verified)' : 'Pending Verification';
+    paymentBadge.textContent = `Payment Status: ${statusLabel}`;
   }
 
   // 2. Celebratory confetti

@@ -130,6 +130,9 @@ function sanitizeEventForPublic(ev, regCount = 0) {
   const maxParticipants = ev.maxParticipants !== null && ev.maxParticipants !== undefined && ev.maxParticipants !== ''
     ? Number(ev.maxParticipants)
     : null;
+  const priceAmount = Number(ev.price?.amount || 0);
+  const paymentType = ev.payment?.type === 'paid' || priceAmount > 0 ? 'paid' : 'free';
+  const isPaidEvent = paymentType === 'paid';
   return {
     id: ev.id,
     slug: ev.slug,
@@ -160,6 +163,13 @@ function sanitizeEventForPublic(ev, regCount = 0) {
     location: ev.location || '',
     category: ev.category || '',
     price: ev.price,
+    isPaidEvent,
+    payment: {
+      type: paymentType,
+      gateway: isPaidEvent ? (ev.payment?.gateway === 'other' ? 'other' : 'razorpay') : 'none',
+      pageUrl: isPaidEvent ? (ev.payment?.pageUrl || '') : '',
+      redirectEnabled: isPaidEvent ? (ev.payment?.redirectEnabled !== false) : false,
+    },
     registrationStatus: ev.registrationStatus || 'open',
     maxParticipants,
     registrationDeadline: ev.registrationDeadline || '',

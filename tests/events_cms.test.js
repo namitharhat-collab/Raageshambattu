@@ -436,7 +436,7 @@ test('Events CRM 8: Auto-Capture, Custom Fields, UTM, Statuses, Duplicates, Bulk
     createdLeadIds.push(capturedLead.id);
     assert.strictEqual(capturedLead.eventId, crmEventId);
     assert.strictEqual(capturedLead.status, 'New Lead');
-    assert.strictEqual(capturedLead.paymentStatus, 'unpaid');
+    assert.strictEqual(capturedLead.paymentStatus, 'pending');
     assert.strictEqual(capturedLead.source, 'meta_ads');
     assert.strictEqual(capturedLead.utm.campaign, 'december_launch');
     assert.strictEqual(capturedLead.customFields.profession, 'Architect');
@@ -974,5 +974,288 @@ test('11. Redesigned Events CMS, 5 learning cards, shared speaker/testimonials, 
       await fetch(`${BASE_URL}/api/events-admin/events/${evId}`, { method: 'DELETE', headers: { Cookie: sessionCookie } });
     }
     saveRegistrations(getStoredRegistrations().filter((r) => r.email !== regEmail));
+  }
+});
+
+test('Events CMS 12: Form Submission, Paid Event Redirect, Fallback, Existing Events & Failure Cases', async () => {
+  if (!sessionCookie) {
+    const creds = readAdminCredentials();
+    const loginRes = await fetch(`${BASE_URL}/api/events-admin/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(creds),
+    });
+    assert.strictEqual(loginRes.status, 200);
+    sessionCookie = (loginRes.headers.get('set-cookie') || '').split(';')[0];
+  }
+
+  const ts = Date.now().toString(36);
+  const freeSlug = `verify-free-${ts}`;
+  const paidSlug = `verify-paid-${ts}`;
+  const missingUrlSlug = `verify-missing-url-${ts}`;
+  const createdIds = [];
+  const testEmails = [
+    `tc1.free.${ts}@example.com`,
+    `tc2.paid.${ts}@example.com`,
+    `tc3.fallback.${ts}@example.com`,
+    `tc4.existing.${ts}@example.com`,
+  ];
+
+  const basePayload = {
+    status: 'published',
+    dateDisplay: 'Sunday, 27 December 2026',
+    timeDisplay: '8:00 PM–9:30 PM',
+    timezone: 'IST',
+    language: 'English',
+    format: 'Live Online Webinar',
+    headline: 'Verification Session',
+    description: 'Verification description for automated testing.',
+    shortTagline: 'Automated verification flow',
+    bannerImage: '/images/events/hooponopono-webinar-banner.png',
+    cardImage: '/images/events/hooponopono-webinar-event.webp',
+    zoom: {
+      registrationUrl: 'https://zoom.us/webinar/register/WN_VerifyEventTest',
+      whatsappCommunityUrl: 'https://chat.whatsapp.com/VerifyGroupTest',
+      autoRedirectSeconds: 0,
+    },
+  };
+
+  try {
+    // 1. Test Case 1: Free Event -> Thank You redirect + Free lead status + eventSlug-only payload
+    const freeRes = await fetch(`${BASE_URL}/api/events-admin/events`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: sessionCookie },
+      body: JSON.stringify({
+        ...basePayload,
+        title: `Free Verify Event ${ts}`,
+        slug: freeSlug,
+        price: { amount: 0, currency: 'INR', label: '100% Free' },
+        payment: { type: 'free', gateway: 'none', pageUrl: '', redirectEnabled: false },
+      }),
+    });
+    assert.strictEqual(freeRes.status, 201);
+    const freeEv = (await freeRes.json()).event;
+    createdIds.push(freeEv.id);
+
+    const freePageHtml = await (await fetch(`${BASE_URL}/events/${freeSlug}`)).text();
+    assert.ok(freePageHtml.includes('id="dynamic-event-form"'), 'Landing page must render canonical form ID');
+    assert.ok(freePageHtml.includes('"isPaidEvent": false'), 'Free landing page config must mark isPaidEvent=false');
+
+    const tc1RegRes = await fetch(`${BASE_URL}/api/register-webinar`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      // Omit eventId intentionally to verify eventSlug resolution bugfix
+      body: JSON.stringify({
+        fullName: 'Free Case Attendee',
+        email: testEmails[0],
+        whatsapp: '9895110011',
+        countryCode: '+91',
+        city: 'Kochi',
+        eventSlug: freeSlug,
+        whatsappConsent: true,
+      }),
+    });
+    assert.strictEqual(tc1RegRes.status, 201);
+    const tc1Data = await tc1RegRes.json();
+    assert.strictEqual(tc1Data.success, true);
+    assert.strictEqual(tc1Data.isPaidEvent, false);
+    assert.strictEqual(tc1Data.paymentStatus, 'free');
+    assert.strictEqual(tc1Data.redirectTarget, 'thank_you');
+    assert.strictEqual(tc1Data.redirectUrl, `/events/${freeSlug}/thank-you`);
+
+    const freeLeads = await (
+      await fetch(`${BASE_URL}/api/events-admin/leads?eventId=${encodeURIComponent(freeEv.id)}`, {
+        headers: { Cookie: sessionCookie },
+      })
+    ).json();
+    assert.strictEqual(freeLeads.leads.length, 1);
+    assert.strictEqual(freeLeads.leads[0].eventSlug, freeSlug);
+    assert.strictEqual(freeLeads.leads[0].paymentStatus, 'free');
+
+    // 2. Test Case 2: Paid Event + Razorpay Link -> Payment redirect + Pending status (never auto-Paid)
+    const rzpUrl = 'https://rzp.io/l/verify-chakra-paid';
+    const paidRes = await fetch(`${BASE_URL}/api/events-admin/events`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: sessionCookie },
+      body: JSON.stringify({
+        ...basePayload,
+        title: `Paid Verify Event ${ts}`,
+        slug: paidSlug,
+        price: { amount: 999, currency: 'INR', label: '₹999' },
+        payment: { type: 'paid', gateway: 'razorpay', pageUrl: rzpUrl, redirectEnabled: true },
+      }),
+    });
+    assert.strictEqual(paidRes.status, 201);
+    const paidEv = (await paidRes.json()).event;
+    createdIds.push(paidEv.id);
+    assert.strictEqual(paidEv.payment.type, 'paid');
+    assert.strictEqual(paidEv.payment.gateway, 'razorpay');
+    assert.strictEqual(paidEv.payment.pageUrl, rzpUrl);
+    assert.strictEqual(paidEv.payment.redirectEnabled, true);
+
+    const invalidUrlEdit = await fetch(`${BASE_URL}/api/events-admin/events/${paidEv.id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Cookie: sessionCookie },
+      body: JSON.stringify({ payment: { type: 'paid', gateway: 'razorpay', pageUrl: 'javascript:alert(1)', redirectEnabled: true } }),
+    });
+    assert.strictEqual(invalidUrlEdit.status, 422, 'Malformed payment URL must fail schema validation');
+
+    const tc2RegRes = await fetch(`${BASE_URL}/api/register-webinar`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fullName: 'Paid Case Attendee',
+        email: testEmails[1],
+        whatsapp: '9895110022',
+        countryCode: '+91',
+        city: 'Bengaluru',
+        eventId: paidEv.id,
+        eventSlug: paidSlug,
+        whatsappConsent: true,
+      }),
+    });
+    assert.strictEqual(tc2RegRes.status, 201);
+    const tc2Data = await tc2RegRes.json();
+    assert.strictEqual(tc2Data.success, true);
+    assert.strictEqual(tc2Data.isPaidEvent, true);
+    assert.strictEqual(tc2Data.paymentGateway, 'razorpay');
+    assert.strictEqual(tc2Data.paymentPageUrl, rzpUrl);
+    assert.strictEqual(tc2Data.redirectTarget, 'payment');
+    assert.strictEqual(tc2Data.redirectUrl, rzpUrl);
+    assert.strictEqual(tc2Data.paymentStatus, 'pending');
+    assert.strictEqual(tc2Data.paymentVerificationRequired, true);
+
+    const paidLeads = await (
+      await fetch(`${BASE_URL}/api/events-admin/leads?eventId=${encodeURIComponent(paidEv.id)}`, {
+        headers: { Cookie: sessionCookie },
+      })
+    ).json();
+    assert.strictEqual(paidLeads.leads.length, 1);
+    assert.strictEqual(paidLeads.leads[0].paymentStatus, 'pending', 'Paid event lead must remain pending until gateway webhook confirms');
+    assert.strictEqual(paidLeads.leads[0].paymentGateway, 'razorpay');
+
+    // 3. Test Case 3: Paid Event with Missing Payment URL -> Safe Thank You fallback + admin warning
+    const missingUrlRes = await fetch(`${BASE_URL}/api/events-admin/events`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: sessionCookie },
+      body: JSON.stringify({
+        ...basePayload,
+        title: `Paid Missing URL ${ts}`,
+        slug: missingUrlSlug,
+        price: { amount: 499, currency: 'INR', label: '₹499' },
+        payment: { type: 'paid', gateway: 'other', pageUrl: '', redirectEnabled: true },
+      }),
+    });
+    assert.strictEqual(missingUrlRes.status, 201);
+    const missingEv = (await missingUrlRes.json()).event;
+    createdIds.push(missingEv.id);
+
+    const tc3RegRes = await fetch(`${BASE_URL}/api/register-webinar`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fullName: 'Fallback Case Attendee',
+        email: testEmails[2],
+        whatsapp: '9895110033',
+        countryCode: '+91',
+        city: 'Thrissur',
+        eventId: missingEv.id,
+        eventSlug: missingUrlSlug,
+      }),
+    });
+    assert.strictEqual(tc3RegRes.status, 201);
+    const tc3Data = await tc3RegRes.json();
+    assert.strictEqual(tc3Data.isPaidEvent, true);
+    assert.strictEqual(tc3Data.paymentStatus, 'pending');
+    assert.strictEqual(tc3Data.redirectTarget, 'thank_you');
+    assert.strictEqual(tc3Data.redirectUrl, `/events/${missingUrlSlug}/thank-you`);
+    assert.ok(tc3Data.paymentConfigWarning, 'Missing payment URL must report config warning while safely falling back');
+
+    const fallbackTyHtml = await (await fetch(`${BASE_URL}/events/${missingUrlSlug}/thank-you`)).text();
+    assert.ok(fallbackTyHtml.includes('id="payment-pending-banner"'), 'Paid Thank You page must show pending payment notice');
+
+    // 4. Test Case 4: Existing Event Backward Compatibility (Chakra & Ho'oponopono)
+    const publicEventsRes = await fetch(`${BASE_URL}/api/events`);
+    assert.strictEqual(publicEventsRes.status, 200);
+    const publicEventsData = await publicEventsRes.json();
+    const existingFree = publicEventsData.events.find((e) => e.slug === 'awaken-your-7-chakras');
+    assert.ok(existingFree, 'Existing Chakras event must remain available');
+    assert.strictEqual(existingFree.isPaidEvent, false);
+
+    const tc4RegRes = await fetch(`${BASE_URL}/api/register-webinar`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fullName: 'Existing Event Tester',
+        email: testEmails[3],
+        whatsapp: '9895110044',
+        countryCode: '+91',
+        city: 'Mumbai',
+        eventId: 'ev-chakras-01',
+        eventSlug: 'awaken-your-7-chakras',
+      }),
+    });
+    assert.strictEqual(tc4RegRes.status, 201);
+    const tc4Data = await tc4RegRes.json();
+    assert.strictEqual(tc4Data.redirectTarget, 'thank_you');
+    assert.strictEqual(tc4Data.thankYouUrl, '/events/awaken-your-7-chakras/thank-you');
+
+    // 5. Test Case 5: Submission Failure -> Error returned, no registrationId / redirectUrl
+    const tc5RegRes = await fetch(`${BASE_URL}/api/register-webinar`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fullName: 'X',
+        email: 'not-an-email',
+        whatsapp: '12',
+        city: '',
+        eventSlug: paidSlug,
+      }),
+    });
+    assert.strictEqual(tc5RegRes.status, 422);
+    const tc5Data = await tc5RegRes.json();
+    assert.strictEqual(tc5Data.success, false);
+    assert.strictEqual(tc5Data.code, 'VALIDATION_ERROR');
+    assert.strictEqual(tc5Data.registrationId, undefined);
+    assert.strictEqual(tc5Data.redirectUrl, undefined);
+
+    // 6. Verify PHP renderer & analytics UTM preservation parity
+    const phpRendererSrc = fs.readFileSync(path.join(ROOT_DIR, 'api', 'events-renderer.php'), 'utf8');
+    assert.ok(phpRendererSrc.includes('id="dynamic-event-form"'), 'PHP renderer must emit canonical #dynamic-event-form');
+    assert.ok(phpRendererSrc.includes('id="city-error"'), 'PHP renderer must emit #city-error');
+    const analyticsMod = await import('../js/analytics.js');
+    const preserved = analyticsMod.appendUtmToUrl('https://rzp.io/l/test-xyz', { ref: '123' });
+    assert.ok(preserved.startsWith('https://rzp.io/l/test-xyz'), 'External checkout URL must preserve full origin');
+  } finally {
+    for (const evId of createdIds) {
+      const leadsResp = await fetch(`${BASE_URL}/api/events-admin/leads?eventId=${encodeURIComponent(evId)}`, {
+        headers: { Cookie: sessionCookie },
+      });
+      if (leadsResp.ok) {
+        const ids = ((await leadsResp.json()).leads || []).map((l) => l.id);
+        if (ids.length) {
+          await fetch(`${BASE_URL}/api/events-admin/leads/bulk`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Cookie: sessionCookie },
+            body: JSON.stringify({ ids, action: 'delete' }),
+          });
+        }
+      }
+      await fetch(`${BASE_URL}/api/events-admin/events/${evId}`, { method: 'DELETE', headers: { Cookie: sessionCookie } });
+    }
+    const existingLeadsResp = await fetch(`${BASE_URL}/api/events-admin/leads?q=${encodeURIComponent(testEmails[3])}`, {
+      headers: { Cookie: sessionCookie },
+    });
+    if (existingLeadsResp.ok) {
+      const exIds = ((await existingLeadsResp.json()).leads || []).map((l) => l.id);
+      if (exIds.length) {
+        await fetch(`${BASE_URL}/api/events-admin/leads/bulk`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Cookie: sessionCookie },
+          body: JSON.stringify({ ids: exIds, action: 'delete' }),
+        });
+      }
+    }
+    saveRegistrations(getStoredRegistrations().filter((r) => !testEmails.includes(r.email)));
   }
 });

@@ -34,7 +34,7 @@
       "status": "none",
       "note": ""
     },
-    "submissionCount": 8,
+    "submissionCount": 10,
     "activityLog": [
       {
         "timestamp": "2026-11-30T08:37:20.246Z",
@@ -95,11 +95,25 @@
         "actor": "system",
         "action": "re_registered",
         "note": "Updated registration details from landing page form"
+      },
+      {
+        "timestamp": "2026-12-08T05:41:54.192Z",
+        "actor": "system",
+        "action": "re_registered",
+        "note": "Updated registration details from landing page form"
+      },
+      {
+        "timestamp": "2026-12-08T05:50:36.018Z",
+        "actor": "system",
+        "action": "re_registered",
+        "note": "Updated registration details from landing page form"
       }
     ],
     "registeredAt": "2026-11-30T08:37:20.246Z",
     "createdAt": "2026-11-30T08:37:20.246Z",
-    "updatedAt": "2026-12-04T08:55:42.585Z"
+    "updatedAt": "2026-12-08T05:50:36.018Z",
+    "paymentGateway": "",
+    "paymentVerificationStatus": "not_applicable"
   },
   {
     "id": "lead-89462cb1a166",
@@ -862,5 +876,273 @@
     "registeredAt": "2026-12-04T08:55:44.148Z",
     "createdAt": "2026-12-04T08:55:44.148Z",
     "updatedAt": "2026-12-04T08:55:44.162Z"
+  },
+  {
+    "id": "lead-b1930897d370",
+    "registrationId": "REG-HOOPONOPONO-MXE9UU3D-XRN0B",
+    "eventId": "ev-hooponopono-01",
+    "eventSlug": "hooponopono-eft-healing",
+    "eventTitle": "Heal Your Life with Ho'oponopono & EFT",
+    "fullName": "Test Participant",
+    "email": "hooponopono.test.1796708508835@raageshambattu.com",
+    "phone": "+919842366999",
+    "countryCode": "+91",
+    "city": "Kochi",
+    "status": "New Lead",
+    "paymentStatus": "free",
+    "paymentAmount": 0,
+    "paymentCurrency": "INR",
+    "paymentGateway": "",
+    "paymentVerificationStatus": "not_applicable",
+    "attendanceStatus": "pending",
+    "source": "Direct / Landing Page",
+    "sourcePage": "Heal Your Life with Ho'oponopono & EFT (Landing Page)",
+    "utm": {
+      "source": "",
+      "medium": "",
+      "campaign": "",
+      "content": "",
+      "term": "",
+      "fbclid": "",
+      "gclid": ""
+    },
+    "customFields": {},
+    "whatsappConsent": true,
+    "notes": "",
+    "followUp": {
+      "dateISO": "",
+      "status": "none",
+      "note": ""
+    },
+    "submissionCount": 2,
+    "activityLog": [
+      {
+        "timestamp": "2026-12-08T05:41:48.889Z",
+        "actor": "system",
+        "action": "captured",
+        "note": "Registered for Heal Your Life with Ho'oponopono & EFT"
+      },
+      {
+        "timestamp": "2026-12-08T05:41:48.904Z",
+        "actor": "system",
+        "action": "re_registered",
+        "note": "Updated registration details from landing page form"
+      }
+    ],
+    "registeredAt": "2026-12-08T05:41:48.889Z",
+    "createdAt": "2026-12-08T05:41:48.889Z",
+    "updatedAt": "2026-12-08T05:41:48.904Z"
+  },
+  {
+    "id": "lead-9dcb4c097bb6",
+    "registrationId": "REG-CHAKRA-MXE9UYWV-FOJZ5",
+    "eventId": "ev-chakras-01",
+    "eventSlug": "awaken-your-7-chakras",
+    "eventTitle": "Awaken Your 7 Chakras to Manifest Your Best Life",
+    "fullName": "Integration Test Participant",
+    "email": "integration.test.mxe9uywo@raageshambattu.com",
+    "phone": "+919871644889",
+    "countryCode": "+91",
+    "city": "Trivandrum",
+    "status": "New Lead",
+    "paymentStatus": "free",
+    "paymentAmount": 0,
+    "paymentCurrency": "INR",
+    "paymentGateway": "",
+    "paymentVerificationStatus": "not_applicable",
+    "attendanceStatus": "pending",
+    "source": "Direct / Landing Page",
+    "sourcePage": "Awaken Your 7 Chakras to Manifest Your Best Life (Landing Page)",
+    "utm": {
+      "source": "",
+      "medium": "",
+      "campaign": "",
+      "content": "",
+      "term": "",
+      "fbclid": "",
+      "gclid": ""
+    },
+    "customFields": {},
+    "whatsappConsent": true,
+    "notes": "",
+    "followUp": {
+      "dateISO": "",
+      "status": "none",
+      "note": ""
+    },
+    "submissionCount": 1,
+    "activityLog": [
+      {
+        "timestamp": "2026-12-08T05:41:55.135Z",
+        "actor": "system",
+        "action": "captured",
+        "note": "Registered for Awaken Your 7 Chakras to Manifest Your Best Life"
+      }
+    ],
+    "registeredAt": "2026-12-08T05:41:55.135Z",
+    "createdAt": "2026-12-08T05:41:55.135Z",
+    "updatedAt": "2026-12-08T05:42:43.591Z"
+  },
+  {
+    "id": "lead-b0ed30cfc355",
+    "registrationId": "REG-EVENT-MXEA469A-44705",
+    "eventId": "ev-redesigne2e1-4dda82",
+    "eventSlug": "redesign-e2e-1796708944452",
+    "eventTitle": "Conscious Breakthrough Intensive",
+    "fullName": "Redesign E2E Participant",
+    "email": "redesign.e2e.1796708944452@example.com",
+    "phone": "+919895001122",
+    "countryCode": "+91",
+    "city": "Online",
+    "status": "New Lead",
+    "paymentStatus": "pending",
+    "paymentAmount": 0,
+    "paymentCurrency": "INR",
+    "paymentGateway": "razorpay",
+    "paymentVerificationStatus": "pending_verification",
+    "attendanceStatus": "pending",
+    "source": "Conscious Breakthrough Intensive (Landing Page)",
+    "sourcePage": "Conscious Breakthrough Intensive (Landing Page)",
+    "utm": {
+      "source": "",
+      "medium": "",
+      "campaign": "",
+      "content": "",
+      "term": "",
+      "fbclid": "",
+      "gclid": ""
+    },
+    "customFields": {},
+    "whatsappConsent": true,
+    "notes": "",
+    "followUp": {
+      "dateISO": "",
+      "status": "none",
+      "note": ""
+    },
+    "submissionCount": 1,
+    "activityLog": [
+      {
+        "timestamp": "2026-12-08T05:49:04.558Z",
+        "actor": "system",
+        "action": "captured",
+        "note": "Registered for Conscious Breakthrough Intensive"
+      }
+    ],
+    "registeredAt": "2026-12-08T05:49:04.558Z",
+    "createdAt": "2026-12-08T05:49:04.558Z",
+    "updatedAt": "2026-12-08T05:50:28.106Z"
+  },
+  {
+    "id": "lead-4351ba651059",
+    "registrationId": "REG-HOOPONOPONO-MXEA64F8-JXWAQ",
+    "eventId": "ev-hooponopono-01",
+    "eventSlug": "hooponopono-eft-healing",
+    "eventTitle": "Heal Your Life with Ho'oponopono & EFT",
+    "fullName": "Test Participant",
+    "email": "hooponopono.test.1796709035464@raageshambattu.com",
+    "phone": "+919847851139",
+    "countryCode": "+91",
+    "city": "Kochi",
+    "status": "New Lead",
+    "paymentStatus": "free",
+    "paymentAmount": 0,
+    "paymentCurrency": "INR",
+    "paymentGateway": "",
+    "paymentVerificationStatus": "not_applicable",
+    "attendanceStatus": "pending",
+    "source": "Direct / Landing Page",
+    "sourcePage": "Heal Your Life with Ho'oponopono & EFT (Landing Page)",
+    "utm": {
+      "source": "",
+      "medium": "",
+      "campaign": "",
+      "content": "",
+      "term": "",
+      "fbclid": "",
+      "gclid": ""
+    },
+    "customFields": {},
+    "whatsappConsent": true,
+    "notes": "",
+    "followUp": {
+      "dateISO": "",
+      "status": "none",
+      "note": ""
+    },
+    "submissionCount": 2,
+    "activityLog": [
+      {
+        "timestamp": "2026-12-08T05:50:35.492Z",
+        "actor": "system",
+        "action": "captured",
+        "note": "Registered for Heal Your Life with Ho'oponopono & EFT"
+      },
+      {
+        "timestamp": "2026-12-08T05:50:35.505Z",
+        "actor": "system",
+        "action": "re_registered",
+        "note": "Updated registration details from landing page form"
+      }
+    ],
+    "registeredAt": "2026-12-08T05:50:35.492Z",
+    "createdAt": "2026-12-08T05:50:35.492Z",
+    "updatedAt": "2026-12-08T05:50:35.505Z"
+  },
+  {
+    "id": "lead-6a1e3895ce7b",
+    "registrationId": "REG-CHAKRA-MXEA65TK-GXAB4",
+    "eventId": "ev-chakras-01",
+    "eventSlug": "awaken-your-7-chakras",
+    "eventTitle": "Awaken Your 7 Chakras to Manifest Your Best Life",
+    "fullName": "Integration Test Participant",
+    "email": "integration.test.mxea65t9@raageshambattu.com",
+    "phone": "+919876308085",
+    "countryCode": "+91",
+    "city": "Trivandrum",
+    "status": "New Lead",
+    "paymentStatus": "free",
+    "paymentAmount": 0,
+    "paymentCurrency": "INR",
+    "paymentGateway": "",
+    "paymentVerificationStatus": "not_applicable",
+    "attendanceStatus": "pending",
+    "source": "Direct / Landing Page",
+    "sourcePage": "Awaken Your 7 Chakras to Manifest Your Best Life (Landing Page)",
+    "utm": {
+      "source": "",
+      "medium": "",
+      "campaign": "",
+      "content": "",
+      "term": "",
+      "fbclid": "",
+      "gclid": ""
+    },
+    "customFields": {},
+    "whatsappConsent": true,
+    "notes": "",
+    "followUp": {
+      "dateISO": "",
+      "status": "none",
+      "note": ""
+    },
+    "submissionCount": 2,
+    "activityLog": [
+      {
+        "timestamp": "2026-12-08T05:50:37.304Z",
+        "actor": "system",
+        "action": "captured",
+        "note": "Registered for Awaken Your 7 Chakras to Manifest Your Best Life"
+      },
+      {
+        "timestamp": "2026-12-08T05:50:37.320Z",
+        "actor": "system",
+        "action": "re_registered",
+        "note": "Updated registration details from landing page form"
+      }
+    ],
+    "registeredAt": "2026-12-08T05:50:37.304Z",
+    "createdAt": "2026-12-08T05:50:37.304Z",
+    "updatedAt": "2026-12-08T05:50:37.320Z"
   }
 ]

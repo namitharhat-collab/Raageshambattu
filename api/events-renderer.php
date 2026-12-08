@@ -355,6 +355,14 @@ function ev_build_client_config($event, $includeJoinCredentials = false, $regCou
     $regForm = $event['registrationForm'] ?? [];
     $zoom = $event['zoom'] ?? [];
     $price = $event['price'] ?? [];
+    $pay = is_array($event['payment'] ?? null) ? $event['payment'] : [];
+    $priceAmt = (float) ($price['amount'] ?? 0);
+    $payType = (($pay['type'] ?? '') === 'paid' || $priceAmt > 0) ? 'paid' : 'free';
+    $isPaidEv = ($payType === 'paid');
+    $rawPayUrl = trim((string) ($pay['pageUrl'] ?? ''));
+    $payPageUrl = ($isPaidEv && preg_match('#^https?://#i', $rawPayUrl)) ? $rawPayUrl : '';
+    $payGateway = $isPaidEv ? (($pay['gateway'] ?? '') === 'other' ? 'other' : 'razorpay') : 'none';
+    $payRedirectEnabled = $isPaidEv ? (!array_key_exists('redirectEnabled', $pay) || (bool) $pay['redirectEnabled']) : false;
     $avail = ev_check_reg_availability($event, $regCount);
     $cfg = [
         'eventId' => $event['id'] ?? '',
@@ -373,9 +381,14 @@ function ev_build_client_config($event, $includeJoinCredentials = false, $regCou
         'platform' => $event['platform'] ?? 'Zoom',
         'location' => $event['location'] ?? '',
         'category' => $event['category'] ?? '',
-        'priceAmount' => $price['amount'] ?? 0,
+        'priceAmount' => $priceAmt,
         'priceCurrency' => $price['currency'] ?? 'INR',
-        'priceLabel' => $price['label'] ?? '100% Free',
+        'priceLabel' => $price['label'] ?? ($isPaidEv ? ('₹' . $priceAmt) : '100% Free'),
+        'isPaidEvent' => $isPaidEv,
+        'paymentType' => $payType,
+        'paymentGateway' => $payGateway,
+        'paymentPageUrl' => $payPageUrl,
+        'paymentRedirectEnabled' => $payRedirectEnabled,
         'status' => $event['status'] ?? 'draft',
         'registrationStatus' => $event['registrationStatus'] ?? 'open',
         'registrationOpen' => $avail['isOpen'],
@@ -456,8 +469,9 @@ function ev_render_landing_html($event, $isPreview = false, $rootDir = null) {
     } else {
         $cityHtml = (($regForm['showCity'] ?? true) !== false)
             ? '<div class="space-y-1.5">'
-                . '<label for="city" class="font-anek block text-xs font-semibold text-[#102A56] uppercase tracking-wider">' . ev_h($regForm['cityLabel'] ?? 'City / Place') . '</label>'
-                . '<input id="city" name="city" placeholder="e.g. Kochi, Kerala" autocomplete="address-level2" class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl border border-[#D0E4FA] focus:border-[#2459A9] focus:ring-2 focus:ring-[#70BDFF]/40 bg-[#F7FAFE]/50 focus:bg-white transition-all text-base sm:text-sm text-[#102A56] placeholder-[#94A3B8] focus:outline-none" type="text" value="" />'
+                . '<label for="city" class="font-anek block text-xs font-semibold text-[#102A56] uppercase tracking-wider">' . ev_h($regForm['cityLabel'] ?? 'City / Place') . ' <span class="text-rose-500">*</span></label>'
+                . '<input id="city" name="city" required="" aria-required="true" placeholder="e.g. Kochi, Kerala" autocomplete="address-level2" class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl border border-[#D0E4FA] focus:border-[#2459A9] focus:ring-2 focus:ring-[#70BDFF]/40 bg-[#F7FAFE]/50 focus:bg-white transition-all text-base sm:text-sm text-[#102A56] placeholder-[#94A3B8] focus:outline-none" type="text" value="" />'
+                . '<p id="city-error" class="hidden font-anek text-[11px] text-rose-600 mt-1 field-error-msg input-error-msg"></p>'
                 . '</div>'
             : '';
 
@@ -499,13 +513,11 @@ function ev_render_landing_html($event, $isPreview = false, $rootDir = null) {
         $regFormBtnText = ev_h($regForm['submitButtonText'] ?? 'Reserve My Spot');
         $arrowSvg = ev_arrow_svg();
         $registrationCardContent = <<<HTML
-      <form id="dynamic-event-registration-form" class="space-y-3.5 text-left" novalidate="">
-        <div id="form-error-banner" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 flex items-start gap-2.5 text-rose-800 text-xs" role="alert">
-          <span class="font-anek font-semibold" id="form-error-banner-text"></span>
-        </div>
+      <form id="dynamic-event-form" class="space-y-3.5 text-left" novalidate="">
+        <div id="form-general-alert" class="hidden mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm" role="alert"></div>
         <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;height:0;overflow:hidden" aria-hidden="true">
-          <label for="website">Website</label>
-          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" value="" />
+          <label for="website_url_check">Website</label>
+          <input type="text" id="website_url_check" name="website_url_check" tabindex="-1" autocomplete="off" value="" />
         </div>
         <div class="space-y-1.5">
           <label for="fullName" class="font-anek block text-xs font-semibold text-[#102A56] uppercase tracking-wider">{$regFormFullNameLabel} <span class="text-rose-500">*</span></label>
@@ -518,9 +530,20 @@ function ev_render_landing_html($event, $isPreview = false, $rootDir = null) {
           <p id="email-error" class="hidden font-anek text-[11px] text-rose-600 mt-1 field-error-msg input-error-msg"></p>
         </div>
         <div class="space-y-1.5">
-          <label for="phone" class="font-anek block text-xs font-semibold text-[#102A56] uppercase tracking-wider">{$regFormPhoneLabel} <span class="text-rose-500">*</span></label>
-          <input id="phone" name="phone" required="" aria-required="true" placeholder="+91 XXXXX XXXXX" autocomplete="tel" class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl border border-[#D0E4FA] focus:border-[#2459A9] focus:ring-2 focus:ring-[#70BDFF]/40 bg-[#F7FAFE]/50 focus:bg-white transition-all text-base sm:text-sm text-[#102A56] placeholder-[#94A3B8] focus:outline-none" type="tel" value="" />
-          <p id="phone-error" class="hidden font-anek text-[11px] text-rose-600 mt-1 field-error-msg input-error-msg"></p>
+          <label for="whatsapp" class="font-anek block text-xs font-semibold text-[#102A56] uppercase tracking-wider">{$regFormPhoneLabel} <span class="text-rose-500">*</span></label>
+          <div class="flex gap-2">
+            <select id="countryCode" name="countryCode" aria-label="Country code" class="w-28 sm:w-32 px-2.5 py-2.5 sm:py-3 rounded-xl border border-[#D0E4FA] focus:border-[#2459A9] focus:ring-2 focus:ring-[#70BDFF]/40 bg-[#F7FAFE]/50 focus:bg-white transition-all text-sm text-[#102A56] focus:outline-none">
+              <option value="+91" selected="">IN +91</option>
+              <option value="+971">AE +971</option>
+              <option value="+1">US +1</option>
+              <option value="+44">UK +44</option>
+              <option value="+65">SG +65</option>
+              <option value="+60">MY +60</option>
+              <option value="+61">AU +61</option>
+            </select>
+            <input id="whatsapp" name="whatsapp" required="" aria-required="true" placeholder="10-digit WhatsApp number" autocomplete="tel" class="flex-1 min-w-0 px-3.5 py-2.5 sm:py-3 rounded-xl border border-[#D0E4FA] focus:border-[#2459A9] focus:ring-2 focus:ring-[#70BDFF]/40 bg-[#F7FAFE]/50 focus:bg-white transition-all text-base sm:text-sm text-[#102A56] placeholder-[#94A3B8] focus:outline-none" type="tel" value="" />
+          </div>
+          <p id="whatsapp-error" class="hidden font-anek text-[11px] text-rose-600 mt-1 field-error-msg input-error-msg"></p>
         </div>
         {$cityHtml}
         {$customFieldsHtml}
@@ -999,6 +1022,23 @@ function ev_render_thank_you_html($event, $isPreview = false) {
     }
 
     $clientJson = ev_safe_json($clientCfg);
+    $isPaidEv = !empty($clientCfg['isPaidEvent']);
+    $payUrl = $clientCfg['paymentPageUrl'] ?? '';
+    $payGatewayLbl = ($clientCfg['paymentGateway'] ?? '') === 'razorpay' ? 'Razorpay' : 'Online Payment';
+    $payPriceLbl = ev_h($clientCfg['priceLabel'] ?? '');
+    $payBadgeHtml = $isPaidEv
+        ? '<span id="payment-status-badge" class="font-anek inline-block px-3.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-semibold border border-amber-300">Payment Status: Pending Verification</span>'
+        : '';
+    $payBannerHtml = '';
+    if ($isPaidEv) {
+        $payDesc = $payUrl !== ''
+            ? ('Your seat details are saved. Complete your ' . ev_h($payGatewayLbl) . ' payment to finalize confirmation. Payment status stays pending until verified via payment gateway confirmation.')
+            : 'Your registration is saved. Payment checkout is being finalized by our team — your seat remains marked Pending until payment confirmation is verified.';
+        $payCta = $payUrl !== ''
+            ? '<a id="btn-complete-payment" href="' . ev_h($payUrl) . '" class="font-anek shrink-0 inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-[#102A56] hover:bg-[#2459A9] text-white text-xs font-bold uppercase tracking-wider transition-all shadow-sm">Complete Payment</a>'
+            : '';
+        $payBannerHtml = '<div id="payment-pending-banner" class="max-w-2xl mx-auto mt-3 rounded-2xl bg-amber-50/90 border border-amber-300/80 p-4 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm"><div class="space-y-1"><div class="font-anek text-xs font-bold uppercase tracking-wider text-amber-800">Payment Status: Pending (' . $payPriceLbl . ')</div><p class="font-body-editorial text-xs sm:text-sm text-[#475569]">' . $payDesc . '</p></div>' . $payCta . '</div>';
+    }
     $canonicalUrl = ev_h($canonical);
     $d = ev_h($event['dateDisplay'] ?? '');
     $t = ev_h($event['timeDisplay'] ?? '');
@@ -1049,9 +1089,11 @@ function ev_render_thank_you_html($event, $isPreview = false) {
               </div>
               <h1 class="font-display-hero text-2xl sm:text-3xl lg:text-4xl font-bold text-[#102A56] tracking-tight leading-tight">{$tyHead}</h1>
               <p class="font-body-editorial text-xs sm:text-sm text-[#64748B] max-w-xl mx-auto leading-relaxed">{$tySubHtml}</p>
-              <div id="registration-id-badge-container" class="pt-0.5">
+              <div id="registration-id-badge-container" class="pt-0.5 flex flex-wrap items-center justify-center gap-2">
                 <span id="registration-id-badge" class="font-anek inline-block px-3.5 py-1 rounded-lg bg-[#E6F2FF] text-[#2459A9] text-xs font-mono font-semibold border border-[#70BDFF]/30">Registration Ref: Confirmed</span>
+                {$payBadgeHtml}
               </div>
+              {$payBannerHtml}
             </div>
 {$redirBar}
 {$mobileDualBar}

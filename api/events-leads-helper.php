@@ -105,6 +105,12 @@ function ev_build_lead_from_reg($reg, $events) {
     $eventTitle = $matched['title'] ?? ($reg['eventTitle'] ?? 'Live Event');
     $priceAmt = (float) ($matched['price']['amount'] ?? 0);
     $priceCur = $matched['price']['currency'] ?? 'INR';
+    $matchedPay = is_array($matched['payment'] ?? null) ? $matched['payment'] : [];
+    $isPaid = ($matchedPay['type'] ?? '') === 'paid' || $priceAmt > 0 || !empty($reg['isPaidEvent']);
+    $payGateway = $isPaid ? (($matchedPay['gateway'] ?? '') === 'other' ? 'other' : ($reg['paymentGateway'] ?? 'razorpay')) : 'none';
+    $regPayStatus = strtolower(trim((string) ($reg['paymentStatus'] ?? '')));
+    $payStatus = $regPayStatus === 'paid' ? 'paid' : ($isPaid ? 'pending' : 'free');
+    $payVerStatus = $payStatus === 'paid' ? 'verified' : ($isPaid ? 'awaiting_gateway_verification' : 'not_required');
     $regAt = $reg['registeredAt'] ?? gmdate('c');
     $rid = $reg['registrationId'] ?? '';
     $src = $reg['utmSource'] ?? ($reg['source'] ?? ($reg['sourcePage'] ?? 'Direct / Landing Page'));
@@ -121,9 +127,12 @@ function ev_build_lead_from_reg($reg, $events) {
         'countryCode' => trim((string) ($reg['countryCode'] ?? '+91')),
         'city' => trim(strip_tags((string) ($reg['city'] ?? ''))),
         'status' => ev_normalize_lead_status($reg['leadStatus'] ?? 'New Lead'),
-        'paymentStatus' => $priceAmt > 0 ? 'unpaid' : 'free',
+        'isPaidEvent' => $isPaid,
+        'paymentStatus' => $payStatus,
         'paymentAmount' => $priceAmt,
         'paymentCurrency' => $priceCur,
+        'paymentGateway' => $payGateway,
+        'paymentVerificationStatus' => $payVerStatus,
         'attendanceStatus' => 'pending',
         'source' => $src,
         'sourcePage' => $reg['sourcePage'] ?? ($eventTitle . ' (Landing Page)'),
@@ -149,7 +158,7 @@ function ev_build_lead_from_reg($reg, $events) {
 }
 
 function ev_upsert_lead_from_registration($rootDir, $reg) {
-    if (empty($reg['registrationId']) || $reg['registrationId'] === 'REG-BOT-IGNORED') return;
+    if (empty($reg['registrationId']) || $reg['registrationId'] === 'REG-BOT-IGNORED') return null;
     $paths = ev_leads_paths($rootDir);
     $leads = ev_leads_sync_from_registrations($rootDir);
     $events = file_exists($paths['events']) ? (json_decode((string) @file_get_contents($paths['events']), true) ?: []) : [];
@@ -160,16 +169,28 @@ function ev_upsert_lead_from_registration($rootDir, $reg) {
             break;
         }
     }
+    $freshLead = ev_build_lead_from_reg($reg, $events);
     if ($idx !== -1) {
         $leads[$idx]['fullName'] = $reg['fullName'] ?? $leads[$idx]['fullName'];
         $leads[$idx]['phone'] = $reg['whatsapp'] ?? $leads[$idx]['phone'];
         $leads[$idx]['city'] = $reg['city'] ?? $leads[$idx]['city'];
+        $leads[$idx]['eventId'] = $freshLead['eventId'];
+        $leads[$idx]['eventSlug'] = $freshLead['eventSlug'];
+        $leads[$idx]['eventTitle'] = $freshLead['eventTitle'];
+        $leads[$idx]['isPaidEvent'] = $freshLead['isPaidEvent'];
+        $leads[$idx]['paymentGateway'] = $freshLead['paymentGateway'];
+        if (strtolower((string) ($leads[$idx]['paymentStatus'] ?? '')) !== 'paid') {
+            $leads[$idx]['paymentStatus'] = $freshLead['paymentStatus'];
+            $leads[$idx]['paymentVerificationStatus'] = $freshLead['paymentVerificationStatus'];
+        }
         $leads[$idx]['submissionCount'] = ($leads[$idx]['submissionCount'] ?? 1) + 1;
         $leads[$idx]['updatedAt'] = gmdate('c');
-        ev_leads_write_raw($paths, $leads, 'upsert-registration');
+        $ok = ev_leads_write_raw($paths, $leads, 'upsert-registration');
+        return $ok ? $leads[$idx] : null;
     } else {
-        $leads[] = ev_build_lead_from_reg($reg, $events);
-        ev_leads_write_raw($paths, $leads, 'capture-registration');
+        $leads[] = $freshLead;
+        $ok = ev_leads_write_raw($paths, $leads, 'capture-registration');
+        return $ok ? $freshLead : null;
     }
 }
 

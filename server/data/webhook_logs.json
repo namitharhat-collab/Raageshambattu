@@ -1,500 +1,5 @@
 [
   {
-    "timestamp": "2026-11-30T08:37:20.251Z",
-    "registrationId": "REG-CHAKRA-MX30LQT2-70N2L",
-    "email": "test.participant@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T08:37:20.793Z",
-    "registrationId": "REG-CHAKRA-MX30LR84-FCSFQ",
-    "email": "integration.test.mx30lr7q@raageshambattu.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T08:37:20.814Z",
-    "registrationId": "REG-OUTAGE-TEST",
-    "email": "outage.tester@example.com",
-    "webhookUrl": "http://127.0.0.1:59999/outage-test",
-    "httpCode": 0,
-    "status": "failed_network",
-    "message": "fetch failed"
-  },
-  {
-    "timestamp": "2026-11-30T08:58:18.723Z",
-    "registrationId": "REG-EVENT-MX31CPUH-I9KCQ",
-    "email": "dyn.test.1796029098704@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T08:58:56.201Z",
-    "registrationId": "REG-EVENT-MX31DIRH-5NPVY",
-    "email": "dyn.test.1796029136179@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T08:59:02.433Z",
-    "registrationId": "TEST-UNIT-1796029142425",
-    "email": "unittest@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T08:59:02.918Z",
-    "registrationId": "REG-HOOPONOPONO-MX31DNY8-H5ZT2",
-    "email": "hooponopono.test.1796029142873@raageshambattu.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T08:59:12.970Z",
-    "registrationId": "REG-CHAKRA-MX30LQT2-70N2L",
-    "email": "test.participant@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T08:59:13.392Z",
-    "registrationId": "REG-CHAKRA-MX31DW18-R01Y5",
-    "email": "integration.test.mx31dw1c@raageshambattu.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T08:59:13.426Z",
-    "registrationId": "REG-OUTAGE-TEST",
-    "email": "outage.tester@example.com",
-    "webhookUrl": "http://127.0.0.1:59999/outage-test",
-    "httpCode": 0,
-    "status": "failed_network",
-    "message": "fetch failed"
-  },
-  {
-    "timestamp": "2026-11-30T09:33:32.801Z",
-    "registrationId": "REG-EVENT-MX32M129-XNJTY",
-    "email": "dyn.test.1796031212762@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T09:33:32.976Z",
-    "registrationId": "REG-EVENT-MX32M179-1T6VF",
-    "email": "crm.lead1.1796031212944@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T09:33:33.278Z",
-    "registrationId": "TEST-UNIT-1796031213275",
-    "email": "unittest@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T09:33:33.661Z",
-    "registrationId": "REG-HOOPONOPONO-MX32M1QD-U8WTG",
-    "email": "hooponopono.test.1796031213608@raageshambattu.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T09:33:37.544Z",
-    "registrationId": "REG-CHAKRA-MX30LQT2-70N2L",
-    "email": "test.participant@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T09:33:37.993Z",
-    "registrationId": "REG-CHAKRA-MX32M529-5FZWN",
-    "email": "integration.test.mx32m523@raageshambattu.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T09:33:38.018Z",
-    "registrationId": "REG-OUTAGE-TEST",
-    "email": "outage.tester@example.com",
-    "webhookUrl": "http://127.0.0.1:59999/outage-test",
-    "httpCode": 0,
-    "status": "failed_network",
-    "message": "fetch failed"
-  },
-  {
-    "timestamp": "2026-11-30T11:51:55.157Z",
-    "registrationId": "REG-EVENT-MX37JZ69-L59S5",
-    "email": "dyn.test.1796039515073@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T11:51:55.397Z",
-    "registrationId": "REG-EVENT-MX37JZDZ-WKLGY",
-    "email": "crm.lead1.1796039515362@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T12:01:36.139Z",
-    "registrationId": "REG-EVENT-MX37WFHG-T5TES",
-    "email": "dyn.test.1796040096090@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T12:01:36.391Z",
-    "registrationId": "REG-EVENT-MX37WFOM-LRHN7",
-    "email": "crm.lead1.1796040096350@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T12:03:17.204Z",
-    "registrationId": "REG-EVENT-MX37YLH2-3MK6G",
-    "email": "dyn.test.1796040197157@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T12:03:17.430Z",
-    "registrationId": "REG-EVENT-MX37YLNC-9CBJ1",
-    "email": "crm.lead1.1796040197386@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T12:03:23.543Z",
-    "registrationId": "TEST-UNIT-1796040203540",
-    "email": "unittest@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T12:03:23.876Z",
-    "registrationId": "REG-HOOPONOPONO-MX37YQMJ-SFD62",
-    "email": "hooponopono.test.1796040203824@raageshambattu.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T12:03:26.581Z",
-    "registrationId": "REG-CHAKRA-MX30LQT2-70N2L",
-    "email": "test.participant@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T12:03:27.020Z",
-    "registrationId": "REG-CHAKRA-MX37YT1S-ZPWPE",
-    "email": "integration.test.mx37yt1d@raageshambattu.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-11-30T12:03:27.031Z",
-    "registrationId": "REG-OUTAGE-TEST",
-    "email": "outage.tester@example.com",
-    "webhookUrl": "http://127.0.0.1:59999/outage-test",
-    "httpCode": 0,
-    "status": "failed_network",
-    "message": "fetch failed"
-  },
-  {
-    "timestamp": "2026-12-01T08:43:13.921Z",
-    "registrationId": "REG-EVENT-MX4G96BZ-7LG3I",
-    "email": "dyn.test.1796114593862@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-01T08:43:14.178Z",
-    "registrationId": "REG-EVENT-MX4G96JN-DLMJZ",
-    "email": "crm.lead1.1796114594145@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-01T09:06:29.466Z",
-    "registrationId": "REG-EVENT-MX4H3304-17WD5",
-    "email": "hatinnovations@gmail.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-01T09:21:35.857Z",
-    "registrationId": "REG-EVENT-MX4HMIH3-R78WZ",
-    "email": "dyn.test.1796116895736@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-01T09:21:36.476Z",
-    "registrationId": "REG-EVENT-MX4HMIYX-2TF3I",
-    "email": "crm.lead1.1796116896375@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-01T09:47:13.971Z",
-    "registrationId": "REG-EVENT-MX4IJHC8-MB2QK",
-    "email": "dyn.test.1796118433930@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-01T09:47:14.237Z",
-    "registrationId": "REG-EVENT-MX4IJHJW-EQHZJ",
-    "email": "crm.lead1.1796118434208@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-01T09:59:09.125Z",
-    "registrationId": "REG-EVENT-MX4IYT5L-V3DAQ",
-    "email": "dyn.test.1796119149070@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-01T09:59:09.416Z",
-    "registrationId": "REG-EVENT-MX4IYTDV-R2SSF",
-    "email": "crm.lead1.1796119149367@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-01T10:01:13.533Z",
-    "registrationId": "REG-EVENT-MX4J15JW-58XB7",
-    "email": "hatinnovations@gmail.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 0,
-    "status": "timeout",
-    "message": "This operation was aborted"
-  },
-  {
-    "timestamp": "2026-12-01T10:01:48.937Z",
-    "registrationId": "REG-EVENT-MX4J15JW-58XB7",
-    "email": "hatinnovations@gmail.com",
-    "webhookUrl": "https://connect.pabbly.com/webhook-listener/webhook/IjU3NjYwNTZjMDYzMzA0MzA1MjZlNTUzNyI_3D_pc/IjU3NjcwNTY4MDYzZjA0MzE1MjY0NTUzYzUxMzEi_pc",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Delivered to Pabbly Connect successfully.",
-    "responseSnippet": "{\"status\":\"success\",\"message\":\"Webhook received\",\"message_id\":\"1796119307949-0\"}\n"
-  },
-  {
-    "timestamp": "2026-12-01T12:14:53.500Z",
-    "registrationId": "REG-EVENT-MX4NTDE8-349ET",
-    "email": "dyn.test.1796127293453@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-01T12:14:53.812Z",
-    "registrationId": "REG-EVENT-MX4NTDN9-6B88C",
-    "email": "crm.lead1.1796127293783@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-01T12:14:54.468Z",
-    "registrationId": "REG-EVENT-MX4NTE5O-VRRKQ",
-    "email": "redesign.e2e.1796127294341@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-01T12:21:58.601Z",
-    "registrationId": "REG-EVENT-MX4O2D5I-MQKUQ",
-    "email": "hatinnovations@gmail.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Saved to Google Sheet successfully.",
-    "responseSnippet": "{\"status\":\"success\",\"message\":\"Lead recorded successfully in tab: Webinar Leads\",\"registrationId\":\"REG-EVENT-MX4O2D5I-MQKUQ\"}"
-  },
-  {
-    "timestamp": "2026-12-01T12:29:10.188Z",
-    "registrationId": "REG-EVENT-MX4OBQEU-7NX57",
-    "email": "dyn.test.1796128150122@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-01T12:29:10.673Z",
-    "registrationId": "REG-EVENT-MX4OBQS0-XLBX1",
-    "email": "crm.lead1.1796128150599@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-01T12:29:11.484Z",
-    "registrationId": "REG-EVENT-MX4OBRFA-7S9VZ",
-    "email": "redesign.e2e.1796128151282@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-02T05:51:43.191Z",
-    "registrationId": "REG-EVENT-MX5PKGML-QFUT1",
-    "email": "dyn.test.1796190703142@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-02T05:51:43.545Z",
-    "registrationId": "REG-EVENT-MX5PKGWE-ULVLO",
-    "email": "crm.lead1.1796190703497@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-02T05:51:44.650Z",
-    "registrationId": "REG-EVENT-MX5PKHO4-ZN60T",
-    "email": "redesign.e2e.1796190704317@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-02T10:39:48.229Z",
-    "registrationId": "TEST-UNIT-1796207988205",
-    "email": "unittest@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
     "timestamp": "2026-12-02T10:39:49.248Z",
     "registrationId": "REG-HOOPONOPONO-MX5ZUYMO-G0F7F",
     "email": "hooponopono.test.1796207989138@raageshambattu.com",
@@ -997,5 +502,499 @@
     "status": "delivered",
     "message": "Test registration simulated safely (production sheet protected).",
     "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:29:07.916Z",
+    "registrationId": "TEST-UNIT-1796707747851",
+    "email": "unittest@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:29:13.036Z",
+    "registrationId": "REG-OUTAGE-TEST",
+    "email": "outage.tester@example.com",
+    "webhookUrl": "http://127.0.0.1:59999/outage-test",
+    "httpCode": 0,
+    "status": "failed_network",
+    "message": "fetch failed"
+  },
+  {
+    "timestamp": "2026-12-08T05:41:48.103Z",
+    "registrationId": "TEST-UNIT-1796708508095",
+    "email": "unittest@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:41:48.581Z",
+    "registrationId": "REG-EVENT-MXE9UTTQ-RPWBB",
+    "email": "dyn.test.1796708508526@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:41:48.797Z",
+    "registrationId": "REG-EVENT-MXE9UU08-PC5TT",
+    "email": "crm.lead1.1796708508764@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:41:48.916Z",
+    "registrationId": "REG-HOOPONOPONO-MXE9UU3D-XRN0B",
+    "email": "hooponopono.test.1796708508835@raageshambattu.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:41:49.465Z",
+    "registrationId": "REG-EVENT-MXE9UUII-LTAGY",
+    "email": "redesign.e2e.1796708509323@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:41:54.203Z",
+    "registrationId": "REG-CHAKRA-MX8NZOFJ-70JGI",
+    "email": "test.participant@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:41:55.161Z",
+    "registrationId": "REG-OUTAGE-TEST",
+    "email": "outage.tester@example.com",
+    "webhookUrl": "http://127.0.0.1:59999/outage-test",
+    "httpCode": 0,
+    "status": "failed_network",
+    "message": "fetch failed"
+  },
+  {
+    "timestamp": "2026-12-08T05:42:43.609Z",
+    "registrationId": "REG-EVENT-MXE9W0AO-SV7R7",
+    "email": "dyn.test.1796708563573@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:42:43.787Z",
+    "registrationId": "REG-EVENT-MXE9W0FR-PHVRO",
+    "email": "crm.lead1.1796708563757@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:42:44.221Z",
+    "registrationId": "REG-EVENT-MXE9W0RM-SFWKA",
+    "email": "redesign.e2e.1796708564106@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:42:44.468Z",
+    "registrationId": "REG-EVENT-MXE9W0YF-H6F3U",
+    "email": "tc1.free.mxe9w0x2@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:42:44.553Z",
+    "registrationId": "REG-EVENT-MXE9W10Q-MNYPX",
+    "email": "tc2.paid.mxe9w0x2@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:42:44.627Z",
+    "registrationId": "REG-EVENT-MXE9W12R-PBIHW",
+    "email": "tc3.fallback.mxe9w0x2@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:42:44.688Z",
+    "registrationId": "REG-CHAKRA-MXE9W14I-6C70J",
+    "email": "tc4.existing.mxe9w0x2@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:45:23.834Z",
+    "registrationId": "REG-EVENT-MXE9ZFXI-Y6ZB9",
+    "email": "dyn.test.1796708723812@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:45:24.033Z",
+    "registrationId": "REG-EVENT-MXE9ZG2U-ZSSJ3",
+    "email": "crm.lead1.1796708724005@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:45:24.555Z",
+    "registrationId": "REG-EVENT-MXE9ZGHB-6AXIA",
+    "email": "redesign.e2e.1796708724443@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:45:24.818Z",
+    "registrationId": "REG-EVENT-MXE9ZGOI-CRV0K",
+    "email": "tc1.free.mxe9zgn8@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:45:25.448Z",
+    "registrationId": "TEST-UNIT-1796708725419",
+    "email": "unittest@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:45:30.400Z",
+    "registrationId": "REG-OUTAGE-TEST",
+    "email": "outage.tester@example.com",
+    "webhookUrl": "http://127.0.0.1:59999/outage-test",
+    "httpCode": 0,
+    "status": "failed_network",
+    "message": "fetch failed"
+  },
+  {
+    "timestamp": "2026-12-08T05:47:08.384Z",
+    "registrationId": "REG-EVENT-MXEA1OLF-56EXS",
+    "email": "dyn.test.1796708828346@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:47:08.579Z",
+    "registrationId": "REG-EVENT-MXEA1OR2-3VZ9E",
+    "email": "crm.lead1.1796708828550@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:47:09.082Z",
+    "registrationId": "REG-EVENT-MXEA1P4Z-UXUD7",
+    "email": "redesign.e2e.1796708828944@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:47:09.336Z",
+    "registrationId": "REG-EVENT-MXEA1PC1-F04AM",
+    "email": "tc1.free.mxea1paq@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:47:09.408Z",
+    "registrationId": "REG-EVENT-MXEA1PDX-9GFTS",
+    "email": "tc2.paid.mxea1paq@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:47:09.468Z",
+    "registrationId": "REG-EVENT-MXEA1PFQ-MZFT1",
+    "email": "tc3.fallback.mxea1paq@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:47:09.519Z",
+    "registrationId": "REG-CHAKRA-MXEA1PH0-52MNW",
+    "email": "tc4.existing.mxea1paq@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:47:53.904Z",
+    "registrationId": "REG-EVENT-MXEA2NPO-TQ71X",
+    "email": "dyn.test.1796708873861@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:47:54.164Z",
+    "registrationId": "REG-EVENT-MXEA2NWX-G2BWV",
+    "email": "crm.lead1.1796708874120@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:47:54.812Z",
+    "registrationId": "REG-EVENT-MXEA2OEV-0TWJ7",
+    "email": "redesign.e2e.1796708874640@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:47:56.291Z",
+    "registrationId": "TEST-UNIT-1796708876284",
+    "email": "unittest@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:48:05.405Z",
+    "registrationId": "REG-OUTAGE-TEST",
+    "email": "outage.tester@example.com",
+    "webhookUrl": "http://127.0.0.1:59999/outage-test",
+    "httpCode": 0,
+    "status": "failed_network",
+    "message": "fetch failed"
+  },
+  {
+    "timestamp": "2026-12-08T05:49:03.735Z",
+    "registrationId": "REG-EVENT-MXEA45LF-UAV9W",
+    "email": "dyn.test.1796708943692@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:49:03.977Z",
+    "registrationId": "REG-EVENT-MXEA45SF-0SBKL",
+    "email": "crm.lead1.1796708943949@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:49:08.111Z",
+    "registrationId": "TEST-UNIT-1796708948105",
+    "email": "unittest@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:49:10.985Z",
+    "registrationId": "REG-OUTAGE-TEST",
+    "email": "outage.tester@example.com",
+    "webhookUrl": "http://127.0.0.1:59999/outage-test",
+    "httpCode": 0,
+    "status": "failed_network",
+    "message": "fetch failed"
+  },
+  {
+    "timestamp": "2026-12-08T05:50:28.127Z",
+    "registrationId": "REG-EVENT-MXEA5YPQ-CVMZ6",
+    "email": "dyn.test.1796709028090@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:50:28.331Z",
+    "registrationId": "REG-EVENT-MXEA5YVP-RWY9J",
+    "email": "crm.lead1.1796709028309@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:50:28.845Z",
+    "registrationId": "REG-EVENT-MXEA5Z9X-4FB32",
+    "email": "redesign.e2e.1796709028708@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:50:29.106Z",
+    "registrationId": "REG-EVENT-MXEA5ZH2-JPY04",
+    "email": "tc1.free.mxea5zg1@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:50:29.174Z",
+    "registrationId": "REG-EVENT-MXEA5ZJ0-U8IBL",
+    "email": "tc2.paid.mxea5zg1@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:50:29.230Z",
+    "registrationId": "REG-EVENT-MXEA5ZKQ-WZ03X",
+    "email": "tc3.fallback.mxea5zg1@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:50:29.269Z",
+    "registrationId": "REG-CHAKRA-MXEA5ZLR-1TYX5",
+    "email": "tc4.existing.mxea5zg1@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:50:33.723Z",
+    "registrationId": "TEST-UNIT-1796709033717",
+    "email": "unittest@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:50:35.512Z",
+    "registrationId": "REG-HOOPONOPONO-MXEA64F8-JXWAQ",
+    "email": "hooponopono.test.1796709035464@raageshambattu.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:50:36.028Z",
+    "registrationId": "REG-CHAKRA-MX8NZOFJ-70JGI",
+    "email": "test.participant@example.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:50:37.331Z",
+    "registrationId": "REG-CHAKRA-MXEA65TK-GXAB4",
+    "email": "integration.test.mxea65t9@raageshambattu.com",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
+    "httpCode": 200,
+    "status": "delivered",
+    "message": "Test registration simulated safely (production sheet protected).",
+    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-08T05:50:37.449Z",
+    "registrationId": "REG-OUTAGE-TEST",
+    "email": "outage.tester@example.com",
+    "webhookUrl": "http://127.0.0.1:59999/outage-test",
+    "httpCode": 0,
+    "status": "failed_network",
+    "message": "fetch failed"
   }
 ]

@@ -363,7 +363,7 @@
                   <input id="ev-category" class="input" placeholder="e.g., Emotional Healing, Mindset, Meditation" />
                 </div>
                 <div>
-                  <label class="field-label" for="ev-fee-type">Fee Type</label>
+                  <label class="field-label" for="ev-fee-type">Event Type (Free / Paid)</label>
                   <select id="ev-fee-type" class="select">
                     <option value="free" selected>Free</option>
                     <option value="paid">Paid</option>
@@ -377,6 +377,31 @@
                     <input id="ev-price-label" class="input" placeholder="e.g., ₹499" value="100% Free" />
                   </div>
                 </div>
+              </div>
+              <div id="ev-payment-config-wrap" class="hidden" style="margin-top: 14px; padding: 14px; border: 1px solid #D0E4FA; border-radius: 12px; background: #F7FAFE;">
+                <div class="field-label" style="margin-bottom: 10px; color: #102A56;">Paid Event Checkout &amp; Redirection Configuration</div>
+                <div class="grid-3">
+                  <div>
+                    <label class="field-label" for="ev-payment-gateway">Payment Gateway</label>
+                    <select id="ev-payment-gateway" class="select">
+                      <option value="razorpay" selected>Razorpay</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="ev-payment-redirect">Payment Redirect</label>
+                    <select id="ev-payment-redirect" class="select">
+                      <option value="enabled" selected>Enable</option>
+                      <option value="disabled">Disable</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="ev-payment-page-url">Payment Page URL</label>
+                    <input id="ev-payment-page-url" type="url" class="input" placeholder="https://rzp.io/l/your-payment-link" />
+                  </div>
+                </div>
+                <div class="helper" style="margin-top: 8px;">Accepts Razorpay Payment Links, Razorpay hosted payment pages, or other gateway checkout URLs. Leads remain marked Pending until verified via payment webhook/callback.</div>
+                <div id="ev-payment-warning" class="hidden" style="margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #FEF3C7; border: 1px solid #F59E0B; color: #92400E; font-size: 12.5px; line-height: 1.45;"></div>
               </div>
               <div class="grid-2" style="margin-top: 14px;">
                 <div>

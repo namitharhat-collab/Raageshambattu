@@ -31,7 +31,7 @@ $rawInput = file_get_contents('php://input');
 $data = json_decode($rawInput, true) ?: [];
 
 // Anti-bot honeypot check: drop bot submissions silently
-if (!empty($data['website_url_check'])) {
+if (!empty($data['website_url_check']) || !empty($data['website'])) {
     http_response_code(201);
     echo json_encode([
         'success' => true,
@@ -43,27 +43,33 @@ if (!empty($data['website_url_check'])) {
 
 $fullName = trim(strip_tags($data['fullName'] ?? ''));
 $email = strtolower(trim(strip_tags($data['email'] ?? '')));
-$whatsapp = trim(strip_tags($data['whatsapp'] ?? ''));
+$whatsapp = trim(strip_tags($data['whatsapp'] ?? ($data['phone'] ?? '')));
 $countryCode = trim(strip_tags($data['countryCode'] ?? '+91'));
 $city = trim(strip_tags($data['city'] ?? ''));
-$eventId = trim(strip_tags($data['eventId'] ?? 'ev-chakras-01'));
-$eventSlug = trim(strip_tags($data['eventSlug'] ?? ''));
-$whatsappConsent = !empty($data['whatsappConsent']);
+$rawEventId = trim(strip_tags($data['eventId'] ?? ''));
+$rawEventSlug = trim(strip_tags($data['eventSlug'] ?? ''));
+$eventId = $rawEventId !== '' ? $rawEventId : ($rawEventSlug === '' ? 'ev-chakras-01' : '');
+$eventSlug = $rawEventSlug !== '' ? $rawEventSlug : ($rawEventId === '' ? 'awaken-your-7-chakras' : '');
+$whatsappConsent = array_key_exists('whatsappConsent', $data) ? !empty($data['whatsappConsent']) : true;
 
 $isHooponopono = ($eventId === 'ev-hooponopono-01' || $eventSlug === 'hooponopono-eft-healing');
 $isChakra = ($eventId === 'ev-chakras-01' || $eventSlug === 'awaken-your-7-chakras' || $eventSlug === 'chakra-meditation-webinar');
-$dynamicEv = null;
-if (!$isHooponopono && !$isChakra) {
-    $eventsFile = dirname(__DIR__) . '/server/data/events.json';
-    if (file_exists($eventsFile)) {
-        $allEvents = json_decode((string) file_get_contents($eventsFile), true) ?: [];
-        foreach ($allEvents as $ev) {
-            if (($eventId !== '' && ($ev['id'] ?? '') === $eventId) || ($eventSlug !== '' && ($ev['slug'] ?? '') === $eventSlug)) {
-                $dynamicEv = $ev;
-                break;
-            }
+$matchedEvent = null;
+$eventsFile = dirname(__DIR__) . '/server/data/events.json';
+if (file_exists($eventsFile)) {
+    $allEvents = json_decode((string) file_get_contents($eventsFile), true) ?: [];
+    foreach ($allEvents as $ev) {
+        if (($eventId !== '' && ($ev['id'] ?? '') === $eventId) || ($eventSlug !== '' && ($ev['slug'] ?? '') === $eventSlug)) {
+            $matchedEvent = $ev;
+            break;
         }
     }
+}
+$dynamicEv = (!$isHooponopono && !$isChakra) ? $matchedEvent : null;
+$resolvedEventId = $dynamicEv ? ($dynamicEv['id'] ?? $eventId) : ($eventId !== '' ? $eventId : ($matchedEvent['id'] ?? ($isHooponopono ? 'ev-hooponopono-01' : 'ev-chakras-01')));
+$resolvedEventSlug = $dynamicEv ? ($dynamicEv['slug'] ?? $eventSlug) : ($eventSlug !== '' ? $eventSlug : ($matchedEvent['slug'] ?? ($isHooponopono ? 'hooponopono-eft-healing' : 'awaken-your-7-chakras')));
+
+if ($dynamicEv) {
     if ($dynamicEv && ($dynamicEv['status'] ?? '') === 'completed') {
         http_response_code(400);
         echo json_encode(['success' => false, 'code' => 'REGISTRATION_CLOSED', 'error' => 'Registration is closed because this event has completed.']);
@@ -126,7 +132,23 @@ if (!empty($errors)) {
 }
 
 $cleanCountry = (substr($countryCode, 0, 1) === '+') ? $countryCode : ('+' . $countryCode);
-$normalizedPhone = $cleanCountry . $cleanDigits;
+$normalizedPhone = (substr($whatsapp, 0, 1) === '+') ? ('+' . $cleanDigits) : ($cleanCountry . $cleanDigits);
+
+// Payment configuration resolution (supports backward compatibility with legacy free/paid price)
+$paymentSource = $matchedEvent ?: null;
+$priceAmount = $paymentSource ? (float) ($paymentSource['price']['amount'] ?? 0) : 0.0;
+$paymentCfg = ($paymentSource && is_array($paymentSource['payment'] ?? null)) ? $paymentSource['payment'] : [];
+$isPaidEvent = (($paymentCfg['type'] ?? '') === 'paid') || $priceAmount > 0;
+$paymentGateway = $isPaidEvent ? (($paymentCfg['gateway'] ?? '') === 'other' ? 'other' : 'razorpay') : 'none';
+$rawPaymentUrl = $isPaidEvent ? trim((string) ($paymentCfg['pageUrl'] ?? '')) : '';
+$hasValidPaymentUrl = $isPaidEvent && (bool) preg_match('#^https?://[^\s/$.?#].[^\s]*$#i', $rawPaymentUrl);
+$paymentRedirectEnabled = $isPaidEvent
+    ? (!array_key_exists('redirectEnabled', $paymentCfg) || (bool) $paymentCfg['redirectEnabled'])
+    : false;
+$shouldRedirectToPayment = $isPaidEvent && $paymentRedirectEnabled && $hasValidPaymentUrl;
+$paymentConfigWarning = ($isPaidEvent && $paymentRedirectEnabled && !$hasValidPaymentUrl)
+    ? 'Paid event does not have a valid Payment Page URL configured. Falling back safely to the Thank You page.'
+    : null;
 
 // Data persistence
 $dataDir = dirname(__DIR__) . '/server/data';
@@ -142,7 +164,9 @@ if (file_exists($dataFile)) {
 // Check existing registration (Re-registration / update support)
 $existingRegIndex = null;
 foreach ($registrations as $idx => $reg) {
-    if (($reg['eventId'] ?? '') === $eventId && (($reg['email'] ?? '') === $email || ($reg['whatsapp'] ?? '') === $normalizedPhone)) {
+    $evMatch = (($resolvedEventId !== '' && ($reg['eventId'] ?? '') === $resolvedEventId) ||
+                ($resolvedEventSlug !== '' && ($reg['eventSlug'] ?? '') === $resolvedEventSlug));
+    if ($evMatch && (($reg['email'] ?? '') === $email || ($reg['whatsapp'] ?? '') === $normalizedPhone)) {
         $existingRegIndex = $idx;
         break;
     }
@@ -175,8 +199,20 @@ if ($isReRegistration) {
     $registrations[$existingRegIndex]['whatsapp'] = $normalizedPhone;
     $registrations[$existingRegIndex]['countryCode'] = $countryCode;
     $registrations[$existingRegIndex]['city'] = $city;
+    $registrations[$existingRegIndex]['eventId'] = $resolvedEventId;
+    $registrations[$existingRegIndex]['eventSlug'] = $resolvedEventSlug;
     $registrations[$existingRegIndex]['whatsappConsent'] = $whatsappConsent;
     $registrations[$existingRegIndex]['lastUpdatedAt'] = $timestamp;
+    if ($isPaidEvent) {
+        $registrations[$existingRegIndex]['isPaidEvent'] = true;
+        $registrations[$existingRegIndex]['paymentGateway'] = $paymentGateway;
+        if (strtolower((string) ($registrations[$existingRegIndex]['paymentStatus'] ?? '')) !== 'paid') {
+            $registrations[$existingRegIndex]['paymentStatus'] = 'pending';
+            $registrations[$existingRegIndex]['paymentVerificationStatus'] = 'awaiting_gateway_verification';
+        }
+    } elseif (empty($registrations[$existingRegIndex]['paymentStatus'])) {
+        $registrations[$existingRegIndex]['paymentStatus'] = 'free';
+    }
     $registrations[$existingRegIndex]['pabblyDeliveryStatus'] = 'pending';
     $targetIndex = $existingRegIndex;
     $newRegistration = $registrations[$existingRegIndex];
@@ -189,14 +225,18 @@ if ($isReRegistration) {
         'whatsapp' => $normalizedPhone,
         'countryCode' => $countryCode,
         'city' => $city,
-        'eventId' => $eventId,
-        'eventSlug' => !empty($eventSlug) ? $eventSlug : $defaultSlug,
+        'eventId' => $resolvedEventId,
+        'eventSlug' => $resolvedEventSlug,
         'eventTitle' => $defaultTitle,
         'eventDate' => $defaultDate,
         'eventTime' => $defaultTime,
         'targetSheet' => $defaultSheet ?: null,
         'sheetName' => $defaultSheet ?: null,
         'language' => $defaultLanguage,
+        'isPaidEvent' => $isPaidEvent,
+        'paymentStatus' => $isPaidEvent ? 'pending' : 'free',
+        'paymentGateway' => $isPaidEvent ? $paymentGateway : 'none',
+        'paymentVerificationStatus' => $isPaidEvent ? 'awaiting_gateway_verification' : 'not_required',
         'whatsappConsent' => $whatsappConsent,
         'whatsappConsentTimestamp' => $whatsappConsent ? $timestamp : null,
         'registeredAt' => $timestamp,
@@ -207,9 +247,15 @@ if ($isReRegistration) {
     $targetIndex = count($registrations) - 1;
 }
 
-@file_put_contents($dataFile, json_encode($registrations, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+$regWriteOk = @file_put_contents($dataFile, json_encode($registrations, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+if ($regWriteOk === false) {
+    http_response_code(500);
+    echo json_encode(['success' => false, 'code' => 'STORAGE_WRITE_FAILED', 'error' => 'Could not save your registration record. Please try again.']);
+    exit;
+}
 
-// Automatically capture/update lead inside integrated Events CRM
+// Automatically capture/update lead inside integrated Events CRM before confirming
+$savedLead = null;
 if (file_exists(__DIR__ . '/events-leads-helper.php')) {
     require_once __DIR__ . '/events-leads-helper.php';
     $newRegistration['utmSource'] = trim(strip_tags($data['utm_source'] ?? ($data['utmSource'] ?? '')));
@@ -218,7 +264,12 @@ if (file_exists(__DIR__ . '/events-leads-helper.php')) {
     $newRegistration['utmContent'] = trim(strip_tags($data['utm_content'] ?? ($data['utmContent'] ?? '')));
     $newRegistration['utmTerm'] = trim(strip_tags($data['utm_term'] ?? ($data['utmTerm'] ?? '')));
     $newRegistration['customFields'] = is_array($data['customFields'] ?? null) ? $data['customFields'] : [];
-    ev_upsert_lead_from_registration(dirname(__DIR__), $newRegistration);
+    $savedLead = ev_upsert_lead_from_registration(dirname(__DIR__), $newRegistration);
+    if (!$savedLead || empty($savedLead['id'])) {
+        http_response_code(500);
+        echo json_encode(['success' => false, 'code' => 'LEAD_SAVE_FAILED', 'error' => 'Could not save your registration in our system. Please try again.']);
+        exit;
+    }
 }
 
 // Read primary Google Sheet Webhook URL from .env or default constant
@@ -343,18 +394,6 @@ $newRegistration['pabblyDeliveredAt'] = gmdate('c');
 $registrations[$targetIndex] = $newRegistration;
 @file_put_contents($dataFile, json_encode($registrations, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 
-// Automatically capture/update lead inside integrated Events CRM
-if (file_exists(__DIR__ . '/events-leads-helper.php')) {
-    require_once __DIR__ . '/events-leads-helper.php';
-    $newRegistration['utmSource'] = trim(strip_tags($data['utm_source'] ?? ($data['utmSource'] ?? '')));
-    $newRegistration['utmMedium'] = trim(strip_tags($data['utm_medium'] ?? ($data['utmMedium'] ?? '')));
-    $newRegistration['utmCampaign'] = trim(strip_tags($data['utm_campaign'] ?? ($data['utmCampaign'] ?? '')));
-    $newRegistration['utmContent'] = trim(strip_tags($data['utm_content'] ?? ($data['utmContent'] ?? '')));
-    $newRegistration['utmTerm'] = trim(strip_tags($data['utm_term'] ?? ($data['utmTerm'] ?? '')));
-    $newRegistration['customFields'] = is_array($data['customFields'] ?? null) ? $data['customFields'] : [];
-    ev_upsert_lead_from_registration(dirname(__DIR__), $newRegistration);
-}
-
 // Append to dedicated webhook audit log
 $logFile = $dataDir . '/webhook_logs.json';
 $logs = [];
@@ -377,18 +416,36 @@ $logs[] = [
 ];
 @file_put_contents($logFile, json_encode($logs, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 
+$thankYouUrl = '/events/' . ($newRegistration['eventSlug'] ?? $resolvedEventSlug) . '/thank-you';
+$redirectAfterRegistration = $dynamicEv ? (!isset($dynamicEv['registrationForm']['redirectAfterRegistration']) || (bool) $dynamicEv['registrationForm']['redirectAfterRegistration']) : true;
+$redirectTarget = $shouldRedirectToPayment ? 'payment' : 'thank_you';
+$redirectUrl = $shouldRedirectToPayment ? $rawPaymentUrl : $thankYouUrl;
+$effectivePaymentStatus = $savedLead ? ($savedLead['paymentStatus'] ?? ($isPaidEvent ? 'pending' : 'free')) : ($isPaidEvent ? 'pending' : 'free');
+
 http_response_code(201);
 echo json_encode([
     'success' => true,
     'registrationId' => $registrationId,
+    'leadId' => $savedLead ? ($savedLead['id'] ?? null) : null,
     'reRegistered' => $isReRegistration,
-    'message' => $isReRegistration ? 'Your registration details have been refreshed and confirmed.' : 'Your webinar registration has been successfully confirmed.',
+    'message' => ($isPaidEvent && $shouldRedirectToPayment)
+        ? 'Registration saved. Redirecting you to complete your payment...'
+        : ($isReRegistration ? 'Your registration details have been refreshed and confirmed.' : 'Your webinar registration has been successfully confirmed.'),
     'eventTitle' => $newRegistration['eventTitle'] ?? $defaultTitle,
     'eventDate' => $newRegistration['eventDate'] ?? $defaultDate,
     'eventTime' => $newRegistration['eventTime'] ?? $defaultTime,
     'registeredAt' => $timestamp,
-    'redirectAfterRegistration' => $dynamicEv ? (!isset($dynamicEv['registrationForm']['redirectAfterRegistration']) || (bool) $dynamicEv['registrationForm']['redirectAfterRegistration']) : true,
-    'thankYouUrl' => '/events/' . ($newRegistration['eventSlug'] ?? $defaultSlug) . '/thank-you',
+    'redirectAfterRegistration' => $redirectAfterRegistration,
+    'thankYouUrl' => $thankYouUrl,
+    'isPaidEvent' => $isPaidEvent,
+    'paymentStatus' => $effectivePaymentStatus,
+    'paymentGateway' => $isPaidEvent ? $paymentGateway : 'none',
+    'paymentPageUrl' => $hasValidPaymentUrl ? $rawPaymentUrl : '',
+    'paymentRedirectEnabled' => $paymentRedirectEnabled,
+    'paymentConfigWarning' => $paymentConfigWarning,
+    'paymentVerificationRequired' => $isPaidEvent,
+    'redirectTarget' => $redirectTarget,
+    'redirectUrl' => $redirectUrl,
     'webhookStatus' => $deliveryStatus,
     'webhookDetail' => $deliveryMessage,
 ]);

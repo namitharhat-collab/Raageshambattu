@@ -9,10 +9,11 @@ import {
   RESERVED_SLUGS,
   SLUG_REGEX,
   evaluateRegistrationAvailability,
+  isValidHttpUrl,
   sanitizeRichHtml,
 } from './eventSchema.js';
 import { getSharedContent } from './sharedContentStore.js';
-import { getStoredRegistrations } from '../registrationHandler.js';
+import { getStoredRegistrations, writeFileResilient } from '../registrationHandler.js';
 import { ROOT_DIR } from '../envLoader.js';
 
 const EVENTS_DIR = path.join(ROOT_DIR, 'events');
@@ -330,6 +331,10 @@ function buildEventSchemaGraph(event, availability) {
 function buildClientEventConfig(event, options = {}) {
   const { includeJoinCredentials = false, regCount = 0 } = options;
   const availability = evaluateRegistrationAvailability(event, regCount);
+  const priceAmount = Number(event.price?.amount ?? 0);
+  const paymentType = event.payment?.type === 'paid' || priceAmount > 0 ? 'paid' : 'free';
+  const isPaidEvent = paymentType === 'paid';
+  const paymentPageUrl = isPaidEvent && isValidHttpUrl(event.payment?.pageUrl) ? String(event.payment.pageUrl).trim() : '';
   const cfg = {
     eventId: event.id,
     eventSlug: event.slug,
@@ -347,9 +352,14 @@ function buildClientEventConfig(event, options = {}) {
     platform: event.platform || 'Zoom',
     location: event.location || '',
     category: event.category || '',
-    priceAmount: event.price?.amount ?? 0,
+    priceAmount,
     priceCurrency: event.price?.currency || 'INR',
-    priceLabel: event.price?.label || '100% Free',
+    priceLabel: event.price?.label || (isPaidEvent ? `₹${priceAmount}` : '100% Free'),
+    isPaidEvent,
+    paymentType,
+    paymentGateway: isPaidEvent ? (event.payment?.gateway === 'other' ? 'other' : 'razorpay') : 'none',
+    paymentPageUrl,
+    paymentRedirectEnabled: isPaidEvent ? (event.payment?.redirectEnabled !== false) : false,
     status: event.status,
     registrationStatus: event.registrationStatus || 'open',
     registrationOpen: availability.isOpen,
@@ -1074,6 +1084,10 @@ export function renderEventThankYouHtml(event, options = {}) {
     : `https://raageshambattu.com${ogImagePath}`;
 
   const clientConfig = buildClientEventConfig(event, { includeJoinCredentials: true });
+  const isPaidEvent = Boolean(clientConfig.isPaidEvent);
+  const paymentUrl = clientConfig.paymentPageUrl || '';
+  const hasPaymentUrl = Boolean(paymentUrl);
+  const paymentGatewayLabel = clientConfig.paymentGateway === 'razorpay' ? 'Razorpay' : 'Online Payment';
   const zoom = event.zoom || {};
   const hasZoomUrl = Boolean(zoom.registrationUrl);
   const hasZoomCreds = Boolean(zoom.meetingId || zoom.passcode);
@@ -1161,9 +1175,17 @@ ${renderGlobalHeader(false)}
               <p class="font-body-editorial text-xs sm:text-sm text-[#64748B] max-w-xl mx-auto leading-relaxed">
                 ${subheadingText}
               </p>
-              <div id="registration-id-badge-container" class="pt-0.5">
+              <div id="registration-id-badge-container" class="pt-0.5 flex flex-wrap items-center justify-center gap-2">
                 <span id="registration-id-badge" class="font-anek inline-block px-3.5 py-1 rounded-lg bg-[#E6F2FF] text-[#2459A9] text-xs font-mono font-semibold border border-[#70BDFF]/30">Registration Ref: Confirmed</span>
+                ${isPaidEvent ? `<span id="payment-status-badge" class="font-anek inline-block px-3.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-semibold border border-amber-300">Payment Status: Pending Verification</span>` : ''}
               </div>
+              ${isPaidEvent ? `<div id="payment-pending-banner" class="max-w-2xl mx-auto mt-3 rounded-2xl bg-amber-50/90 border border-amber-300/80 p-4 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+                <div class="space-y-1">
+                  <div class="font-anek text-xs font-bold uppercase tracking-wider text-amber-800">Payment Status: Pending (${escHtml(clientConfig.priceLabel)})</div>
+                  <p class="font-body-editorial text-xs sm:text-sm text-[#475569]">${hasPaymentUrl ? `Your seat details are saved. Complete your ${escHtml(paymentGatewayLabel)} payment to finalize confirmation. Payment status stays pending until verified via payment gateway confirmation.` : 'Your registration is saved. Payment checkout is being finalized by our team — your seat remains marked Pending until payment confirmation is verified.'}</p>
+                </div>
+                ${hasPaymentUrl ? `<a id="btn-complete-payment" href="${escHtml(paymentUrl)}" class="font-anek shrink-0 inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-[#102A56] hover:bg-[#2459A9] text-white text-xs font-bold uppercase tracking-wider transition-all shadow-sm">Complete Payment</a>` : ''}
+              </div>` : ''}
             </div>
 
             <!-- 2. INTERACTIVE AUTO-REDIRECT BANNER -->
@@ -1827,12 +1849,11 @@ export function syncEventsToDisk(allEvents, options = {}) {
       const eventDir = path.join(EVENTS_DIR, ev.slug);
       const tyDir = path.join(eventDir, 'thank-you');
       fs.mkdirSync(tyDir, { recursive: true });
-      fs.writeFileSync(
+      writeFileResilient(
         path.join(eventDir, 'index.html'),
-        renderEventLandingHtml(ev, { sharedContent, allRegistrations }),
-        'utf8'
+        renderEventLandingHtml(ev, { sharedContent, allRegistrations })
       );
-      fs.writeFileSync(path.join(tyDir, 'index.html'), renderEventThankYouHtml(ev), 'utf8');
+      writeFileResilient(path.join(tyDir, 'index.html'), renderEventThankYouHtml(ev));
     } else {
       // Draft / unpublished events must not have live public pages
       if (!ev.preserveStaticHtml) {
@@ -1842,10 +1863,9 @@ export function syncEventsToDisk(allEvents, options = {}) {
   }
 
   // Update events/index.html listing
-  fs.writeFileSync(
+  writeFileResilient(
     path.join(EVENTS_DIR, 'index.html'),
-    renderEventsListingHtml(allEvents, { allRegistrations }),
-    'utf8'
+    renderEventsListingHtml(allEvents, { allRegistrations })
   );
   syncSitemapXml(allEvents);
 }
