@@ -192,6 +192,15 @@ if ($dynamicEv && isset($dynamicEv['maxParticipants']) && is_numeric($dynamicEv[
 $timestamp = gmdate('c');
 $isReRegistration = ($existingRegIndex !== null);
 
+$utmSource = trim(strip_tags((string) ($data['utm_source'] ?? ($data['utmSource'] ?? ''))));
+$utmMedium = trim(strip_tags((string) ($data['utm_medium'] ?? ($data['utmMedium'] ?? ''))));
+$utmCampaign = trim(strip_tags((string) ($data['utm_campaign'] ?? ($data['utmCampaign'] ?? ''))));
+$utmContent = trim(strip_tags((string) ($data['utm_content'] ?? ($data['utmContent'] ?? ''))));
+$utmTerm = trim(strip_tags((string) ($data['utm_term'] ?? ($data['utmTerm'] ?? ''))));
+$fbclid = trim(strip_tags((string) ($data['fbclid'] ?? '')));
+$gclid = trim(strip_tags((string) ($data['gclid'] ?? '')));
+$customFields = is_array($data['customFields'] ?? null) ? $data['customFields'] : [];
+
 if ($isReRegistration) {
     // Preserve existing registration ID so attendee identity and bookmarking stay stable
     $registrationId = $registrations[$existingRegIndex]['registrationId'] ?? ($prefix . strtoupper(dechex(time())) . '-' . strtoupper(substr(md5(uniqid()), 0, 5)));
@@ -203,6 +212,17 @@ if ($isReRegistration) {
     $registrations[$existingRegIndex]['eventSlug'] = $resolvedEventSlug;
     $registrations[$existingRegIndex]['whatsappConsent'] = $whatsappConsent;
     $registrations[$existingRegIndex]['lastUpdatedAt'] = $timestamp;
+    if ($utmSource !== '') $registrations[$existingRegIndex]['utmSource'] = $utmSource;
+    if ($utmMedium !== '') $registrations[$existingRegIndex]['utmMedium'] = $utmMedium;
+    if ($utmCampaign !== '') $registrations[$existingRegIndex]['utmCampaign'] = $utmCampaign;
+    if ($utmContent !== '') $registrations[$existingRegIndex]['utmContent'] = $utmContent;
+    if ($utmTerm !== '') $registrations[$existingRegIndex]['utmTerm'] = $utmTerm;
+    if ($fbclid !== '') $registrations[$existingRegIndex]['fbclid'] = $fbclid;
+    if ($gclid !== '') $registrations[$existingRegIndex]['gclid'] = $gclid;
+    if (!empty($customFields)) {
+        $prevCf = is_array($registrations[$existingRegIndex]['customFields'] ?? null) ? $registrations[$existingRegIndex]['customFields'] : [];
+        $registrations[$existingRegIndex]['customFields'] = array_merge($prevCf, $customFields);
+    }
     if ($isPaidEvent) {
         $registrations[$existingRegIndex]['isPaidEvent'] = true;
         $registrations[$existingRegIndex]['paymentGateway'] = $paymentGateway;
@@ -230,6 +250,7 @@ if ($isReRegistration) {
         'eventTitle' => $defaultTitle,
         'eventDate' => $defaultDate,
         'eventTime' => $defaultTime,
+        'sourcePage' => $defaultSource,
         'targetSheet' => $defaultSheet ?: null,
         'sheetName' => $defaultSheet ?: null,
         'language' => $defaultLanguage,
@@ -239,15 +260,32 @@ if ($isReRegistration) {
         'paymentVerificationStatus' => $isPaidEvent ? 'awaiting_gateway_verification' : 'not_required',
         'whatsappConsent' => $whatsappConsent,
         'whatsappConsentTimestamp' => $whatsappConsent ? $timestamp : null,
+        'utmSource' => $utmSource ?: null,
+        'utmMedium' => $utmMedium ?: null,
+        'utmCampaign' => $utmCampaign ?: null,
+        'utmContent' => $utmContent ?: null,
+        'utmTerm' => $utmTerm ?: null,
+        'fbclid' => $fbclid ?: null,
+        'gclid' => $gclid ?: null,
         'registeredAt' => $timestamp,
         'status' => 'confirmed',
         'pabblyDeliveryStatus' => 'pending',
     ];
+    if (!empty($customFields)) {
+        $newRegistration['customFields'] = $customFields;
+    }
     $registrations[] = $newRegistration;
     $targetIndex = count($registrations) - 1;
 }
 
-$regWriteOk = @file_put_contents($dataFile, json_encode($registrations, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+$regJson = json_encode($registrations, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+$regWriteOk = false;
+if ($regJson !== false) {
+    $regWriteOk = @file_put_contents($dataFile, $regJson, LOCK_EX);
+    if ($regWriteOk === false) {
+        $regWriteOk = @file_put_contents($dataFile, $regJson);
+    }
+}
 if ($regWriteOk === false) {
     http_response_code(500);
     echo json_encode(['success' => false, 'code' => 'STORAGE_WRITE_FAILED', 'error' => 'Could not save your registration record. Please try again.']);
@@ -258,12 +296,6 @@ if ($regWriteOk === false) {
 $savedLead = null;
 if (file_exists(__DIR__ . '/events-leads-helper.php')) {
     require_once __DIR__ . '/events-leads-helper.php';
-    $newRegistration['utmSource'] = trim(strip_tags($data['utm_source'] ?? ($data['utmSource'] ?? '')));
-    $newRegistration['utmMedium'] = trim(strip_tags($data['utm_medium'] ?? ($data['utmMedium'] ?? '')));
-    $newRegistration['utmCampaign'] = trim(strip_tags($data['utm_campaign'] ?? ($data['utmCampaign'] ?? '')));
-    $newRegistration['utmContent'] = trim(strip_tags($data['utm_content'] ?? ($data['utmContent'] ?? '')));
-    $newRegistration['utmTerm'] = trim(strip_tags($data['utm_term'] ?? ($data['utmTerm'] ?? '')));
-    $newRegistration['customFields'] = is_array($data['customFields'] ?? null) ? $data['customFields'] : [];
     $savedLead = ev_upsert_lead_from_registration(dirname(__DIR__), $newRegistration);
     if (!$savedLead || empty($savedLead['id'])) {
         http_response_code(500);
@@ -324,6 +356,9 @@ $pabblyPayload = [
 if ($isHooponopono) {
     $pabblyPayload['sheetName'] = 'Hooponopono Leads';
     $pabblyPayload['targetSheet'] = 'Hooponopono Leads';
+} elseif (!empty($defaultSheet)) {
+    $pabblyPayload['sheetName'] = $defaultSheet;
+    $pabblyPayload['targetSheet'] = $defaultSheet;
 }
 
 $deliveryStatus = 'skipped_no_curl';

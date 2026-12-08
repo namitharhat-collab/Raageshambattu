@@ -47,7 +47,13 @@ function ev_leads_write_raw($paths, $leads, $reason = 'save') {
         $safe = preg_replace('/[^a-zA-Z0-9_-]/', '_', $reason);
         @copy($paths['leads'], $paths['backup'] . '/leads-' . $stamp . '-' . $safe . '.json');
     }
-    @file_put_contents($paths['leads'], json_encode($leads, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+    $json = json_encode($leads, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+    if ($json === false) return false;
+    $written = @file_put_contents($paths['leads'], $json, LOCK_EX);
+    if ($written === false) {
+        $written = @file_put_contents($paths['leads'], $json);
+    }
+    return $written !== false;
 }
 
 function ev_leads_read_meta($paths) {
@@ -64,7 +70,7 @@ function ev_leads_write_meta($paths, $meta) {
     @file_put_contents($paths['meta'], json_encode($meta, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 }
 
-function ev_leads_sync_from_registrations($rootDir) {
+function ev_leads_sync_from_registrations($rootDir, $skipRegistrationId = '') {
     $paths = ev_leads_paths($rootDir);
     $leads = ev_leads_read_raw($paths);
     if (!file_exists($paths['regs'])) return $leads;
@@ -82,7 +88,7 @@ function ev_leads_sync_from_registrations($rootDir) {
     $changed = false;
     foreach ($regs as $reg) {
         $rid = $reg['registrationId'] ?? '';
-        if ($rid === '' || $rid === 'REG-BOT-IGNORED' || isset($deleted[$rid]) || isset($seenReg[$rid])) continue;
+        if ($rid === '' || $rid === 'REG-BOT-IGNORED' || ($skipRegistrationId !== '' && $rid === $skipRegistrationId) || isset($deleted[$rid]) || isset($seenReg[$rid])) continue;
         $leads[] = ev_build_lead_from_reg($reg, $events);
         $seenReg[$rid] = true;
         $changed = true;
@@ -160,25 +166,35 @@ function ev_build_lead_from_reg($reg, $events) {
 function ev_upsert_lead_from_registration($rootDir, $reg) {
     if (empty($reg['registrationId']) || $reg['registrationId'] === 'REG-BOT-IGNORED') return null;
     $paths = ev_leads_paths($rootDir);
-    $leads = ev_leads_sync_from_registrations($rootDir);
+    $rid = $reg['registrationId'];
+    $leads = ev_leads_sync_from_registrations($rootDir, $rid);
     $events = file_exists($paths['events']) ? (json_decode((string) @file_get_contents($paths['events']), true) ?: []) : [];
     $idx = -1;
     foreach ($leads as $i => $l) {
-        if (($l['registrationId'] ?? '') === $reg['registrationId']) {
+        if (($l['registrationId'] ?? '') === $rid) {
             $idx = $i;
             break;
         }
     }
     $freshLead = ev_build_lead_from_reg($reg, $events);
     if ($idx !== -1) {
-        $leads[$idx]['fullName'] = $reg['fullName'] ?? $leads[$idx]['fullName'];
-        $leads[$idx]['phone'] = $reg['whatsapp'] ?? $leads[$idx]['phone'];
-        $leads[$idx]['city'] = $reg['city'] ?? $leads[$idx]['city'];
+        $leads[$idx]['fullName'] = $freshLead['fullName'] ?: ($leads[$idx]['fullName'] ?? '');
+        $leads[$idx]['phone'] = $freshLead['phone'] ?: ($leads[$idx]['phone'] ?? '');
+        $leads[$idx]['city'] = $freshLead['city'] ?: ($leads[$idx]['city'] ?? '');
         $leads[$idx]['eventId'] = $freshLead['eventId'];
         $leads[$idx]['eventSlug'] = $freshLead['eventSlug'];
         $leads[$idx]['eventTitle'] = $freshLead['eventTitle'];
         $leads[$idx]['isPaidEvent'] = $freshLead['isPaidEvent'];
         $leads[$idx]['paymentGateway'] = $freshLead['paymentGateway'];
+        if (!empty($freshLead['utm']['source'])) {
+            $leads[$idx]['source'] = $freshLead['source'];
+        }
+        $existingUtm = is_array($leads[$idx]['utm'] ?? null) ? $leads[$idx]['utm'] : [];
+        $leads[$idx]['utm'] = array_merge($existingUtm, array_filter($freshLead['utm'] ?? []));
+        if (!empty($reg['customFields']) && is_array($reg['customFields'])) {
+            $existingCf = is_array($leads[$idx]['customFields'] ?? null) ? $leads[$idx]['customFields'] : [];
+            $leads[$idx]['customFields'] = array_merge($existingCf, $reg['customFields']);
+        }
         if (strtolower((string) ($leads[$idx]['paymentStatus'] ?? '')) !== 'paid') {
             $leads[$idx]['paymentStatus'] = $freshLead['paymentStatus'];
             $leads[$idx]['paymentVerificationStatus'] = $freshLead['paymentVerificationStatus'];
