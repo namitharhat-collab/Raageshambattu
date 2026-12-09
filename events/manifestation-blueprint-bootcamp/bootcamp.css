@@ -217,17 +217,10 @@
 
 .mbb-sec-mentor {
   background:
-    radial-gradient(ellipse 55% 60% at 25% 50%, rgba(230, 184, 76, 0.11), transparent 65%),
-    linear-gradient(180deg, #0a1834 0%, #10254e 100%);
+    radial-gradient(ellipse 55% 60% at 20% 45%, rgba(230, 184, 76, 0.12), transparent 65%),
+    radial-gradient(ellipse 50% 50% at 85% 30%, rgba(56, 189, 248, 0.1), transparent 65%),
+    linear-gradient(180deg, #091731 0%, #0f244c 100%);
   border-bottom: 1px solid rgba(112, 189, 255, 0.16);
-}
-
-.mbb-sec-investment {
-  background:
-    radial-gradient(ellipse 70% 60% at 50% 45%, rgba(230, 184, 76, 0.15), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 50% 10%, rgba(112, 189, 255, 0.14), transparent 65%),
-    linear-gradient(180deg, #08142c 0%, #0d2148 100%);
-  border-bottom: 1px solid rgba(230, 184, 76, 0.24);
 }
 
 .mbb-sec-faq {
@@ -899,98 +892,105 @@
   text-align: center;
 }
 
-/* Mentor Portrait Halo */
+/* Mentor Showcase & Modern Portrait Framing */
+.mbb-mentor-showcase {
+  position: relative;
+  border-radius: 1.75rem;
+  padding: 1.75rem;
+  background: linear-gradient(155deg, rgba(19, 44, 92, 0.86) 0%, rgba(10, 23, 52, 0.95) 100%);
+  border: 1px solid rgba(112, 189, 255, 0.22);
+  box-shadow:
+    0 28px 65px rgba(2, 6, 18, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.mbb-mentor-showcase::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(230, 184, 76, 0.9), rgba(112, 189, 255, 0.85));
+}
+
+@media (min-width: 640px) {
+  .mbb-mentor-showcase {
+    padding: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mbb-mentor-showcase {
+    padding: 3rem 3.25rem;
+  }
+}
+
 .mbb-mentor-frame {
   position: relative;
   border-radius: 1.5rem;
   overflow: hidden;
   border: 1px solid rgba(230, 184, 76, 0.45);
   background:
-    radial-gradient(circle at 50% 35%, rgba(230, 184, 76, 0.24), rgba(56, 189, 248, 0.12) 45%, #091836 84%);
-  box-shadow: 0 28px 60px rgba(2, 6, 18, 0.65);
+    radial-gradient(circle at 50% 34%, rgba(230, 184, 76, 0.24), rgba(56, 189, 248, 0.14) 46%, #081530 84%);
+  box-shadow:
+    0 24px 55px rgba(2, 6, 18, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .mbb-mentor-caption {
-  padding: 1.3rem;
-  background: linear-gradient(180deg, rgba(11, 27, 58, 0.95) 0%, #07132b 100%);
+  padding: 1.35rem 1.4rem;
+  background: linear-gradient(180deg, rgba(10, 24, 54, 0.96) 0%, #071229 100%);
   border-top: 1px solid rgba(230, 184, 76, 0.32);
   text-align: left;
 }
 
-.mbb-mentor-quote-box {
-  padding: 1.35rem;
-  border-radius: 1rem;
-  background: rgba(16, 37, 78, 0.92);
-  border: 1px solid rgba(230, 184, 76, 0.38);
+.mbb-mentor-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(112, 189, 255, 0.12);
+  border: 1px solid rgba(112, 189, 255, 0.3);
+  color: #8ccaff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
 }
 
-/* Investment Card & Grid */
-.mbb-investment-card {
-  position: relative;
-  border-radius: 1.75rem;
-  background: linear-gradient(155deg, rgba(20, 48, 100, 0.96) 0%, rgba(10, 24, 54, 0.99) 100%);
-  border: 1px solid rgba(230, 184, 76, 0.48);
-  box-shadow:
-    0 32px 72px rgba(2, 6, 18, 0.7),
-    0 0 60px rgba(230, 184, 76, 0.1);
-  overflow: hidden;
-}
-
-.mbb-invest-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
-  align-items: stretch;
-}
-
-@media (min-width: 768px) {
-  .mbb-invest-grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-  .mbb-invest-includes { grid-column: span 7; }
-  .mbb-invest-price-col { grid-column: span 5; }
-}
-
-.mbb-invest-includes {
-  padding: 1.65rem;
-  border-radius: 1.1rem;
-  background: rgba(10, 24, 52, 0.88);
-  border: 1px solid rgba(112, 189, 255, 0.24);
-}
-
-.mbb-invest-price-col {
-  padding: 1.65rem;
-  border-radius: 1.1rem;
-  background: linear-gradient(180deg, #16336a 0%, #0c1d40 100%);
-  border: 1px solid rgba(230, 184, 76, 0.48);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  text-align: center;
-}
-
-.mbb-invest-details-strip {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.95rem;
-  padding: 1.1rem 1.25rem;
-  border-radius: 1rem;
-  background: rgba(8, 19, 43, 0.88);
-  border: 1px solid rgba(112, 189, 255, 0.2);
-  text-align: left;
-}
-
-.mbb-invest-detail-bonus {
-  grid-column: span 2;
+.mbb-mentor-bio {
+  font-size: 0.985rem;
+  line-height: 1.76;
+  color: var(--mbb-text-soft);
 }
 
 @media (min-width: 640px) {
-  .mbb-invest-details-strip {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+  .mbb-mentor-bio {
+    font-size: 1.035rem;
   }
-  .mbb-invest-detail-bonus {
-    grid-column: span 1;
+}
+
+.mbb-mentor-lead {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+@media (min-width: 640px) {
+  .mbb-mentor-lead {
+    font-size: 1.125rem;
   }
+}
+
+.mbb-mentor-quote-box {
+  padding: 1.4rem 1.5rem;
+  border-radius: 1.1rem;
+  background: linear-gradient(135deg, rgba(16, 39, 82, 0.94) 0%, rgba(11, 26, 58, 0.96) 100%);
+  border: 1px solid rgba(230, 184, 76, 0.38);
+  border-left: 4px solid #e6b84c;
+  box-shadow: 0 14px 30px rgba(2, 6, 18, 0.35);
 }
 
 /* Final CTA Pillar Chips & Meta */
