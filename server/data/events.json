@@ -849,5 +849,159 @@
     },
     "createdAt": "2026-12-01T12:20:24.568Z",
     "updatedAt": "2026-12-01T12:20:24.568Z"
+  },
+  {
+    "title": "Manifestation Blueprint Bootcamp",
+    "slug": "manifestation-blueprint-bootcamp",
+    "eventType": "Webinar",
+    "shortTagline": "Stop Wishing. Start Creating.",
+    "subtitle": "Stop Wishing. Start Creating.",
+    "headline": "",
+    "shortDescription": "A powerful 2-hour live online bootcamp to understand the five pillars of manifestation and discover how your thoughts, emotions, subconscious beliefs, inner energy and actions influence the direction of your life.",
+    "description": "A powerful 2-hour live online bootcamp to understand the five pillars of manifestation and discover how your thoughts, emotions, subconscious beliefs, inner energy and actions influence the direction of your life.",
+    "aboutHtml": "<p>Manifestation is more than simply wishing for what you want. It begins with understanding your inner world and aligning your thoughts, emotions, beliefs and actions with the life you desire.</p><p>The Manifestation Blueprint Bootcamp, led by <strong>Raagesh Ambattu – The Inner Awakener</strong>, is a practical 2-hour live online experience designed to help you explore the five essential pillars of manifestation.</p><p>Through guided reflection, practical exercises and a manifestation experience, you will:</p><ul><li><p>Understand the five pillars of manifestation.</p></li><li><p>Recognise limiting thoughts and emotional patterns.</p></li><li><p>Explore subconscious beliefs that influence your choices.</p></li><li><p>Develop greater emotional awareness and inner alignment.</p></li><li><p>Connect your intentions with meaningful action.</p></li><li><p>Begin creating your personal Manifestation Blueprint.</p></li></ul><p>Every registered participant will also receive an exclusive <strong>Personal Manifestation Blueprint Digital Workbook</strong> to continue their journey beyond the bootcamp.</p>",
+    "bannerImage": "/images/events/uploads/event-tpprnw-9ad7.jpg",
+    "cardImage": "/images/events/uploads/event-tppro4-0ed1.png",
+    "status": "published",
+    "registrationStatus": "open",
+    "showOnListing": true,
+    "maxParticipants": null,
+    "registrationDeadline": "2026-12-16T12:12:00+05:30",
+    "htmlLang": "en",
+    "featured": false,
+    "mode": "Online",
+    "platform": "Zoom",
+    "location": "",
+    "category": "",
+    "dateDisplay": "Wednesday, 16 December 2026",
+    "dateShort": "16 Dec 2026",
+    "timeDisplay": "8:00 PM–10:00 PM",
+    "timeShort": "8:00–10:00 PM",
+    "accessNote": "",
+    "duration": "2 Hours",
+    "timezone": "IST",
+    "language": "Malayalam",
+    "format": "Live Online Webinar",
+    "startDateISO": "2026-12-16T20:00:00+05:30",
+    "endDateISO": "2026-12-16T22:00:00+05:30",
+    "price": {
+      "amount": 99,
+      "currency": "INR",
+      "label": "₹99"
+    },
+    "payment": {
+      "type": "paid",
+      "gateway": "razorpay",
+      "pageUrl": "https://rzp.io/rzp/78Wggrn",
+      "redirectEnabled": true
+    },
+    "learningCards": [
+      {
+        "number": "01",
+        "title": "The Power of Your Thoughts",
+        "description": "Recognise repetitive thinking patterns and develop a positive, possibility-oriented mindset."
+      },
+      {
+        "number": "02",
+        "title": "Understanding Your Emotions",
+        "description": "Identify fear, resistance and self-doubt while developing emotional awareness and self-regulation."
+      },
+      {
+        "number": "03",
+        "title": "Reprogramming Subconscious Beliefs",
+        "description": "Discover limiting beliefs and understand how past experiences and conditioning influence your behavior."
+      },
+      {
+        "number": "04",
+        "title": "Aligning Your Inner Energy",
+        "description": "Develop self-awareness, inner balance and an empowered emotional and mental state."
+      },
+      {
+        "number": "05",
+        "title": "Turning Intentions into Action",
+        "description": "Move beyond procrastination and build consistent, intentional actions towards your goals."
+      }
+    ],
+    "faqs": [],
+    "registrationForm": {
+      "badgeText": "REGISTRATION OPEN",
+      "heading": "Reserve Free Spot",
+      "scheduleText": "",
+      "submitButtonText": "Reserve My Spot",
+      "subNote": "Limited Seats · 120-Minute Live Session",
+      "fullNameLabel": "Full Name",
+      "emailLabel": "Email Address",
+      "phoneLabel": "WhatsApp Number",
+      "cityLabel": "City / Place",
+      "showCity": true,
+      "showWhatsappConsent": true,
+      "whatsappConsentLabel": "Send me the Zoom link and event reminders via WhatsApp.",
+      "redirectAfterRegistration": true,
+      "targetSheet": "",
+      "webhookUrl": "",
+      "externalUrl": "",
+      "customFields": []
+    },
+    "zoom": {
+      "meetingId": "914 7558 9622",
+      "passcode": "836508",
+      "registrationUrl": "https://zoom.us/meeting/register/PFVmTB6tRc-42fp5ndneGA",
+      "whatsappCommunityUrl": "",
+      "autoRedirectSeconds": 10,
+      "thankYouHeadline": "You're In! Your Manifestation Journey Starts Here!",
+      "thankYouSubheading": "Your registration is successful! Get ready to explore the five pillars of manifestation and create your Personal Manifestation Blueprint. Further event details and Zoom joining instructions will be shared with you soon."
+    },
+    "ctaSections": {
+      "curriculumButtonText": "SAVE MY SEAT",
+      "relevanceButtonText": "YES, I WANT TO JOIN",
+      "specificsButtonText": "SAVE MY SPOT",
+      "faqButtonText": "RESERVE MY SPOT",
+      "finalBadge": "JOIN THE LIVE EXPERIENCE",
+      "finalTitle": "",
+      "finalDescription": "",
+      "finalButtonText": "RESERVE MY SPOT",
+      "stickyMobileLabel": "",
+      "stickyMobileButtonText": "RESERVE SPOT"
+    },
+    "seo": {
+      "metaTitle": "",
+      "metaDescription": "",
+      "keywords": "",
+      "ogImage": ""
+    },
+    "headlineHighlight": "",
+    "badge": "LIVE ONLINE WEBINAR",
+    "awarenessSection": {
+      "eyebrow": "DEEPER UNDERSTANDING",
+      "heading": "Manifestation Blueprint Bootcamp",
+      "paragraphs": []
+    },
+    "benefits": [],
+    "topicsEyebrow": "Curricular Exploration",
+    "topicsHeading": "What You'll Discover During the Session",
+    "topicsSubheading": "",
+    "topics": [],
+    "testimonialsEyebrow": "Community Reflections",
+    "testimonialsHeading": "Real Experiences. Personal Journeys.",
+    "testimonialsSubheading": "",
+    "testimonials": [],
+    "relevanceSection": {
+      "eyebrow": "Relevance & Focus",
+      "heading": "Who Is This Session For?",
+      "subheading": "",
+      "items": []
+    },
+    "mentor": {
+      "name": "Raagesh Ambattu",
+      "subtitle": "The Inner Awakener",
+      "roleLine": "Spiritual Life Coach · Subconscious & Manifestation Mentor",
+      "bioParagraphs": [],
+      "quote": "",
+      "image": "/assets/Images/RAAGESH-AMBATTU-24-1.png"
+    },
+    "id": "ev-manifestat-5f4aa4",
+    "preserveStaticHtml": true,
+    "createdAt": "2026-12-08T06:42:42+00:00",
+    "updatedAt": "2026-12-08T06:56:55+00:00"
   }
 ]

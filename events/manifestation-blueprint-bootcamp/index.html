@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/assets/Logo/raagesh-ambattu.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Android In-App WebView Bridge & PostMessage Error Guard -->
+    <script>
+      (function() {
+        if (typeof window !== 'undefined') {
+          var _origPostMessage = window.postMessage;
+          if (typeof _origPostMessage === 'function') {
+            window.postMessage = function() {
+              try {
+                return _origPostMessage.apply(window, arguments);
+              } catch (err) {
+                var m = err && err.message ? String(err.message) : '';
+                if (m.indexOf('Java object is gone') !== -1 || m.indexOf('Error invoking postMessage') !== -1) {
+                  return;
+                }
+                throw err;
+              }
+            };
+          }
+          window.addEventListener('error', function(e) {
+            var msg = (e && e.message) ? String(e.message) : '';
+            if (
+              msg.indexOf('Java object is gone') !== -1 ||
+              msg.indexOf('Error invoking postMessage') !== -1 ||
+              msg === 'Script error.'
+            ) {
+              if (e && e.stopImmediatePropagation) e.stopImmediatePropagation();
+              if (e && e.preventDefault) e.preventDefault();
+              return true;
+            }
+          }, true);
+        }
+      })();
+    </script>
+
+    <!-- Critical Hero Banner Preload -->
+    <link rel="preload" as="image" href="/assets/Manifestation%20Blueprint%20Bootcamp%20Banner.png" fetchpriority="high" />
+
+    <!-- Primary SEO Meta Tags -->
+    <title>Manifestation Blueprint Bootcamp — Stop Wishing. Start Creating. | Raagesh Ambattu</title>
+    <meta name="title" content="Manifestation Blueprint Bootcamp — Stop Wishing. Start Creating. | Raagesh Ambattu" />
+    <meta name="description" content="Discover the five essential pillars of conscious manifestation and create your Personal Manifestation Blueprint in this exclusive 2-hour live online bootcamp with Raagesh Ambattu on 16 December 2026 at 8:00 PM IST. Registration ₹99 only." />
+    <meta name="keywords" content="Manifestation Blueprint Bootcamp, Raagesh Ambattu, The Inner Awakener, 5 Pillars of Manifestation, Subconscious Reprogramming, Conscious Living, Personal Transformation" />
+    <meta name="author" content="Raagesh Ambattu" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#060E20" />
+    <link rel="canonical" href="https://raageshambattu.com/events/manifestation-blueprint-bootcamp" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://raageshambattu.com/events/manifestation-blueprint-bootcamp" />
+    <meta property="og:title" content="Manifestation Blueprint Bootcamp — Stop Wishing. Start Creating. | Raagesh Ambattu" />
+    <meta property="og:description" content="Your dreams deserve more than positive thinking. They deserve a blueprint. Join Raagesh Ambattu live on Zoom on 16 December 2026 at 8:00 PM IST (₹99 only + Digital Workbook)." />
+    <meta property="og:image" content="https://raageshambattu.com/assets/Manifestation%20Blueprint%20Bootcamp%20Banner.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://raageshambattu.com/events/manifestation-blueprint-bootcamp" />
+    <meta property="twitter:title" content="Manifestation Blueprint Bootcamp — Stop Wishing. Start Creating." />
+    <meta property="twitter:description" content="2-hour live online bootcamp with Raagesh Ambattu on 16 December 2026 at 8:00 PM IST. ₹99 only." />
+    <meta property="twitter:image" content="https://raageshambattu.com/assets/Manifestation%20Blueprint%20Bootcamp%20Banner.png" />
+
+    <!-- Fonts: Anek Malayalam & Anek Latin & DM Serif Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@300;400;500;600;700;800&family=Anek+Malayalam:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@300;400;500;600;700;800&family=Anek+Malayalam:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Stylesheets: Existing Global + Event-Scoped -->
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/events/manifestation-blueprint-bootcamp/bootcamp.css" />
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://raageshambattu.com/#person",
+          "name": "Raagesh Ambattu",
+          "jobTitle": "The Inner Awakener & Transformation Mentor",
+          "url": "https://raageshambattu.com",
+          "image": "https://raageshambattu.com/assets/Images/RAAGESH-AMBATTU-24-1.png",
+          "sameAs": [
+            "https://www.linkedin.com/in/raagesh-ambattu-800039363/"
+          ],
+          "description": "Manifestation Coach, Healer, and Transformation Mentor helping people understand thoughts, emotions, subconscious beliefs, energy, and intentional action."
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://raageshambattu.com/#website",
+          "url": "https://raageshambattu.com",
+          "name": "Raagesh Ambattu — The Inner Awakener",
+          "publisher": {
+            "@id": "https://raageshambattu.com/#person"
+          }
+        },
+        {
+          "@type": "Event",
+          "@id": "https://raageshambattu.com/events/manifestation-blueprint-bootcamp#event",
+          "name": "Manifestation Blueprint Bootcamp",
+          "description": "Discover the five essential dimensions of conscious manifestation and create your own Personal Manifestation Blueprint in this exclusive 2-hour live online experience.",
+          "startDate": "2026-12-16T20:00:00+05:30",
+          "endDate": "2026-12-16T22:00:00+05:30",
+          "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "image": "https://raageshambattu.com/assets/Manifestation%20Blueprint%20Bootcamp%20Banner.png",
+          "location": {
+            "@type": "VirtualLocation",
+            "url": "https://raageshambattu.com/events/manifestation-blueprint-bootcamp"
+          },
+          "performer": {
+            "@id": "https://raageshambattu.com/#person"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "99",
+            "priceCurrency": "INR",
+            "availability": "https://schema.org/InStock",
+            "url": "https://rzp.io/rzp/78Wggrn"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1420805400120525');
+    fbq('init', '1591873138545564');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1420805400120525&ev=PageView&noscript=1" alt=""
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "yxjyf7fekj");
+    </script>
+    <!-- End Microsoft Clarity -->
+  </head>
+  <body class="bg-[#F7FAFE] text-[#19263B] antialiased selection:bg-[#70BDFF] selection:text-[#102A56]">
+    <div class="flex flex-col min-h-screen mbb-root-shell antialiased">
+
+      <!-- Global Website Header (Protected & Unchanged) -->
+      <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 ease-out border-b bg-[#F7FAFE]/80 backdrop-blur-sm border-transparent py-4 sm:py-5">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+          <div class="flex items-center justify-between">
+            <a class="flex items-center gap-3.5 group focus:outline-none" href="/">
+              <div class="w-10 h-10 rounded-xl bg-white p-1 shadow-sm border border-[#D0E4FA] group-hover:border-[#70BDFF] transition-colors flex items-center justify-center">
+                <img alt="Raagesh Ambattu Monogram" class="w-full h-full object-contain" src="/assets/Logo/raagesh-logo-emblem.png">
+              </div>
+              <div class="flex flex-col text-left">
+                <span class="font-anek tracking-tight text-base sm:text-lg font-bold text-[#102A56] leading-none group-hover:text-[#2459A9] transition-colors">RAAGESH AMBATTU</span>
+                <span class="text-[11px] text-[#2459A9] tracking-wider uppercase mt-1 font-semibold">The Inner Awakener</span>
+              </div>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8 xl:gap-9" aria-label="Primary Navigation">
+              <a class="group font-anek text-[15px] font-medium tracking-normal transition-colors relative py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#19263B]/80 hover:text-[#2459A9]" href="/"><span>Home</span><span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#70BDFF]/70 rounded-full transition-all duration-300 group-hover:w-full"></span></a>
+              <a class="group font-anek text-[15px] font-medium tracking-normal transition-colors relative py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#19263B]/80 hover:text-[#2459A9]" href="/about"><span>About</span><span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#70BDFF]/70 rounded-full transition-all duration-300 group-hover:w-full"></span></a>
+              <a class="group font-anek text-[15px] font-medium tracking-normal transition-colors relative py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#19263B]/80 hover:text-[#2459A9]" href="/programs"><span>Programs</span><span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#70BDFF]/70 rounded-full transition-all duration-300 group-hover:w-full"></span></a>
+              <a class="group font-anek text-[15px] font-medium tracking-normal transition-colors relative py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#2459A9] font-semibold" href="/events"><span>Events</span><span class="absolute bottom-0 left-0 right-0 h-0.5 bg-[#70BDFF] rounded-full"></span></a>
+              <a class="group font-anek text-[15px] font-medium tracking-normal transition-colors relative py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#19263B]/80 hover:text-[#2459A9]" href="/resources"><span>Resources</span><span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#70BDFF]/70 rounded-full transition-all duration-300 group-hover:w-full"></span></a>
+              <a class="group font-anek text-[15px] font-medium tracking-normal transition-colors relative py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#19263B]/80 hover:text-[#2459A9]" href="/contact"><span>Contact</span><span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#70BDFF]/70 rounded-full transition-all duration-300 group-hover:w-full"></span></a>
+            </nav>
+            <div class="hidden md:flex items-center">
+              <a class="btn-premium font-anek px-6 py-2.5 rounded-xl text-sm font-semibold tracking-normal bg-[#102A56] hover:bg-[#2459A9] text-white shadow-md shadow-[#102A56]/15 hover:shadow-lg hover:shadow-[#2459A9]/25" href="/programs">Explore Programs</a>
+            </div>
+            <div class="md:hidden flex items-center gap-3">
+              <a class="btn-premium font-anek px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#102A56] text-white sm:hidden" href="/programs">Programs</a>
+              <button class="p-2 rounded-xl text-[#102A56] hover:text-[#2459A9] hover:bg-[#E6F2FF] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9]" aria-label="Open Menu" aria-expanded="false" data-mobile-menu-toggle=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu w-6 h-6" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile Navigation Drawer (Protected & Unchanged) -->
+      <div data-mobile-drawer="" class="fixed inset-0 z-50 md:hidden transition-opacity duration-300 opacity-0 pointer-events-none" aria-hidden="true">
+        <div data-mobile-overlay="" class="fixed inset-0 bg-[#102A56]/60 backdrop-blur-sm transition-opacity duration-300"></div>
+        <div class="mobile-panel fixed inset-y-0 right-0 max-w-xs w-full bg-[#F7FAFE] border-l border-[#D0E4FA] p-8 flex flex-col justify-between shadow-2xl transition-transform duration-300 translate-x-full">
+          <div>
+            <div class="flex items-center justify-between pb-6 border-b border-[#D0E4FA]">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-white p-1 border border-[#D0E4FA] flex items-center justify-center"><img alt="Logo" class="w-full h-full object-contain" src="/assets/Logo/raagesh-logo-emblem.png"></div>
+                <div class="text-left">
+                  <div class="font-anek font-bold text-sm text-[#102A56]">RAAGESH AMBATTU</div>
+                  <div class="font-anek text-[11px] text-[#2459A9] tracking-wider uppercase font-medium">The Inner Awakener</div>
+                </div>
+              </div>
+              <button class="p-1.5 text-[#64748B] hover:text-[#102A56] rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9]" aria-label="Close" data-mobile-close=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x w-5 h-5" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+            </div>
+            <nav class="py-8 space-y-5 text-left" aria-label="Mobile Navigation">
+              <a class="font-anek block text-lg font-medium tracking-normal transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#19263B] hover:text-[#2459A9]" href="/">Home</a>
+              <a class="font-anek block text-lg font-medium tracking-normal transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#19263B] hover:text-[#2459A9]" href="/about">About</a>
+              <a class="font-anek block text-lg font-medium tracking-normal transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#19263B] hover:text-[#2459A9]" href="/programs">Programs</a>
+              <a class="font-anek block text-lg font-medium tracking-normal transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#2459A9] font-bold" href="/events">Events</a>
+              <a class="font-anek block text-lg font-medium tracking-normal transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#19263B] hover:text-[#2459A9]" href="/resources">Resources</a>
+              <a class="font-anek block text-lg font-medium tracking-normal transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2459A9] rounded-md text-[#19263B] hover:text-[#2459A9]" href="/contact">Contact</a>
+            </nav>
+          </div>
+          <div class="pt-6 border-t border-[#D0E4FA] space-y-4">
+            <a class="btn-premium font-anek w-full block text-center py-3.5 px-4 rounded-xl bg-[#2459A9] text-white text-sm font-semibold tracking-normal shadow-md" href="/programs">Explore Programs</a>
+            <p class="font-anek text-xs text-[#64748B] text-center">Subconscious Architecture &amp; Mentoring</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           MAIN EVENT LANDING EXPERIENCE (SCOPED TO .mbb-page)
+           ===================================================================== -->
+      <main class="flex-1 mbb-page mbb-sans">
+
+        <!-- ===================================================================
+             HERO SECTION: TITLE, BANNER, INTRO, VIDEO, FORM & EVENT DETAILS
+             =================================================================== -->
+        <section id="hero" class="mbb-sec-hero relative pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 overflow-hidden">
+          <div class="mbb-orbit-ring mbb-orbit-ring--tr"></div>
+          <div class="mbb-orbit-ring mbb-orbit-ring--bl"></div>
+
+          <div class="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
+            <div class="mbb-hero-grid">
+
+              <!-- 1. Event Title, Main Headline & Supporting Tagline -->
+              <div class="mbb-hero-header space-y-4 text-left">
+                <div class="flex flex-wrap items-center gap-2.5 animate-hero-eyebrow">
+                  <span class="mbb-pill-gold">
+                    <span class="mbb-dot-gold animate-pulse"></span>
+                    <span>MANIFESTATION BLUEPRINT BOOTCAMP</span>
+                  </span>
+                </div>
+
+                <h1 class="mbb-hero-h1 animate-hero-headline">
+                  STOP WISHING. <span class="mbb-gold-text">START CREATING.</span>
+                </h1>
+
+                <p class="text-lg sm:text-xl font-semibold mbb-text-azure leading-snug animate-hero-paragraph">
+                  Your dreams deserve more than positive thinking. They deserve a blueprint.
+                </p>
+              </div>
+
+              <!-- 2. Direct Explainer Video Player (Actual Video, No Separate Promo Banner) -->
+              <div class="mbb-hero-video">
+                <div class="mbb-video-shell">
+                  <div class="mbb-video-inner">
+                    <video
+                      id="mbb-explainer-video"
+                      class="mbb-video-player"
+                      controls
+                      playsinline
+                      preload="metadata"
+                      aria-label="Manifestation Blueprint Bootcamp Explainer Video"
+                    >
+                      <source src="/assets/Videos/bootcamp%20explainer%20video.mp4#t=0.1" type="video/mp4" />
+                      Your browser does not support HTML5 video playback.
+                    </video>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Event Description (Aligned Below Video) -->
+              <div class="mbb-hero-intro">
+                <div class="mbb-hero-description space-y-3">
+                  <p>Have you ever wondered why you know what you want, practise manifestation techniques, repeat affirmations and visualise your dreams… yet struggle to see the changes you desire?</p>
+                  <p class="text-white font-medium">What if manifestation is not just about what you think?</p>
+                  <p>What if it also involves what you feel, what you subconsciously believe, the inner state you cultivate and the actions you consistently take?</p>
+                  <p class="mbb-text-gold font-medium">Discover the five essential dimensions of conscious manifestation and create your own Personal Manifestation Blueprint in this exclusive 2-hour live online experience.</p>
+                </div>
+              </div>
+
+              <!-- 4. Resized Event Banner (Below Event Description, Original 3:1 Aspect Ratio) -->
+              <div class="mbb-hero-banner">
+                <div class="mbb-banner-frame">
+                  <img
+                    src="/assets/Manifestation%20Blueprint%20Bootcamp%20Banner.png"
+                    alt="Manifestation Blueprint Bootcamp — Stop Wishing. Start Creating. With Raagesh Ambattu on 16 December 2026 at 8:00 PM IST"
+                    width="2172"
+                    height="724"
+                    fetchpriority="high"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+
+              <!-- 5. Hero Registration Form (Directly Inside Hero Section) -->
+              <div class="mbb-hero-form w-full">
+                <div id="register" class="mbb-form-card scroll-mt-28">
+                  <div class="mbb-form-topbar"></div>
+                  <div class="p-6 sm:p-7 lg:p-8 text-left">
+                    <div class="space-y-2 mb-5">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="mbb-pill-gold-solid">16 DEC 2026 · 8:00 PM IST</span>
+                        <span class="text-xs font-semibold mbb-text-azure">2 Hours Live on Zoom</span>
+                      </div>
+                      <h2 class="mbb-form-title pt-1">
+                        RESERVE YOUR SEAT – ₹99 ONLY
+                      </h2>
+                      <p class="text-xs sm:text-sm mbb-text-soft leading-relaxed">
+                        Take the first step towards understanding the five pillars of manifestation.
+                      </p>
+                    </div>
+
+                    <div id="mbb-form-general-alert" role="alert" aria-live="polite" class="hidden mbb-form-alert mb-4"></div>
+
+                    <form id="mbb-registration-form" novalidate class="space-y-4">
+                      <input type="text" name="website_url_check" class="hidden" tabindex="-1" autocomplete="off" style="display:none!important;" aria-hidden="true" />
+
+                      <div>
+                        <label for="fullName" class="mbb-label">Full Name <span class="mbb-text-rose">*</span></label>
+                        <input
+                          id="fullName"
+                          name="fullName"
+                          type="text"
+                          placeholder="Enter your full name"
+                          aria-required="true"
+                          aria-invalid="false"
+                          autocomplete="name"
+                          autocapitalize="words"
+                          spellcheck="false"
+                          class="mbb-input"
+                          required
+                        />
+                        <p id="fullName-error" class="hidden mbb-field-error"></p>
+                      </div>
+
+                      <div>
+                        <label for="whatsapp" class="mbb-label">WhatsApp Number <span class="mbb-text-rose">*</span></label>
+                        <div class="flex gap-2">
+                          <select id="countryCode" name="countryCode" aria-label="Country calling code" class="mbb-select w-28 sm:w-32 shrink-0">
+                            <option value="+91">IN (+91)</option>
+                            <option value="+971">UAE (+971)</option>
+                            <option value="+968">OM (+968)</option>
+                            <option value="+974">QA (+974)</option>
+                            <option value="+965">KW (+965)</option>
+                            <option value="+966">SA (+966)</option>
+                            <option value="+973">BH (+973)</option>
+                            <option value="+44">UK (+44)</option>
+                            <option value="+1">US/CA (+1)</option>
+                            <option value="+65">SG (+65)</option>
+                            <option value="+60">MY (+60)</option>
+                            <option value="+61">AU (+61)</option>
+                            <option value="+49">DE (+49)</option>
+                            <option value="+353">IE (+353)</option>
+                          </select>
+                          <input
+                            id="whatsapp"
+                            name="whatsapp"
+                            type="tel"
+                            placeholder="Enter WhatsApp number"
+                            aria-required="true"
+                            aria-invalid="false"
+                            autocomplete="tel"
+                            inputmode="tel"
+                            class="mbb-input flex-1"
+                            required
+                          />
+                        </div>
+                        <p id="whatsapp-error" class="hidden mbb-field-error"></p>
+                      </div>
+
+                      <div>
+                        <label for="email" class="mbb-label">Email Address <span class="mbb-text-rose">*</span></label>
+                        <input
+                          id="email"
+                          name="email"
+                          type="email"
+                          placeholder="name@example.com"
+                          aria-required="true"
+                          aria-invalid="false"
+                          autocomplete="email"
+                          inputmode="email"
+                          autocapitalize="off"
+                          spellcheck="false"
+                          class="mbb-input"
+                          required
+                        />
+                        <p id="email-error" class="hidden mbb-field-error"></p>
+                      </div>
+
+                      <div>
+                        <label for="city" class="mbb-label">City <span class="mbb-text-rose">*</span></label>
+                        <input
+                          id="city"
+                          name="city"
+                          type="text"
+                          placeholder="Enter your city"
+                          aria-required="true"
+                          aria-invalid="false"
+                          autocomplete="address-level2"
+                          autocapitalize="words"
+                          spellcheck="false"
+                          class="mbb-input"
+                          required
+                        />
+                        <p id="city-error" class="hidden mbb-field-error"></p>
+                      </div>
+
+                      <div class="pt-1">
+                        <label class="flex items-start gap-2.5 cursor-pointer select-none">
+                          <input id="whatsappConsent" name="whatsappConsent" type="checkbox" checked class="mbb-consent-check" />
+                          <span class="text-xs mbb-text-muted leading-snug">Send me the Zoom joining link and bootcamp reminders via WhatsApp.</span>
+                        </label>
+                      </div>
+
+                      <div class="pt-1 space-y-3">
+                        <button type="submit" id="mbb-hero-submit" class="mbb-cta-gold w-full">
+                          <span>RESERVE MY SEAT – PAY ₹99</span>
+                          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                        </button>
+
+                        <div class="mbb-form-bonus-box space-y-1">
+                          <p class="text-xs font-semibold mbb-text-gold">Includes Personal Manifestation Blueprint Digital Workbook</p>
+                          <p class="text-[11px] mbb-text-muted">Secure checkout powered by Razorpay · <a href="/privacy" class="mbb-text-azure underline hover:text-white">Privacy Policy</a></p>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             PROBLEM IDENTIFICATION SECTION
+             =================================================================== -->
+        <section class="mbb-sec-problem py-20 sm:py-24">
+          <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12 text-left">
+            <div data-reveal="fade-up" class="max-w-3xl space-y-4">
+              <div class="mbb-eyebrow">
+                <span class="mbb-eyebrow-line"></span>
+                <span>The Deeper Question</span>
+              </div>
+              <h2 class="mbb-section-title text-2xl sm:text-3xl lg:text-4xl">
+                YOU KNOW WHAT YOU WANT. <span class="mbb-gold-text">BUT DO YOU KNOW WHAT IS HOLDING YOU BACK?</span>
+              </h2>
+            </div>
+
+            <!-- Desire Cards -->
+            <div data-stagger="80" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div class="mbb-card p-6 space-y-3">
+                <div class="mbb-icon-tile mbb-icon-tile--gold">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M9.5 9.5c.5-1 1.5-1.5 2.5-1.5 1.5 0 2.5.8 2.5 2 0 1.4-1.3 2-2.5 2.3-1.2.3-2.5.9-2.5 2.2 0 1.2 1 2 2.5 2 1 0 2-.5 2.5-1.5"></path><path d="M12 6.5v11"></path></svg>
+                </div>
+                <h3 class="text-base font-bold text-white">Financial Abundance</h3>
+                <p class="text-sm mbb-text-soft leading-relaxed">You want financial abundance.</p>
+              </div>
+
+              <div class="mbb-card p-6 space-y-3">
+                <div class="mbb-icon-tile mbb-icon-tile--azure">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                </div>
+                <h3 class="text-base font-bold text-white">Fulfilling Relationships</h3>
+                <p class="text-sm mbb-text-soft leading-relaxed">You want fulfilling relationships.</p>
+              </div>
+
+              <div class="mbb-card p-6 space-y-3">
+                <div class="mbb-icon-tile mbb-icon-tile--emerald">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                </div>
+                <h3 class="text-base font-bold text-white">Health &amp; Happiness</h3>
+                <p class="text-sm mbb-text-soft leading-relaxed">You want better health and happiness.</p>
+              </div>
+
+              <div class="mbb-card p-6 space-y-3">
+                <div class="mbb-icon-tile mbb-icon-tile--gold">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></svg>
+                </div>
+                <h3 class="text-base font-bold text-white">Success &amp; Freedom</h3>
+                <p class="text-sm mbb-text-soft leading-relaxed">You want professional success, personal freedom and a meaningful life.</p>
+              </div>
+            </div>
+
+            <!-- What You Have Tried vs What May Be Happening Beneath -->
+            <div data-reveal="fade-up" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              <div class="lg:col-span-5 mbb-card p-6 sm:p-8 space-y-5 flex flex-col justify-between">
+                <div class="space-y-4">
+                  <span class="text-xs font-bold uppercase tracking-widest mbb-text-azure block">The Effort You’ve Put In</span>
+                  <h3 class="mbb-serif text-xl sm:text-2xl text-white">You have tried different manifestation techniques.</h3>
+                  <ul class="space-y-2.5 text-sm mbb-text-soft">
+                    <li class="flex items-center gap-2.5"><span class="mbb-dot-gold"></span><span>You have written affirmations.</span></li>
+                    <li class="flex items-center gap-2.5"><span class="mbb-dot-gold"></span><span>You have created vision boards.</span></li>
+                    <li class="flex items-center gap-2.5"><span class="mbb-dot-gold"></span><span>You have practised gratitude.</span></li>
+                    <li class="flex items-center gap-2.5"><span class="mbb-dot-gold"></span><span>You have visualised your dream life.</span></li>
+                  </ul>
+                </div>
+                <div class="pt-4 mbb-pillar-footer">
+                  <p class="text-sm font-semibold mbb-text-gold">But sometimes, despite all these efforts, you feel as though something is missing.</p>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 mbb-card p-6 sm:p-8 space-y-5 flex flex-col justify-between">
+                <div class="space-y-4">
+                  <span class="text-xs font-bold uppercase tracking-widest mbb-text-gold block">Why Something Feels Missing</span>
+                  <div class="space-y-4">
+                    <div class="mbb-sub-inset flex items-start gap-3">
+                      <span class="mbb-num-chip">01</span>
+                      <p class="text-sm text-[#E6F2FF] leading-relaxed">Perhaps you are focusing only on what you consciously desire without understanding the deeper patterns influencing your choices and behaviour.</p>
+                    </div>
+                    <div class="mbb-sub-inset flex items-start gap-3">
+                      <span class="mbb-num-chip">02</span>
+                      <p class="text-sm text-[#E6F2FF] leading-relaxed">Perhaps your thoughts say YES, while your inner beliefs are filled with doubt.</p>
+                    </div>
+                    <div class="mbb-sub-inset flex items-start gap-3">
+                      <span class="mbb-num-chip">03</span>
+                      <p class="text-sm text-[#E6F2FF] leading-relaxed">Perhaps you are waiting for change without taking the actions that support it.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Strong Concluding Statement -->
+            <div data-reveal="fade-up" class="mbb-concluding-banner space-y-3">
+              <p class="mbb-concluding-quote">
+                Manifestation requires more than simply wishing for something. It calls for greater awareness, alignment and intentional action.
+              </p>
+              <p class="text-sm sm:text-base font-bold uppercase tracking-wider mbb-text-gold">
+                And that's exactly what we are going to explore.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             FIVE PILLARS OF MANIFESTATION
+             =================================================================== -->
+        <section class="mbb-sec-pillars py-20 sm:py-28">
+          <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12 text-left">
+            <div data-reveal="fade-up" class="max-w-3xl space-y-4">
+              <div class="mbb-eyebrow">
+                <span class="mbb-eyebrow-line"></span>
+                <span>The Core Framework</span>
+              </div>
+              <h2 class="mbb-section-title text-2xl sm:text-3xl lg:text-4xl">
+                DISCOVER THE <span class="mbb-gold-text">5 PILLARS OF MANIFESTATION</span>
+              </h2>
+              <p class="text-sm sm:text-base mbb-text-soft leading-relaxed">
+                A complete framework to understand the relationship between your inner world and the life you are consciously working towards.
+              </p>
+            </div>
+
+            <div data-stagger="80" class="mbb-pillars-grid">
+              <!-- Pillar 01 -->
+              <article class="mbb-pillar-card mbb-pillar-item">
+                <div class="space-y-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="mbb-pillar-badge">PILLAR 01 · THOUGHTS</span>
+                    <span class="text-xs font-bold mbb-text-azure">Mindset</span>
+                  </div>
+                  <div>
+                    <h3 class="mbb-serif text-2xl text-white">THOUGHTS</h3>
+                    <p class="text-xs font-bold uppercase tracking-wider mbb-text-gold mt-1">The Power of Your Mind</p>
+                  </div>
+                  <div class="space-y-2.5 text-sm mbb-text-soft leading-relaxed">
+                    <p>Your thoughts influence what you notice, how you interpret situations and the decisions you make.</p>
+                    <p>Discover how to recognise repetitive thought patterns, develop a more empowering mindset and direct your attention towards possibilities.</p>
+                  </div>
+                </div>
+                <div class="mbb-pillar-footer space-y-2.5">
+                  <span class="text-[11px] font-bold uppercase tracking-widest mbb-text-azure block">Explore:</span>
+                  <ul class="space-y-2 text-xs sm:text-sm text-[#E6F2FF]">
+                    <li class="flex items-start gap-2"><span class="mbb-text-gold font-bold">✓</span><span>The role of conscious thinking in manifestation.</span></li>
+                    <li class="flex items-start gap-2"><span class="mbb-text-gold font-bold">✓</span><span>Identifying repetitive and limiting thought patterns.</span></li>
+                    <li class="flex items-start gap-2"><span class="mbb-text-gold font-bold">✓</span><span>Developing a possibility-oriented mindset.</span></li>
+                    <li class="flex items-start gap-2"><span class="mbb-text-gold font-bold">✓</span><span>Creating intentional thoughts that support your goals.</span></li>
+                  </ul>
+                </div>
+              </article>
+
+              <!-- Pillar 02 -->
+              <article class="mbb-pillar-card mbb-pillar-item">
+                <div class="space-y-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="mbb-pillar-badge">PILLAR 02 · EMOTIONS</span>
+                    <span class="text-xs font-bold mbb-text-azure">Alignment</span>
+                  </div>
+                  <div>
+                    <h3 class="mbb-serif text-2xl text-white">EMOTIONS</h3>
+                    <p class="text-xs font-bold uppercase tracking-wider mbb-text-gold mt-1">The Feeling Behind Your Desires</p>
+                  </div>
+                  <div class="space-y-2.5 text-sm mbb-text-soft leading-relaxed">
+                    <p>You may know exactly what you want, but how do you feel when you think about receiving it?</p>
+                    <p>Fear, guilt, insecurity and self-doubt can influence the way you respond to opportunities and challenges.</p>
+                    <p>Explore emotional awareness and learn to cultivate emotional states that support your intentions.</p>
+                  </div>
+                </div>
+                <div class="mbb-pillar-footer space-y-2.5">
+                  <span class="text-[11px] font-bold uppercase tracking-widest mbb-text-azure block">Explore:</span>
+                  <ul class="space-y-2 text-xs sm:text-sm text-[#E6F2FF]">
+                    <li class="flex items-start gap-2"><span class="mbb-text-gold font-bold">✓</span><span>Understanding emotional patterns.</span></li>
+                    <li class="flex items-start gap-2"><span class="mbb-text-gold font-bold">✓</span><span>Recognising fear, resistance and self-doubt.</span></li>
+                    <li class="flex items-start gap-2"><span class="mbb-text-gold font-bold">✓</span><span>Emotional awareness and self-regulation.</span></li>
+                    <li class="flex items-start gap-2"><span class="mbb-text-gold font-bold">✓</span><span>Building a healthier relationship with your desires.</span></li>
+                  </ul>
+                </div>
+              </article>
+
+              <!-- Pillar 03 -->
+              <article class="mbb-pillar-card mbb-pillar-item">
+                <div class="space-y-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="mbb-pillar-badge">PILLAR 03 · SUBCONSCIOUS</span>
+                    <span class="text-xs font-bold mbb-text-azure">Conditioning</span>
+                  </div>
+                  <div>
+                    <h3 class="mbb-serif text-2xl text-white">SUBCONSCIOUS</h3>
+                    <p class="text-xs font-bold uppercase tracking-wider mbb-text-gold mt-1">The Beliefs Beneath the Surface</p>
+                  </div>
+                  <div class="space-y-2.5 text-sm mbb-text-soft leading-relaxed">
+                    <p>Your conscious mind may desire success, abundance and happiness. But what happens when deeply held beliefs contradict those desires?</p>
+                    <p>Discover how past experiences, conditioning and repeated messages can influence your beliefs and everyday behaviour.</p>
+                  </div>
+                </div>
+                <div class="mbb-pillar-footer space-y-2.5">
+                  <span class="text-[11px] font-bold uppercase tracking-widest mbb-text-azure block">Explore:</span>
+                  <ul class="space-y-2 text-xs sm:text-sm text-[#E6F2FF]">
+                    <li class="flex items-start gap-2"><span class="mbb-text-gold font-bold">✓</span><span>Conscious mind versus subconscious conditioning.</span></li>
+                    <li class="flex items-start gap-2"><span class="mbb-text-gold font-bold">✓</span><span>Identifying limiting beliefs.</span></li>
+                    <li class="flex items-start gap-2"><span class="mbb-text-gold font-bold">✓</span><span>Understanding how repeated thoughts become familiar patterns.</span></li>
+                    <li class="flex items-start gap-2"><span class="mbb-text-gold font-bold">✓</span><span>Practical approaches to subconscious reprogramming.</span></li>
+                  </ul>
+                </div>
+              </article>
+
+              <!-- Pillar 04 -->
+              <article class="mbb-pillar-card mbb-pillar-item mbb-pillar-item--wide">
+                <div class="space-y-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="mbb-pillar-badge">PILLAR 04 · ENERGY</span>
+                    <span class="text-xs font-bold mbb-text-azure">Presence</span>
+                  </div>
+                  <div>
+                    <h3 class="mbb-serif text-2xl text-white">ENERGY</h3>
+                    <p class="text-xs font-bold uppercase tracking-wider mbb-text-gold mt-1">Your Inner State Matters</p>
+                  </div>
+                  <div class="space-y-2.5 text-sm mbb-text-soft leading-relaxed">
+                    <p>The way you show up in life matters.</p>
+                    <p>Your emotional state, attention, self-awareness and daily habits influence how you experience the world and respond to opportunities.</p>
+                    <p>Explore how to cultivate a more balanced, intentional and empowered inner state.</p>
+                  </div>
+                </div>
+                <div class="mbb-pillar-footer space-y-2.5">
+                  <span class="text-[11px] font-bold uppercase tracking-widest mbb-text-azure block">Explore:</span>
+                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-[#E6F2FF]">
+                    <li class="flex items-start gap-2"><span class="mbb-text-gold font-bold">✓</span><span>Understanding your emotional and mental state.</span></li>
+                    <li class="flex items-start gap-2"><span class="mbb-text-gold font-bold">✓</span><span>Awareness of your personal energy.</span></li>
+                    <li class="flex items-start gap-2"><span class="mbb-text-gold font-bold">✓</span><span>Developing inner balance.</span></li>
+                    <li class="flex items-start gap-2"><span class="mbb-text-gold font-bold">✓</span><span>Cultivating the qualities of the person you want to become.</span></li>
+                  </ul>
+                </div>
+              </article>
+
+              <!-- Pillar 05 -->
+              <article class="mbb-pillar-card mbb-pillar-item mbb-pillar-item--wide">
+                <div class="space-y-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="mbb-pillar-badge">PILLAR 05 · ACTION</span>
+                    <span class="text-xs font-bold mbb-text-azure">Execution</span>
+                  </div>
+                  <div>
+                    <h3 class="mbb-serif text-2xl text-white">ACTION</h3>
+                    <p class="text-xs font-bold uppercase tracking-wider mbb-text-gold mt-1">Turn Your Intentions into Reality</p>
+                  </div>
+                  <div class="space-y-2.5 text-sm mbb-text-soft leading-relaxed">
+                    <p>Manifestation is not about sitting back and waiting for everything to happen.</p>
+                    <p>Your intentions need direction. Your vision needs commitment. Your dreams need meaningful action.</p>
+                    <p>Discover how to connect your intentions with practical steps and consistent behaviour.</p>
+                  </div>
+                </div>
+                <div class="mbb-pillar-footer space-y-2.5">
+                  <span class="text-[11px] font-bold uppercase tracking-widest mbb-text-azure block">Explore:</span>
+                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-[#E6F2FF]">
+                    <li class="flex items-start gap-2"><span class="mbb-text-gold font-bold">✓</span><span>The importance of intentional action.</span></li>
+                    <li class="flex items-start gap-2"><span class="mbb-text-gold font-bold">✓</span><span>Moving beyond procrastination.</span></li>
+                    <li class="flex items-start gap-2"><span class="mbb-text-gold font-bold">✓</span><span>Developing consistency.</span></li>
+                    <li class="flex items-start gap-2"><span class="mbb-text-gold font-bold">✓</span><span>Creating an action-oriented manifestation practice.</span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             WHAT WILL YOU EXPERIENCE?
+             =================================================================== -->
+        <section class="mbb-sec-experience py-20 sm:py-24">
+          <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12 text-left">
+            <div data-reveal="fade-up" class="max-w-3xl space-y-4">
+              <div class="mbb-eyebrow">
+                <span class="mbb-eyebrow-line"></span>
+                <span>Inside the 2-Hour Live Session</span>
+              </div>
+              <h2 class="mbb-section-title text-2xl sm:text-3xl lg:text-4xl">
+                WHAT WILL YOU EXPERIENCE <span class="mbb-gold-text">INSIDE THE BOOTCAMP?</span>
+              </h2>
+              <div class="space-y-2.5 text-sm sm:text-base mbb-text-soft leading-relaxed">
+                <p>This is not designed to be just another information-heavy webinar.</p>
+                <p>It is an opportunity to explore your inner patterns, understand manifestation from a broader perspective and begin developing your own practical framework.</p>
+                <p class="mbb-text-gold font-semibold pt-1">During this 2-hour experience, you will:</p>
+              </div>
+            </div>
+
+            <div data-stagger="70" class="mbb-experience-grid">
+              <div class="mbb-card p-6 flex items-start gap-4">
+                <div class="mbb-icon-tile mbb-icon-tile--gold font-bold text-sm">01</div>
+                <div class="space-y-1">
+                  <h3 class="text-base font-bold text-white leading-snug">Understand the five pillars of manifestation.</h3>
+                  <p class="text-xs mbb-text-muted">Gain a clear, structured view of how your inner and outer dimensions work together.</p>
+                </div>
+              </div>
+
+              <div class="mbb-card p-6 flex items-start gap-4">
+                <div class="mbb-icon-tile mbb-icon-tile--azure font-bold text-sm">02</div>
+                <div class="space-y-1">
+                  <h3 class="text-base font-bold text-white leading-snug">Explore the connection between thoughts, emotions and subconscious beliefs.</h3>
+                  <p class="text-xs mbb-text-muted">See how conscious goals interact with deeper mental and emotional conditioning.</p>
+                </div>
+              </div>
+
+              <div class="mbb-card p-6 flex items-start gap-4">
+                <div class="mbb-icon-tile mbb-icon-tile--gold font-bold text-sm">03</div>
+                <div class="space-y-1">
+                  <h3 class="text-base font-bold text-white leading-snug">Identify patterns that may be influencing your manifestation journey.</h3>
+                  <p class="text-xs mbb-text-muted">Spot subtle resistance, self-doubt, and recurring habits with calm awareness.</p>
+                </div>
+              </div>
+
+              <div class="mbb-card p-6 flex items-start gap-4">
+                <div class="mbb-icon-tile mbb-icon-tile--azure font-bold text-sm">04</div>
+                <div class="space-y-1">
+                  <h3 class="text-base font-bold text-white leading-snug">Discover the importance of emotional awareness and inner alignment.</h3>
+                  <p class="text-xs mbb-text-muted">Learn why how you feel about your desires shapes your daily energy and openness.</p>
+                </div>
+              </div>
+
+              <div class="mbb-card p-6 flex items-start gap-4">
+                <div class="mbb-icon-tile mbb-icon-tile--gold font-bold text-sm">05</div>
+                <div class="space-y-1">
+                  <h3 class="text-base font-bold text-white leading-snug">Understand why intentional action matters.</h3>
+                  <p class="text-xs mbb-text-muted">Bridge the gap between inner vision and grounded, consistent everyday action.</p>
+                </div>
+              </div>
+
+              <div class="mbb-card p-6 flex items-start gap-4">
+                <div class="mbb-icon-tile mbb-icon-tile--azure font-bold text-sm">06</div>
+                <div class="space-y-1">
+                  <h3 class="text-base font-bold text-white leading-snug">Experience a guided manifestation exercise.</h3>
+                  <p class="text-xs mbb-text-muted">Take part in a live guided reflection and alignment practice led by Raagesh Ambattu.</p>
+                </div>
+              </div>
+
+              <div class="mbb-card mbb-experience-card--span mbb-experience-highlight p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-4">
+                  <div class="mbb-icon-tile mbb-icon-tile--solid-gold">07</div>
+                  <div class="space-y-1">
+                    <h3 class="text-lg font-bold text-white leading-snug">Begin creating your personal Manifestation Blueprint.</h3>
+                    <p class="text-xs sm:text-sm mbb-text-soft">Walk away with your own structured clarity framework supported by the digital workbook.</p>
+                  </div>
+                </div>
+                <a href="https://rzp.io/rzp/78Wggrn" data-razorpay-cta data-location-tag="experience_section" class="mbb-cta-gold shrink-0 text-xs sm:text-sm px-5 py-3">
+                  <span>Reserve Seat – ₹99</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             EXCLUSIVE BONUS WORKBOOK
+             =================================================================== -->
+        <section class="mbb-sec-workbook py-20 sm:py-28">
+          <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12 text-left">
+            <div data-reveal="fade-up" class="mbb-workbook-header">
+              <div class="max-w-3xl space-y-4">
+                <div class="mbb-pill-gold">
+                  YOUR EXCLUSIVE BONUS
+                </div>
+                <h2 class="mbb-section-title text-2xl sm:text-3xl lg:text-4xl">
+                  PERSONAL MANIFESTATION <span class="mbb-gold-text">BLUEPRINT WORKBOOK</span>
+                </h2>
+                <div class="space-y-2 text-sm sm:text-base mbb-text-soft leading-relaxed">
+                  <p>Your manifestation journey doesn't end when the bootcamp ends.</p>
+                  <p>Every registered participant receives a specially designed digital workbook to help put the concepts into practice.</p>
+                  <p class="text-white font-medium">This is not just a collection of affirmations. It is a personal reflection and action-planning resource.</p>
+                </div>
+              </div>
+              <div class="shrink-0">
+                <div class="mbb-workbook-included-badge">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mbb-text-gold shrink-0" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                  <div>
+                    <span class="text-[10px] uppercase tracking-widest mbb-text-gold font-bold block">Included With Registration</span>
+                    <span class="text-xs font-bold text-white">Digital Workbook Included Free</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-6">
+              <h3 class="text-sm font-bold uppercase tracking-widest mbb-text-azure">WHAT'S INSIDE YOUR WORKBOOK?</h3>
+
+              <div data-stagger="60" class="mbb-workbook-grid">
+                <div class="mbb-workbook-card">
+                  <span class="text-xs mbb-font-extrabold tracking-widest mbb-text-gold">01</span>
+                  <h4 class="text-base font-bold text-white">MY LIFE VISION</h4>
+                  <p class="text-xs sm:text-sm mbb-text-soft leading-relaxed">Get clarity about what you truly desire.</p>
+                </div>
+
+                <div class="mbb-workbook-card">
+                  <span class="text-xs mbb-font-extrabold tracking-widest mbb-text-gold">02</span>
+                  <h4 class="text-base font-bold text-white">THOUGHTS AUDIT</h4>
+                  <p class="text-xs sm:text-sm mbb-text-soft leading-relaxed">Recognise repetitive thinking patterns and develop more supportive thoughts.</p>
+                </div>
+
+                <div class="mbb-workbook-card">
+                  <span class="text-xs mbb-font-extrabold tracking-widest mbb-text-gold">03</span>
+                  <h4 class="text-base font-bold text-white">EMOTIONAL AWARENESS</h4>
+                  <p class="text-xs sm:text-sm mbb-text-soft leading-relaxed">Understand your emotional responses and identify what needs attention.</p>
+                </div>
+
+                <div class="mbb-workbook-card">
+                  <span class="text-xs mbb-font-extrabold tracking-widest mbb-text-gold">04</span>
+                  <h4 class="text-base font-bold text-white">SUBCONSCIOUS BELIEF DISCOVERY</h4>
+                  <p class="text-xs sm:text-sm mbb-text-soft leading-relaxed">Explore beliefs that may be influencing your choices and behaviour.</p>
+                </div>
+
+                <div class="mbb-workbook-card">
+                  <span class="text-xs mbb-font-extrabold tracking-widest mbb-text-gold">05</span>
+                  <h4 class="text-base font-bold text-white">ENERGY &amp; IDENTITY</h4>
+                  <p class="text-xs sm:text-sm mbb-text-soft leading-relaxed">Identify the qualities and habits you want to cultivate.</p>
+                </div>
+
+                <div class="mbb-workbook-card">
+                  <span class="text-xs mbb-font-extrabold tracking-widest mbb-text-gold">06</span>
+                  <h4 class="text-base font-bold text-white">INSPIRED ACTION PLANNER</h4>
+                  <p class="text-xs sm:text-sm mbb-text-soft leading-relaxed">Turn your intentions into practical next steps.</p>
+                </div>
+
+                <div class="mbb-workbook-card">
+                  <span class="text-xs mbb-font-extrabold tracking-widest mbb-text-gold">07</span>
+                  <h4 class="text-base font-bold text-white">PERSONAL MANIFESTATION BLUEPRINT</h4>
+                  <p class="text-xs sm:text-sm mbb-text-soft leading-relaxed">Bring all five pillars together into one personal framework.</p>
+                </div>
+
+                <div class="mbb-workbook-card">
+                  <span class="text-xs mbb-font-extrabold tracking-widest mbb-text-gold">08</span>
+                  <h4 class="text-base font-bold text-white">SEVEN-DAY STARTER TRACKER</h4>
+                  <p class="text-xs sm:text-sm mbb-text-soft leading-relaxed">Continue your practice after the bootcamp.</p>
+                </div>
+              </div>
+
+              <div data-reveal="fade-up" class="mbb-workbook-note flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p class="text-sm sm:text-base text-white font-medium">A practical resource you can revisit, update and use throughout your journey.</p>
+                <span class="text-xs font-bold uppercase tracking-wider mbb-text-gold shrink-0">Included Free With ₹99 Registration</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             WHO IS THIS BOOTCAMP FOR?
+             =================================================================== -->
+        <section class="mbb-sec-audience py-20 sm:py-24">
+          <div class="max-w-5xl mx-auto px-5 sm:px-8 space-y-10 text-left">
+            <div data-reveal="fade-up" class="max-w-2xl space-y-3">
+              <div class="mbb-eyebrow">
+                <span class="mbb-eyebrow-line"></span>
+                <span>Who Should Attend</span>
+              </div>
+              <h2 class="mbb-section-title text-2xl sm:text-3xl lg:text-4xl">
+                WHO IS THIS <span class="mbb-gold-text">BOOTCAMP FOR?</span>
+              </h2>
+              <p class="text-sm sm:text-base mbb-text-soft leading-relaxed">
+                This experience is designed for both beginners and those who have already explored manifestation.
+              </p>
+            </div>
+
+            <div data-stagger="90" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+              <div class="mbb-card p-7 sm:p-8 space-y-5 flex flex-col justify-between">
+                <div class="space-y-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="mbb-pillar-badge">CARD 01</span>
+                    <span class="text-xs font-semibold mbb-text-azure">Starting Fresh</span>
+                  </div>
+                  <h3 class="mbb-serif text-2xl text-white">IF YOU ARE A BEGINNER</h3>
+                  <ul class="space-y-3 text-sm mbb-text-soft">
+                    <li class="flex items-start gap-2.5"><span class="mbb-text-gold font-bold">✓</span><span>You want to understand how manifestation works.</span></li>
+                    <li class="flex items-start gap-2.5"><span class="mbb-text-gold font-bold">✓</span><span>You are curious about the Law of Attraction.</span></li>
+                    <li class="flex items-start gap-2.5"><span class="mbb-text-gold font-bold">✓</span><span>You want a structured introduction instead of randomly trying techniques.</span></li>
+                    <li class="flex items-start gap-2.5"><span class="mbb-text-gold font-bold">✓</span><span>You want to begin your personal transformation journey.</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="mbb-card p-7 sm:p-8 space-y-5 flex flex-col justify-between">
+                <div class="space-y-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="mbb-pillar-badge">CARD 02</span>
+                    <span class="text-xs font-semibold mbb-text-azure">Going Deeper</span>
+                  </div>
+                  <h3 class="mbb-serif text-2xl text-white">IF YOU ALREADY PRACTISE MANIFESTATION</h3>
+                  <ul class="space-y-3 text-sm mbb-text-soft">
+                    <li class="flex items-start gap-2.5"><span class="mbb-text-azure font-bold">✓</span><span>You have tried affirmations and visualisation but want a deeper understanding.</span></li>
+                    <li class="flex items-start gap-2.5"><span class="mbb-text-azure font-bold">✓</span><span>You want to explore subconscious beliefs.</span></li>
+                    <li class="flex items-start gap-2.5"><span class="mbb-text-azure font-bold">✓</span><span>You want to understand emotional alignment.</span></li>
+                    <li class="flex items-start gap-2.5"><span class="mbb-text-azure font-bold">✓</span><span>You want to connect your manifestation practices with consistent action.</span></li>
+                    <li class="flex items-start gap-2.5"><span class="mbb-text-azure font-bold">✓</span><span>You are ready to approach manifestation more consciously.</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div data-reveal="fade-up" class="mbb-audience-note">
+              <p class="text-sm sm:text-base font-semibold mbb-text-gold">
+                You don't need prior experience. All you need is an open mind and a willingness to explore.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             MEET YOUR MENTOR
+             =================================================================== -->
+        <section class="mbb-sec-mentor py-20 sm:py-28">
+          <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+              <div class="lg:col-span-5 flex justify-center order-2 lg:order-1">
+                <div data-reveal="fade-up" class="w-full max-w-[380px]">
+                  <div class="mbb-mentor-frame">
+                    <img
+                      src="/assets/Images/RAAGESH-AMBATTU-24-1.png"
+                      alt="Raagesh Ambattu — The Inner Awakener"
+                      loading="lazy"
+                      class="w-full h-auto object-cover object-top"
+                    />
+                    <div class="mbb-mentor-caption">
+                      <span class="text-[11px] uppercase tracking-widest mbb-text-gold font-bold block">THE INNER AWAKENER</span>
+                      <h3 class="mbb-serif text-xl text-white mt-1">RAAGESH AMBATTU</h3>
+                      <p class="text-xs mbb-text-azure mt-1">Manifestation Coach | Healer | Transformation Mentor</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 space-y-5 text-left order-1 lg:order-2">
+                <div data-reveal="fade-up" class="space-y-4">
+                  <div class="mbb-eyebrow">
+                    <span class="mbb-eyebrow-line"></span>
+                    <span>MEET YOUR MENTOR</span>
+                  </div>
+                  <div>
+                    <h2 class="mbb-section-title text-3xl sm:text-4xl">
+                      RAAGESH AMBATTU
+                    </h2>
+                    <p class="text-sm font-bold uppercase tracking-widest mbb-text-gold mt-1">THE INNER AWAKENER</p>
+                    <p class="text-xs sm:text-sm font-semibold mbb-text-azure mt-1">Manifestation Coach | Healer | Transformation Mentor</p>
+                  </div>
+
+                  <div class="space-y-3.5 text-sm sm:text-base mbb-text-soft leading-relaxed pt-1">
+                    <p>I believe that meaningful transformation begins from within.</p>
+                    <p>Over the years, my work has centred around helping people explore their inner world through manifestation practices, Law of Attraction principles, meditation, healing and subconscious programming.</p>
+                    <p>Through my sessions and transformational experiences, I encourage people to look beyond surface-level motivation and develop a deeper understanding of their thoughts, emotions, beliefs and behaviours.</p>
+                    <p>My approach brings together inner awareness, emotional healing, subconscious exploration and intentional action.</p>
+                    <p>I created Manifestation Blueprint Bootcamp to bring these dimensions together in one structured experience.</p>
+                  </div>
+
+                  <div class="mbb-mentor-quote-box space-y-2">
+                    <span class="text-[11px] font-bold uppercase tracking-widest mbb-text-azure block">My intention is simple:</span>
+                    <p class="mbb-serif text-lg sm:text-xl text-white leading-snug">
+                      Help you understand yourself better, become more conscious of your choices and create a clearer direction towards the life you desire.
+                    </p>
+                    <p class="text-sm mbb-text-soft pt-1">Join me for this special experience.</p>
+                    <p class="text-xs font-bold uppercase tracking-wider mbb-text-gold pt-1">— Raagesh Ambattu · The Inner Awakener</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             REGISTRATION AND INVESTMENT
+             =================================================================== -->
+        <section class="mbb-sec-investment py-20 sm:py-28">
+          <div class="max-w-4xl mx-auto px-5 sm:px-8">
+            <div data-reveal="fade-up" class="mbb-investment-card">
+              <div class="mbb-form-topbar"></div>
+              <div class="p-7 sm:p-10 lg:p-12 space-y-8 text-left">
+                <div class="text-center space-y-3">
+                  <div class="mbb-eyebrow justify-center">
+                    <span class="mbb-eyebrow-line"></span>
+                    <span>YOUR INVESTMENT IN YOURSELF</span>
+                    <span class="mbb-eyebrow-line"></span>
+                  </div>
+                  <h2 class="mbb-section-title text-2xl sm:text-3xl lg:text-4xl">
+                    MANIFESTATION BLUEPRINT BOOTCAMP
+                  </h2>
+                  <p class="text-sm sm:text-base mbb-text-azure font-semibold">A complete 2-hour live online experience.</p>
+                </div>
+
+                <div class="mbb-invest-grid">
+                  <div class="mbb-invest-includes space-y-4">
+                    <span class="text-xs font-bold uppercase tracking-widest mbb-text-gold block">YOUR REGISTRATION INCLUDES:</span>
+                    <ul class="space-y-3 text-sm text-[#E6F2FF]">
+                      <li class="flex items-start gap-2.5"><span class="mbb-text-gold font-bold">✓</span><span>Access to the live Zoom bootcamp.</span></li>
+                      <li class="flex items-start gap-2.5"><span class="mbb-text-gold font-bold">✓</span><span>Learning experience covering all five pillars.</span></li>
+                      <li class="flex items-start gap-2.5"><span class="mbb-text-gold font-bold">✓</span><span>Practical reflection and manifestation exercises.</span></li>
+                      <li class="flex items-start gap-2.5"><span class="mbb-text-gold font-bold">✓</span><span>Guided manifestation experience.</span></li>
+                      <li class="flex items-start gap-2.5"><span class="mbb-text-gold font-bold">✓</span><span>Personal Manifestation Blueprint Digital Workbook.</span></li>
+                    </ul>
+                  </div>
+
+                  <div class="mbb-invest-price-col space-y-4">
+                    <div class="space-y-1.5">
+                      <span class="text-[11px] font-bold uppercase tracking-widest mbb-text-azure block">Registration Fee</span>
+                      <div class="mbb-serif text-4xl sm:text-5xl font-bold mbb-gold-text">₹99 ONLY</div>
+                    </div>
+                    <div class="space-y-1.5 text-xs sm:text-sm mbb-text-soft leading-relaxed">
+                      <p class="font-semibold text-white">No complicated packages. No expensive commitment.</p>
+                      <p>Just an opportunity to invest in your understanding of manifestation and your personal growth.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Event Details Summary Strip -->
+                <div class="mbb-invest-details-strip">
+                  <div>
+                    <span class="text-[10px] uppercase tracking-widest mbb-text-azure font-bold block">Date</span>
+                    <span class="text-xs sm:text-sm font-bold text-white">16 December 2026</span>
+                  </div>
+                  <div>
+                    <span class="text-[10px] uppercase tracking-widest mbb-text-azure font-bold block">Time</span>
+                    <span class="text-xs sm:text-sm font-bold text-white">8:00 PM IST</span>
+                  </div>
+                  <div>
+                    <span class="text-[10px] uppercase tracking-widest mbb-text-azure font-bold block">Duration</span>
+                    <span class="text-xs sm:text-sm font-bold text-white">2 Hours</span>
+                  </div>
+                  <div>
+                    <span class="text-[10px] uppercase tracking-widest mbb-text-azure font-bold block">Platform</span>
+                    <span class="text-xs sm:text-sm font-bold text-white">Zoom – Live Online</span>
+                  </div>
+                  <div class="mbb-invest-detail-bonus">
+                    <span class="text-[10px] uppercase tracking-widest mbb-text-gold font-bold block">Bonus</span>
+                    <span class="text-xs font-bold mbb-text-gold">Personal Manifestation Blueprint Workbook</span>
+                  </div>
+                </div>
+
+                <div class="text-center space-y-3 pt-1">
+                  <a href="https://rzp.io/rzp/78Wggrn" data-razorpay-cta data-location-tag="investment_section" class="mbb-cta-gold w-full sm:w-auto px-9 py-4 text-sm sm:text-base">
+                    <span>YES! I WANT TO JOIN THE BOOTCAMP</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                  </a>
+                  <p class="text-xs mbb-text-muted">
+                    Prefer to enter your contact details first? <a href="#register" class="mbb-text-azure underline hover:text-white">Complete the hero registration form</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             FREQUENTLY ASKED QUESTIONS (8 ACCORDION ITEMS)
+             =================================================================== -->
+        <section class="mbb-sec-faq py-20 sm:py-24">
+          <div class="max-w-4xl mx-auto px-5 sm:px-8 space-y-10 text-left">
+            <div data-reveal="fade-up" class="space-y-3">
+              <div class="mbb-eyebrow">
+                <span class="mbb-eyebrow-line"></span>
+                <span>Got Questions?</span>
+              </div>
+              <h2 class="mbb-section-title text-2xl sm:text-3xl lg:text-4xl">
+                FREQUENTLY ASKED <span class="mbb-gold-text">QUESTIONS</span>
+              </h2>
+            </div>
+
+            <div class="space-y-3.5">
+              <div class="mbb-faq-item" data-mbb-faq-item data-open="true">
+                <button type="button" data-mbb-faq-trigger aria-expanded="true" aria-controls="mbb-faq-1" class="mbb-faq-trigger font-bold text-base sm:text-lg">
+                  <span>Do I need prior knowledge of the Law of Attraction?</span>
+                  <svg data-mbb-faq-icon xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mbb-text-gold shrink-0 transition-transform duration-200 rotate-180" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </button>
+                <div id="mbb-faq-1" data-mbb-faq-content class="mbb-faq-content">
+                  <p class="pt-3">Not at all. The bootcamp is designed for beginners as well as people who already practise manifestation.</p>
+                </div>
+              </div>
+
+              <div class="mbb-faq-item" data-mbb-faq-item data-open="false">
+                <button type="button" data-mbb-faq-trigger aria-expanded="false" aria-controls="mbb-faq-2" class="mbb-faq-trigger font-bold text-base sm:text-lg">
+                  <span>Is this only a theoretical session?</span>
+                  <svg data-mbb-faq-icon xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mbb-text-gold shrink-0 transition-transform duration-200" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </button>
+                <div id="mbb-faq-2" data-mbb-faq-content class="mbb-faq-content hidden">
+                  <p class="pt-3">No. Along with understanding the five pillars, you will experience practical reflection exercises and a guided manifestation experience.</p>
+                </div>
+              </div>
+
+              <div class="mbb-faq-item" data-mbb-faq-item data-open="false">
+                <button type="button" data-mbb-faq-trigger aria-expanded="false" aria-controls="mbb-faq-3" class="mbb-faq-trigger font-bold text-base sm:text-lg">
+                  <span>Will I receive any materials?</span>
+                  <svg data-mbb-faq-icon xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mbb-text-gold shrink-0 transition-transform duration-200" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </button>
+                <div id="mbb-faq-3" data-mbb-faq-content class="mbb-faq-content hidden">
+                  <p class="pt-3">Yes. You will receive the Personal Manifestation Blueprint Digital Workbook to help you continue your reflection and practice.</p>
+                </div>
+              </div>
+
+              <div class="mbb-faq-item" data-mbb-faq-item data-open="false">
+                <button type="button" data-mbb-faq-trigger aria-expanded="false" aria-controls="mbb-faq-4" class="mbb-faq-trigger font-bold text-base sm:text-lg">
+                  <span>Is this an online or offline event?</span>
+                  <svg data-mbb-faq-icon xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mbb-text-gold shrink-0 transition-transform duration-200" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </button>
+                <div id="mbb-faq-4" data-mbb-faq-content class="mbb-faq-content hidden">
+                  <p class="pt-3">This is a live online bootcamp conducted through Zoom.</p>
+                </div>
+              </div>
+
+              <div class="mbb-faq-item" data-mbb-faq-item data-open="false">
+                <button type="button" data-mbb-faq-trigger aria-expanded="false" aria-controls="mbb-faq-5" class="mbb-faq-trigger font-bold text-base sm:text-lg">
+                  <span>How long is the session?</span>
+                  <svg data-mbb-faq-icon xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mbb-text-gold shrink-0 transition-transform duration-200" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </button>
+                <div id="mbb-faq-5" data-mbb-faq-content class="mbb-faq-content hidden">
+                  <p class="pt-3">The bootcamp is designed as a 2-hour experience.</p>
+                </div>
+              </div>
+
+              <div class="mbb-faq-item" data-mbb-faq-item data-open="false">
+                <button type="button" data-mbb-faq-trigger aria-expanded="false" aria-controls="mbb-faq-6" class="mbb-faq-trigger font-bold text-base sm:text-lg">
+                  <span>How much does it cost?</span>
+                  <svg data-mbb-faq-icon xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mbb-text-gold shrink-0 transition-transform duration-200" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </button>
+                <div id="mbb-faq-6" data-mbb-faq-content class="mbb-faq-content hidden">
+                  <p class="pt-3">The registration fee is just ₹99.</p>
+                </div>
+              </div>
+
+              <div class="mbb-faq-item" data-mbb-faq-item data-open="false">
+                <button type="button" data-mbb-faq-trigger aria-expanded="false" aria-controls="mbb-faq-7" class="mbb-faq-trigger font-bold text-base sm:text-lg">
+                  <span>Will I receive a recording?</span>
+                  <svg data-mbb-faq-icon xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mbb-text-gold shrink-0 transition-transform duration-200" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </button>
+                <div id="mbb-faq-7" data-mbb-faq-content class="mbb-faq-content hidden">
+                  <p class="pt-3">Recording availability will be communicated separately. The primary experience is the live session.</p>
+                </div>
+              </div>
+
+              <div class="mbb-faq-item" data-mbb-faq-item data-open="false">
+                <button type="button" data-mbb-faq-trigger aria-expanded="false" aria-controls="mbb-faq-8" class="mbb-faq-trigger font-bold text-base sm:text-lg">
+                  <span>Can I attend if I am completely new to manifestation?</span>
+                  <svg data-mbb-faq-icon xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mbb-text-gold shrink-0 transition-transform duration-200" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </button>
+                <div id="mbb-faq-8" data-mbb-faq-content class="mbb-faq-content hidden">
+                  <p class="pt-3">Absolutely. You can begin with an open mind and follow the framework step by step.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             FINAL CTA SECTION
+             =================================================================== -->
+        <section class="mbb-sec-final py-20 sm:py-28 text-center relative overflow-hidden">
+          <div class="max-w-4xl mx-auto px-5 sm:px-8 relative z-10 space-y-8">
+            <div data-reveal="fade-up" class="space-y-5">
+              <h2 class="mbb-final-heading">
+                THE QUESTION IS NOT WHETHER YOU HAVE DREAMS.
+                <span class="block mbb-gold-text mt-2">THE QUESTION IS WHETHER YOU ARE READY TO CREATE A NEW DIRECTION.</span>
+              </h2>
+
+              <div class="space-y-3 text-sm sm:text-base mbb-text-soft max-w-2xl mx-auto leading-relaxed">
+                <p>You don't have to keep jumping from one manifestation technique to another.</p>
+                <p>You can begin by understanding the bigger picture.</p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                <span class="mbb-pillar-chip">Your thoughts.</span>
+                <span class="mbb-pillar-chip">Your emotions.</span>
+                <span class="mbb-pillar-chip">Your subconscious beliefs.</span>
+                <span class="mbb-pillar-chip">Your inner state.</span>
+                <span class="mbb-pillar-chip">Your actions.</span>
+              </div>
+
+              <p class="text-sm sm:text-base font-medium mbb-text-azure">Bring them together with greater awareness and intention.</p>
+
+              <div class="pt-3 space-y-2">
+                <div class="text-lg sm:text-xl font-bold tracking-wide text-white uppercase">MANIFESTATION BLUEPRINT BOOTCAMP</div>
+                <div class="mbb-serif text-xl sm:text-2xl mbb-gold-text">STOP WISHING. START CREATING.</div>
+                <div class="text-xs sm:text-sm mbb-text-soft">With Raagesh Ambattu – The Inner Awakener.</div>
+                <div class="mbb-final-meta-row pt-1">
+                  <span>16 December 2026</span>
+                  <span>·</span>
+                  <span>8:00 PM IST</span>
+                  <span>·</span>
+                  <span>2 Hours</span>
+                  <span>·</span>
+                  <span>Live on Zoom</span>
+                  <span>·</span>
+                  <span class="mbb-text-gold">₹99 Only</span>
+                </div>
+              </div>
+
+              <div class="pt-4 space-y-3">
+                <a href="https://rzp.io/rzp/78Wggrn" data-razorpay-cta data-location-tag="final_cta" class="mbb-cta-gold px-9 py-4 text-sm sm:text-base">
+                  <span>RESERVE MY SEAT NOW – ₹99</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+                <p class="mbb-serif italic text-base mbb-text-gold">Your dreams deserve a blueprint.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             DISCLAIMER
+             =================================================================== -->
+        <section class="mbb-sec-disclaimer py-8">
+          <div class="max-w-5xl mx-auto px-5 sm:px-8 text-center">
+            <p class="text-xs mbb-text-muted leading-relaxed">
+              Personal development and educational experience. Individual experiences and outcomes vary. This bootcamp does not guarantee specific financial, health, relationship or other life outcomes.
+            </p>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             MOBILE STICKY REGISTRATION BUTTON (Appears after scrolling past Hero)
+             =================================================================== -->
+        <aside id="mbb-mobile-sticky-bar" class="mbb-mobile-sticky" aria-label="Mobile Bootcamp Registration" aria-hidden="true">
+          <div class="flex items-center justify-between gap-3">
+            <div class="mbb-mobile-sticky-info">
+              <span class="text-[10px] uppercase tracking-wider font-bold mbb-text-gold block truncate">16 Dec 2026 · 8:00 PM IST</span>
+              <span class="text-xs font-bold text-white block truncate">Manifestation Blueprint Bootcamp</span>
+            </div>
+            <a href="https://rzp.io/rzp/78Wggrn" data-razorpay-cta data-location-tag="mobile_sticky_cta" class="mbb-cta-gold mbb-mobile-sticky-cta">
+              <span>JOIN NOW – ₹99</span>
+            </a>
+          </div>
+        </aside>
+      </main>
+
+      <!-- Global Website Footer (Protected & Unchanged) -->
+      <footer class="bg-gradient-to-b from-[#102A56] via-[#0D2247] to-[#0A1B38] text-[#E6F2FF] pt-20 pb-12 border-t border-[#2459A9]/40 relative overflow-hidden text-left mbb-page-footer-pad">
+        <div class="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#70BDFF]/10 rounded-full blur-3xl pointer-events-none -z-10 animate-ambient-drift"></div>
+        <div class="absolute -top-32 -left-32 w-80 h-80 rounded-full border border-[#70BDFF]/10 pointer-events-none -z-10"></div>
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
+          <div data-reveal="fade-up">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 pb-16 border-b border-white/10 items-start">
+              <div class="md:col-span-5 space-y-5">
+                <a class="flex items-center gap-4 group inline-flex" href="/">
+                  <div class="w-12 h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-lg border border-[#70BDFF]/30 group-hover:border-[#70BDFF] transition-colors">
+                    <img alt="Raagesh Ambattu Logo" class="w-full h-full object-contain" src="/assets/Logo/raagesh-logo-emblem.png">
+                  </div>
+                  <div class="flex flex-col text-left">
+                    <span class="font-anek text-xl font-bold text-white tracking-tight leading-tight group-hover:text-[#70BDFF] transition-colors">RAAGESH AMBATTU</span>
+                    <span class="font-anek text-[11px] text-[#70BDFF] tracking-wider uppercase font-semibold">The Inner Awakener</span>
+                  </div>
+                </a>
+                <p class="font-anek text-[15px] text-[#E6F2FF]/85 leading-relaxed font-normal max-w-sm">Supporting greater awareness of the beliefs and subconscious patterns that influence how we experience life.</p>
+                <div class="pt-1 font-anek text-xs text-[#70BDFF] font-medium flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#70BDFF] animate-pulse"></span>
+                  <span>Over two decades of corporate leadership &amp; transformation mentoring</span>
+                </div>
+              </div>
+              <div class="md:col-span-3 space-y-4">
+                <div class="font-anek text-xs font-semibold uppercase tracking-wider text-[#70BDFF]">Navigation</div>
+                <nav class="flex flex-col space-y-2.5 font-anek text-sm font-medium" aria-label="Footer Navigation">
+                  <a class="text-[#E6F2FF]/85 hover:text-[#70BDFF] transition-colors" href="/">Home</a>
+                  <a class="text-[#E6F2FF]/85 hover:text-[#70BDFF] transition-colors" href="/about">About</a>
+                  <a class="text-[#E6F2FF]/85 hover:text-[#70BDFF] transition-colors" href="/programs">Programs</a>
+                  <a class="text-[#E6F2FF]/85 hover:text-[#70BDFF] transition-colors" href="/events">Events</a>
+                  <a class="text-[#E6F2FF]/85 hover:text-[#70BDFF] transition-colors" href="/resources">Resources</a>
+                  <a class="text-[#E6F2FF]/85 hover:text-[#70BDFF] transition-colors" href="/contact">Contact</a>
+                </nav>
+              </div>
+              <div class="md:col-span-4 space-y-5">
+                <div class="font-anek text-xs font-semibold uppercase tracking-wider text-[#70BDFF]">Connection</div>
+                <div class="space-y-3 font-anek text-xs text-[#E6F2FF]/85">
+                  <div>
+                    <span class="text-[11px] text-[#70BDFF] uppercase tracking-wider block font-semibold mb-1">Email Correspondence</span>
+                    <a href="mailto:contact@raageshambattu.com" class="hover:text-[#70BDFF] transition-colors inline-flex items-center gap-2 normal-case text-sm font-medium">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail w-4 h-4 text-[#70BDFF]" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+                      <span>contact@raageshambattu.com</span>
+                    </a>
+                  </div>
+                  <div>
+                    <span class="text-[11px] text-[#70BDFF] uppercase tracking-wider block font-semibold mb-1">Professional Network</span>
+                    <a href="https://www.linkedin.com/in/raagesh-ambattu-800039363/" target="_blank" rel="noopener noreferrer" class="hover:text-[#70BDFF] transition-colors inline-flex items-center gap-2 normal-case text-sm font-medium">
+                      <svg class="w-4 h-4 text-[#70BDFF]" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+                      <span>Raagesh Ambattu on LinkedIn</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="pt-2">
+                  <a class="font-anek inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-[#70BDFF] text-white hover:text-[#102A56] text-sm font-semibold tracking-normal border border-white/10 hover:border-[#70BDFF] btn-premium group/btn" href="/contact">
+                    <span>Let's Connect</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4 group-hover/btn:translate-x-1 transition-transform" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-anek text-[#E6F2FF]/60">
+              <div class="text-center sm:text-left">© 2026 Raagesh Ambattu · The Inner Awakener. All rights reserved.</div>
+              <div class="flex flex-wrap justify-center gap-6">
+                <a class="hover:text-[#70BDFF] transition-colors" href="/privacy">Privacy Policy</a>
+                <a class="hover:text-[#70BDFF] transition-colors" href="/terms">Terms &amp; Conditions</a>
+                <a class="hover:text-[#70BDFF] transition-colors" href="/disclaimer">Disclaimer</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      window.__EVENT_CONFIG__ = {
+        eventId: 'ev-manifestat-5f4aa4',
+        eventSlug: 'manifestation-blueprint-bootcamp',
+        eventTitle: 'Manifestation Blueprint Bootcamp',
+        eventDate: 'Wednesday, 16 December 2026',
+        eventTime: '8:00 PM–10:00 PM IST',
+        language: 'Malayalam',
+        isPaidEvent: true,
+        priceAmount: 99,
+        priceCurrency: 'INR',
+        priceLabel: '₹99',
+        paymentGateway: 'razorpay',
+        paymentPageUrl: 'https://rzp.io/rzp/78Wggrn',
+        paymentRedirectEnabled: true
+      };
+    </script>
+    <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/scroll-reveal.js"></script>
+    <script type="module" src="/events/manifestation-blueprint-bootcamp/bootcamp.js"></script>
+  </body>
+</html>

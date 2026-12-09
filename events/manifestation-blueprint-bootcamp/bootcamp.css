@@ -1,0 +1,1085 @@
+/* ==========================================================================
+   Manifestation Blueprint Bootcamp — Scoped Event Stylesheet
+   Strictly scoped to .mbb-page & #mbb-mobile-sticky-bar.
+   Global header, footer, navigation, and other pages remain untouched.
+   ========================================================================== */
+
+.mbb-root-shell {
+  background-color: #08142b;
+  color: #f4f8ff;
+}
+
+.mbb-page {
+  --mbb-bg-void: #08142b;
+  --mbb-bg-deep: #0b1a38;
+  --mbb-bg-navy: #0f234a;
+  --mbb-bg-slate: #132c5c;
+  --mbb-surface: rgba(18, 42, 86, 0.78);
+  --mbb-surface-strong: rgba(15, 35, 74, 0.94);
+  --mbb-border: rgba(112, 189, 255, 0.22);
+  --mbb-border-gold: rgba(230, 184, 76, 0.38);
+  --mbb-gold: #e6b84c;
+  --mbb-gold-light: #f6d983;
+  --mbb-gold-deep: #c4932a;
+  --mbb-azure: #70bdff;
+  --mbb-teal: #38bdf8;
+  --mbb-text-main: #f4f8ff;
+  --mbb-text-soft: #d7e3f4;
+  --mbb-text-muted: #a6bad6;
+  background-color: var(--mbb-bg-void);
+  color: var(--mbb-text-main);
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Typography & Color Helpers scoped to .mbb-page */
+.mbb-serif {
+  font-family: "DM Serif Display", Georgia, serif;
+}
+
+.mbb-sans {
+  font-family: "Anek Latin", "Anek Malayalam", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.mbb-text-soft { color: var(--mbb-text-soft); }
+.mbb-text-muted { color: var(--mbb-text-muted); }
+.mbb-text-gold { color: #f6d983; }
+.mbb-text-azure { color: #70bdff; }
+.mbb-text-ink { color: #081226; }
+.mbb-text-rose { color: #fb7185; }
+.mbb-font-extrabold { font-weight: 800; }
+
+.mbb-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: "Anek Latin", "Anek Malayalam", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mbb-gold-light);
+}
+
+.mbb-eyebrow-line {
+  width: 2rem;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--mbb-gold), var(--mbb-azure));
+  flex-shrink: 0;
+}
+
+.mbb-section-title {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 1.85rem;
+  letter-spacing: -0.015em;
+  line-height: 1.14;
+}
+
+@media (min-width: 640px) {
+  .mbb-section-title { font-size: 2.35rem; }
+}
+
+@media (min-width: 1024px) {
+  .mbb-section-title { font-size: 2.75rem; }
+}
+
+.mbb-hero-h1 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 2.25rem;
+  line-height: 1.07;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 640px) {
+  .mbb-hero-h1 { font-size: 3.15rem; }
+}
+
+@media (min-width: 1024px) {
+  .mbb-hero-h1 { font-size: 3.6rem; }
+}
+
+.mbb-lead-text {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--mbb-text-soft);
+}
+
+@media (min-width: 640px) {
+  .mbb-lead-text { font-size: 1.0625rem; }
+}
+
+.mbb-gold-text {
+  background: linear-gradient(120deg, #fce7a8 0%, #e6b84c 50%, #f5d27a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Badges & Pills */
+.mbb-pill-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: 9999px;
+  background: rgba(230, 184, 76, 0.16);
+  border: 1px solid rgba(230, 184, 76, 0.45);
+  color: #f6d983;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mbb-pill-gold-solid {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.8rem;
+  border-radius: 9999px;
+  background: #f6d983;
+  color: #081226;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.mbb-pill-azure {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(112, 189, 255, 0.14);
+  border: 1px solid rgba(112, 189, 255, 0.34);
+  color: #82c6ff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mbb-dot-gold {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 9999px;
+  background: #f6d983;
+  flex-shrink: 0;
+}
+
+/* Layered Section Backgrounds (rich tonal variation, never flat black) */
+.mbb-sec-hero {
+  background:
+    radial-gradient(ellipse 70% 55% at 80% 10%, rgba(56, 189, 248, 0.18), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 15% 20%, rgba(230, 184, 76, 0.11), transparent 65%),
+    linear-gradient(180deg, #08142b 0%, #0d2045 55%, #0b1a38 100%);
+  border-bottom: 1px solid rgba(112, 189, 255, 0.18);
+}
+
+.mbb-sec-problem {
+  background:
+    radial-gradient(ellipse 65% 50% at 50% 0%, rgba(56, 189, 248, 0.14), transparent 70%),
+    linear-gradient(180deg, #0f2348 0%, #132b57 100%);
+  border-bottom: 1px solid rgba(112, 189, 255, 0.16);
+}
+
+.mbb-sec-pillars {
+  background:
+    radial-gradient(ellipse 60% 45% at 85% 15%, rgba(230, 184, 76, 0.1), transparent 65%),
+    radial-gradient(ellipse 60% 50% at 10% 80%, rgba(56, 189, 248, 0.12), transparent 65%),
+    linear-gradient(180deg, #091732 0%, #0e2249 50%, #0b1b3b 100%);
+  border-bottom: 1px solid rgba(112, 189, 255, 0.16);
+}
+
+.mbb-sec-experience {
+  background:
+    radial-gradient(ellipse 65% 50% at 20% 20%, rgba(112, 189, 255, 0.12), transparent 65%),
+    linear-gradient(180deg, #10254c 0%, #142f60 100%);
+  border-bottom: 1px solid rgba(112, 189, 255, 0.16);
+}
+
+.mbb-sec-workbook {
+  background:
+    radial-gradient(ellipse 75% 60% at 50% 10%, rgba(230, 184, 76, 0.13), transparent 70%),
+    linear-gradient(180deg, #0a1834 0%, #10244c 60%, #0c1d3e 100%);
+  border-bottom: 1px solid rgba(230, 184, 76, 0.24);
+}
+
+.mbb-sec-audience {
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 50%, rgba(56, 189, 248, 0.1), transparent 65%),
+    linear-gradient(180deg, #0f2348 0%, #142e5d 100%);
+  border-bottom: 1px solid rgba(112, 189, 255, 0.16);
+}
+
+.mbb-sec-mentor {
+  background:
+    radial-gradient(ellipse 55% 60% at 25% 50%, rgba(230, 184, 76, 0.11), transparent 65%),
+    linear-gradient(180deg, #0a1834 0%, #10254e 100%);
+  border-bottom: 1px solid rgba(112, 189, 255, 0.16);
+}
+
+.mbb-sec-investment {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, rgba(230, 184, 76, 0.15), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 50% 10%, rgba(112, 189, 255, 0.14), transparent 65%),
+    linear-gradient(180deg, #08142c 0%, #0d2148 100%);
+  border-bottom: 1px solid rgba(230, 184, 76, 0.24);
+}
+
+.mbb-sec-faq {
+  background: linear-gradient(180deg, #0f2348 0%, #0b1a38 100%);
+  border-bottom: 1px solid rgba(112, 189, 255, 0.15);
+}
+
+.mbb-sec-final {
+  background:
+    radial-gradient(circle at 50% 40%, rgba(230, 184, 76, 0.16) 0%, rgba(36, 89, 169, 0.22) 42%, transparent 76%),
+    linear-gradient(180deg, #091630 0%, #102857 60%, #08132a 100%);
+  border-bottom: 1px solid rgba(112, 189, 255, 0.16);
+}
+
+.mbb-sec-disclaimer {
+  background: #061022;
+  border-bottom: 1px solid rgba(112, 189, 255, 0.12);
+}
+
+/* Subtle decorative sacred rings */
+.mbb-orbit-ring {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid rgba(230, 184, 76, 0.12);
+  pointer-events: none;
+}
+
+.mbb-orbit-ring--tr {
+  top: -10rem;
+  right: -8rem;
+  width: 32rem;
+  height: 32rem;
+}
+
+.mbb-orbit-ring--bl {
+  top: 33%;
+  left: -12rem;
+  width: 26rem;
+  height: 26rem;
+}
+
+/* ==========================================================================
+   Hero Responsive Layout (Clean Sequence: Title -> Intro -> Resized Banner -> Video | Sticky Form)
+   ========================================================================== */
+.mbb-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.45rem;
+}
+
+.mbb-hero-header { order: 1; min-width: 0; }
+.mbb-hero-video { order: 2; min-width: 0; }
+.mbb-hero-intro { order: 3; min-width: 0; }
+.mbb-hero-banner { order: 4; min-width: 0; }
+.mbb-hero-form { order: 5; min-width: 0; }
+
+@media (min-width: 1024px) {
+  .mbb-hero-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2.75rem;
+    row-gap: 1.45rem;
+    align-items: start;
+  }
+  .mbb-hero-header {
+    order: 0;
+    grid-column: 1 / span 7;
+    grid-row: 1;
+  }
+  .mbb-hero-video {
+    order: 0;
+    grid-column: 1 / span 7;
+    grid-row: 2;
+  }
+  .mbb-hero-intro {
+    order: 0;
+    grid-column: 1 / span 7;
+    grid-row: 3;
+  }
+  .mbb-hero-banner {
+    order: 0;
+    grid-column: 1 / span 7;
+    grid-row: 4;
+  }
+  .mbb-hero-form {
+    order: 0;
+    grid-column: 8 / span 5;
+    grid-row: 1 / span 4;
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+.mbb-hero-description {
+  max-width: 620px;
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: var(--mbb-text-soft);
+  text-align: left;
+}
+
+@media (min-width: 640px) {
+  .mbb-hero-description {
+    font-size: 1.03rem;
+  }
+}
+
+/* Resized Banner Container — balanced dimensions below description, original 3:1 aspect ratio, zero cropping */
+.mbb-banner-frame {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  border: 1px solid rgba(230, 184, 76, 0.36);
+  background: #071228;
+  box-shadow:
+    0 14px 32px rgba(2, 6, 18, 0.45),
+    0 0 0 1px rgba(112, 189, 255, 0.14);
+}
+
+.mbb-banner-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  object-fit: contain;
+}
+
+/* Explainer Video Container — direct player without duplicate banner or extra promo bar */
+.mbb-video-shell {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  border-radius: 1.25rem;
+  padding: 0.3rem;
+  background: linear-gradient(135deg, rgba(230, 184, 76, 0.42), rgba(112, 189, 255, 0.28), rgba(16, 42, 86, 0.72));
+  box-shadow:
+    0 22px 50px rgba(2, 6, 18, 0.58),
+    0 0 36px rgba(56, 189, 248, 0.12);
+}
+
+.mbb-video-inner {
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #040a17;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mbb-video-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  background: #040a17;
+}
+
+/* Registration Form Card */
+.mbb-form-card {
+  position: relative;
+  border-radius: 1.5rem;
+  background: linear-gradient(165deg, rgba(18, 43, 90, 0.96) 0%, rgba(10, 25, 56, 0.99) 100%);
+  border: 1px solid rgba(230, 184, 76, 0.42);
+  box-shadow:
+    0 28px 65px rgba(2, 7, 20, 0.65),
+    0 0 0 1px rgba(112, 189, 255, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.mbb-form-topbar {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, #c4932a 0%, #f6d983 45%, #70bdff 100%);
+}
+
+.mbb-form-title {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 640px) {
+  .mbb-form-title { font-size: 1.75rem; }
+}
+
+.mbb-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #eaf3ff;
+  margin-bottom: 0.375rem;
+}
+
+.mbb-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.95rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(112, 189, 255, 0.26);
+  background: rgba(7, 17, 38, 0.88);
+  color: #ffffff;
+  font-family: "Anek Latin", "Anek Malayalam", sans-serif;
+  font-size: 0.925rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.mbb-input::placeholder {
+  color: #829bc0;
+}
+
+.mbb-input:hover {
+  border-color: rgba(112, 189, 255, 0.52);
+}
+
+.mbb-input:focus {
+  outline: none;
+  border-color: var(--mbb-gold-light);
+  background: rgba(8, 21, 48, 0.98);
+  box-shadow: 0 0 0 3px rgba(230, 184, 76, 0.22);
+}
+
+.mbb-input[aria-invalid="true"] {
+  border-color: #fb7185;
+  box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.2);
+}
+
+.mbb-select {
+  min-height: 48px;
+  padding: 0.75rem 0.65rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(112, 189, 255, 0.26);
+  background: rgba(7, 17, 38, 0.92);
+  color: #f4f8ff;
+  font-family: "Anek Latin", "Anek Malayalam", sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mbb-select:focus {
+  outline: none;
+  border-color: var(--mbb-gold-light);
+  box-shadow: 0 0 0 3px rgba(230, 184, 76, 0.22);
+}
+
+.mbb-consent-check {
+  margin-top: 0.125rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.25rem;
+  accent-color: #e6b84c;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mbb-field-error {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: #fda4af;
+  font-weight: 500;
+}
+
+.mbb-form-alert {
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(136, 19, 55, 0.38);
+  border: 1px solid rgba(251, 113, 133, 0.48);
+  color: #ffe4e6;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.mbb-form-bonus-box {
+  border-radius: 0.75rem;
+  background: rgba(6, 14, 32, 0.78);
+  border: 1px solid rgba(230, 184, 76, 0.3);
+  padding: 0.7rem 0.9rem;
+  text-align: center;
+}
+
+/* Primary Gold Conversion CTA */
+.mbb-cta-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem 1.85rem;
+  min-height: 52px;
+  border-radius: 0.85rem;
+  background: linear-gradient(135deg, #f7dd8e 0%, #e0ab3c 55%, #c98f24 100%);
+  color: #081226;
+  font-family: "Anek Latin", "Anek Malayalam", sans-serif;
+  font-weight: 800;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(255, 244, 206, 0.5);
+  box-shadow:
+    0 12px 30px rgba(224, 171, 60, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+  cursor: pointer;
+}
+
+.mbb-cta-gold:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 18px 38px rgba(224, 171, 60, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.mbb-cta-gold:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.mbb-cta-gold:disabled {
+  opacity: 0.78;
+  cursor: not-allowed;
+}
+
+/* Modern Elevated Cards */
+.mbb-card {
+  border-radius: 1.35rem;
+  background: linear-gradient(160deg, rgba(20, 46, 94, 0.84) 0%, rgba(12, 28, 62, 0.94) 100%);
+  border: 1px solid rgba(112, 189, 255, 0.2);
+  box-shadow:
+    0 16px 38px rgba(3, 8, 22, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.mbb-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(230, 184, 76, 0.45);
+  box-shadow:
+    0 24px 48px rgba(3, 8, 22, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+
+/* Problem Identification Icon Tiles & Subcards */
+.mbb-icon-tile {
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.mbb-icon-tile--gold {
+  background: rgba(230, 184, 76, 0.16);
+  border: 1px solid rgba(230, 184, 76, 0.38);
+  color: #f6d983;
+}
+.mbb-icon-tile--azure {
+  background: rgba(112, 189, 255, 0.16);
+  border: 1px solid rgba(112, 189, 255, 0.38);
+  color: #70bdff;
+}
+.mbb-icon-tile--emerald {
+  background: rgba(52, 211, 153, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  color: #6ee7b7;
+}
+.mbb-icon-tile--solid-gold {
+  width: 2.85rem;
+  height: 2.85rem;
+  background: #f6d983;
+  color: #081226;
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: 0 6px 18px rgba(230, 184, 76, 0.3);
+}
+
+.mbb-sub-inset {
+  padding: 1.05rem 1.15rem;
+  border-radius: 0.85rem;
+  background: rgba(8, 20, 44, 0.82);
+  border: 1px solid rgba(112, 189, 255, 0.18);
+}
+
+.mbb-num-chip {
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.5rem;
+  background: rgba(230, 184, 76, 0.16);
+  color: #f6d983;
+  font-size: 0.75rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.mbb-concluding-banner {
+  border-radius: 1.5rem;
+  padding: 2rem;
+  background: linear-gradient(120deg, #153166 0%, #1a3d7a 50%, #112954 100%);
+  border: 1px solid rgba(230, 184, 76, 0.45);
+  box-shadow:
+    0 22px 48px rgba(2, 6, 18, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .mbb-concluding-banner {
+    padding: 2.5rem;
+  }
+}
+
+.mbb-concluding-quote {
+  font-family: "DM Serif Display", Georgia, serif;
+  color: #ffffff;
+  font-size: 1.3rem;
+  line-height: 1.35;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .mbb-concluding-quote { font-size: 1.55rem; }
+}
+
+@media (min-width: 1024px) {
+  .mbb-concluding-quote { font-size: 1.8rem; }
+}
+
+/* Five Pillars Grid: 6-column layout on desktop for 3 + 2 balanced symmetry */
+.mbb-pillars-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .mbb-pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .mbb-pillars-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .mbb-pillar-item {
+    grid-column: span 2;
+  }
+  .mbb-pillar-item--wide {
+    grid-column: span 3;
+  }
+}
+
+.mbb-pillar-card {
+  position: relative;
+  border-radius: 1.4rem;
+  background: linear-gradient(165deg, rgba(21, 47, 94, 0.9) 0%, rgba(11, 27, 58, 0.96) 100%);
+  border: 1px solid rgba(112, 189, 255, 0.22);
+  padding: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  box-shadow:
+    0 18px 42px rgba(3, 8, 22, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mbb-pillar-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(230, 184, 76, 0.85), rgba(112, 189, 255, 0.85));
+  opacity: 0.78;
+  transition: opacity 0.3s ease;
+}
+
+.mbb-pillar-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(230, 184, 76, 0.52);
+  box-shadow: 0 26px 54px rgba(2, 7, 20, 0.62);
+}
+
+.mbb-pillar-card:hover::before {
+  opacity: 1;
+}
+
+.mbb-pillar-footer {
+  padding-top: 1.25rem;
+  margin-top: 1.25rem;
+  border-top: 1px solid rgba(112, 189, 255, 0.18);
+}
+
+.mbb-pillar-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(230, 184, 76, 0.15);
+  border: 1px solid rgba(230, 184, 76, 0.38);
+  color: var(--mbb-gold-light);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Seven Experience Cards Grid */
+.mbb-experience-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .mbb-experience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .mbb-experience-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .mbb-experience-card--span {
+    grid-column: 1 / -1;
+  }
+}
+
+.mbb-experience-highlight {
+  border-color: rgba(230, 184, 76, 0.45);
+  background: linear-gradient(95deg, rgba(22, 50, 102, 0.94) 0%, rgba(18, 42, 86, 0.96) 50%, rgba(25, 56, 112, 0.94) 100%);
+}
+
+/* Exclusive Bonus Workbook Layout */
+.mbb-workbook-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .mbb-workbook-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.mbb-workbook-included-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: 1rem;
+  background: #102652;
+  border: 1px solid rgba(230, 184, 76, 0.48);
+  box-shadow: 0 12px 28px rgba(2, 6, 18, 0.45);
+}
+
+/* Eight Workbook Cards Grid */
+.mbb-workbook-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+}
+
+@media (min-width: 640px) {
+  .mbb-workbook-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .mbb-workbook-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.mbb-workbook-card {
+  position: relative;
+  border-radius: 1.2rem;
+  background: linear-gradient(165deg, rgba(22, 47, 94, 0.9) 0%, rgba(12, 28, 60, 0.96) 100%);
+  border: 1px solid rgba(230, 184, 76, 0.28);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  box-shadow:
+    0 14px 32px rgba(3, 8, 22, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mbb-workbook-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(230, 184, 76, 0.56);
+  box-shadow: 0 20px 42px rgba(3, 8, 22, 0.54);
+}
+
+.mbb-workbook-note {
+  padding: 1.25rem 1.5rem;
+  border-radius: 1rem;
+  background: rgba(14, 34, 72, 0.92);
+  border: 1px solid rgba(230, 184, 76, 0.34);
+}
+
+/* Audience Conclusion */
+.mbb-audience-note {
+  padding: 1.3rem 1.5rem;
+  border-radius: 1rem;
+  background: rgba(11, 27, 59, 0.92);
+  border: 1px solid rgba(112, 189, 255, 0.28);
+  text-align: center;
+}
+
+/* Mentor Portrait Halo */
+.mbb-mentor-frame {
+  position: relative;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(230, 184, 76, 0.45);
+  background:
+    radial-gradient(circle at 50% 35%, rgba(230, 184, 76, 0.24), rgba(56, 189, 248, 0.12) 45%, #091836 84%);
+  box-shadow: 0 28px 60px rgba(2, 6, 18, 0.65);
+}
+
+.mbb-mentor-caption {
+  padding: 1.3rem;
+  background: linear-gradient(180deg, rgba(11, 27, 58, 0.95) 0%, #07132b 100%);
+  border-top: 1px solid rgba(230, 184, 76, 0.32);
+  text-align: left;
+}
+
+.mbb-mentor-quote-box {
+  padding: 1.35rem;
+  border-radius: 1rem;
+  background: rgba(16, 37, 78, 0.92);
+  border: 1px solid rgba(230, 184, 76, 0.38);
+}
+
+/* Investment Card & Grid */
+.mbb-investment-card {
+  position: relative;
+  border-radius: 1.75rem;
+  background: linear-gradient(155deg, rgba(20, 48, 100, 0.96) 0%, rgba(10, 24, 54, 0.99) 100%);
+  border: 1px solid rgba(230, 184, 76, 0.48);
+  box-shadow:
+    0 32px 72px rgba(2, 6, 18, 0.7),
+    0 0 60px rgba(230, 184, 76, 0.1);
+  overflow: hidden;
+}
+
+.mbb-invest-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .mbb-invest-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .mbb-invest-includes { grid-column: span 7; }
+  .mbb-invest-price-col { grid-column: span 5; }
+}
+
+.mbb-invest-includes {
+  padding: 1.65rem;
+  border-radius: 1.1rem;
+  background: rgba(10, 24, 52, 0.88);
+  border: 1px solid rgba(112, 189, 255, 0.24);
+}
+
+.mbb-invest-price-col {
+  padding: 1.65rem;
+  border-radius: 1.1rem;
+  background: linear-gradient(180deg, #16336a 0%, #0c1d40 100%);
+  border: 1px solid rgba(230, 184, 76, 0.48);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.mbb-invest-details-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 1rem;
+  background: rgba(8, 19, 43, 0.88);
+  border: 1px solid rgba(112, 189, 255, 0.2);
+  text-align: left;
+}
+
+.mbb-invest-detail-bonus {
+  grid-column: span 2;
+}
+
+@media (min-width: 640px) {
+  .mbb-invest-details-strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .mbb-invest-detail-bonus {
+    grid-column: span 1;
+  }
+}
+
+/* Final CTA Pillar Chips & Meta */
+.mbb-pillar-chip {
+  padding: 0.45rem 0.95rem;
+  border-radius: 9999px;
+  background: #122854;
+  border: 1px solid rgba(112, 189, 255, 0.3);
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.mbb-final-heading {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 1.85rem;
+  line-height: 1.18;
+}
+
+@media (min-width: 640px) {
+  .mbb-final-heading { font-size: 2.5rem; }
+}
+
+@media (min-width: 1024px) {
+  .mbb-final-heading { font-size: 2.95rem; }
+}
+
+.mbb-final-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #70bdff;
+}
+
+/* FAQ Accordion */
+.mbb-faq-item {
+  border-radius: 1rem;
+  background: rgba(17, 38, 80, 0.86);
+  border: 1px solid rgba(112, 189, 255, 0.2);
+  overflow: hidden;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.mbb-faq-item[data-open="true"] {
+  border-color: rgba(230, 184, 76, 0.48);
+  background: rgba(20, 46, 95, 0.94);
+}
+
+.mbb-faq-trigger {
+  width: 100%;
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  color: #ffffff;
+  cursor: pointer;
+  background: transparent;
+}
+
+.mbb-faq-trigger:hover {
+  color: var(--mbb-gold-light);
+}
+
+.mbb-faq-content {
+  padding: 0 1.4rem 1.3rem;
+  border-top: 1px solid rgba(112, 189, 255, 0.14);
+  color: var(--mbb-text-soft);
+  font-size: 0.95rem;
+  line-height: 1.68;
+}
+
+/* Mobile Sticky Registration Bar */
+.mbb-mobile-sticky {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: max(0.85rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  border-radius: 1rem;
+  background: rgba(8, 19, 44, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(230, 184, 76, 0.48);
+  padding: 0.65rem 0.85rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.62);
+  transform: translateY(calc(100% + 2rem));
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.mbb-mobile-sticky.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mbb-mobile-sticky-info {
+  text-align: left;
+  min-width: 0;
+  flex: 1;
+}
+
+.mbb-mobile-sticky-cta {
+  padding: 0.65rem 1rem;
+  min-height: 42px;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+  .mbb-mobile-sticky {
+    display: none !important;
+  }
+}
+
+/* Bottom clearance on mobile so sticky CTA never blocks disclaimer or footer */
+@media (max-width: 1023px) {
+  .mbb-page-footer-pad {
+    padding-bottom: 5.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mbb-card,
+  .mbb-pillar-card,
+  .mbb-workbook-card,
+  .mbb-cta-gold,
+  .mbb-mobile-sticky {
+    transition: none !important;
+    transform: none !important;
+  }
+}
