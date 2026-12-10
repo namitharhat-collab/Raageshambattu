@@ -1,55 +1,5 @@
 [
   {
-    "timestamp": "2026-12-02T11:20:28.354Z",
-    "registrationId": "REG-EVENT-MX61B8O3-A102X",
-    "email": "dyn.test.1796210428319@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-02T11:20:28.617Z",
-    "registrationId": "REG-EVENT-MX61B8VL-1FHK8",
-    "email": "crm.lead1.1796210428594@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-02T11:20:29.219Z",
-    "registrationId": "REG-EVENT-MX61B9C7-YJXB7",
-    "email": "redesign.e2e.1796210429093@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-02T11:20:29.672Z",
-    "registrationId": "TEST-UNIT-1796210429669",
-    "email": "unittest@example.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
-    "timestamp": "2026-12-02T11:20:30.039Z",
-    "registrationId": "REG-HOOPONOPONO-MX61B9YY-M2MQ6",
-    "email": "hooponopono.test.1796210429980@raageshambattu.com",
-    "webhookUrl": "https://script.google.com/macros/s/AKfycbxZxWm0PdNi_FTX5yShK3ZK7z10eE4CecDlceIvu-Vf4J40Y1PLdgU6g7H8VXvGBOJz/exec",
-    "httpCode": 200,
-    "status": "delivered",
-    "message": "Test registration simulated safely (production sheet protected).",
-    "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
-  },
-  {
     "timestamp": "2026-12-02T11:20:38.950Z",
     "registrationId": "REG-CHAKRA-MX5ZV20D-U6I0I",
     "email": "test.participant@example.com",
@@ -997,5 +947,55 @@
     "status": "delivered",
     "message": "Test registration simulated safely (production sheet protected).",
     "responseSnippet": "{\"status\":\"success\",\"simulated\":true}"
+  },
+  {
+    "timestamp": "2026-12-09T07:00:33.056Z",
+    "registrationId": "REG-CHAKRA-MXE9UYWV-FOJZ5",
+    "email": "integration.test.mxe9uywo@raageshambattu.com",
+    "webhookUrl": "https://connect.pabbly.com/webhook-listener/webhook/IjU3NjYwNTZjMDYzMzA0MzA1MjZlNTUzNyI_3D_pc/IjU3NjcwNTY4MDYzZjA0MzE1MjY0NTUzYzUxMzEi_pc",
+    "httpCode": 404,
+    "status": "failed_pabbly_workflow_deactivated",
+    "message": "Pabbly returned HTTP 404: {\"status\":\"error\",\"message\":\"Workflow deactivated\"}\n",
+    "responseSnippet": "{\"status\":\"error\",\"message\":\"Workflow deactivated\"}\n"
+  },
+  {
+    "timestamp": "2026-12-09T07:05:32.053Z",
+    "registrationId": "REG-CHAKRA-MXE9UYWV-FOJZ5",
+    "email": "integration.test.mxe9uywo@raageshambattu.com",
+    "webhookUrl": "https://connect.pabbly.com/webhook-listener/webhook/IjU3NjYwNTZjMDYzMzA0MzA1MjZlNTUzNyI_3D_pc/IjU3NjcwNTY4MDYzZjA0MzE1MjY0NTUzYzUxMzEi_pc",
+    "httpCode": 404,
+    "status": "failed_pabbly_workflow_deactivated",
+    "message": "Pabbly returned HTTP 404: {\"status\":\"error\",\"message\":\"Workflow deactivated\"}\n",
+    "responseSnippet": "{\"status\":\"error\",\"message\":\"Workflow deactivated\"}\n"
+  },
+  {
+    "timestamp": "2026-12-09T07:10:32.140Z",
+    "registrationId": "REG-CHAKRA-MXE9UYWV-FOJZ5",
+    "email": "integration.test.mxe9uywo@raageshambattu.com",
+    "webhookUrl": "https://connect.pabbly.com/webhook-listener/webhook/IjU3NjYwNTZjMDYzMzA0MzA1MjZlNTUzNyI_3D_pc/IjU3NjcwNTY4MDYzZjA0MzE1MjY0NTUzYzUxMzEi_pc",
+    "httpCode": 404,
+    "status": "failed_pabbly_workflow_deactivated",
+    "message": "Pabbly returned HTTP 404: {\"status\":\"error\",\"message\":\"Workflow deactivated\"}\n",
+    "responseSnippet": "{\"status\":\"error\",\"message\":\"Workflow deactivated\"}\n"
+  },
+  {
+    "timestamp": "2026-12-09T07:15:35.460Z",
+    "registrationId": "REG-CHAKRA-MXE9UYWV-FOJZ5",
+    "email": "integration.test.mxe9uywo@raageshambattu.com",
+    "webhookUrl": "https://connect.pabbly.com/webhook-listener/webhook/IjU3NjYwNTZjMDYzMzA0MzA1MjZlNTUzNyI_3D_pc/IjU3NjcwNTY4MDYzZjA0MzE1MjY0NTUzYzUxMzEi_pc",
+    "httpCode": 404,
+    "status": "failed_pabbly_workflow_deactivated",
+    "message": "Pabbly returned HTTP 404: {\"status\":\"error\",\"message\":\"Workflow deactivated\"}\n",
+    "responseSnippet": "{\"status\":\"error\",\"message\":\"Workflow deactivated\"}\n"
+  },
+  {
+    "timestamp": "2026-12-09T07:20:32.337Z",
+    "registrationId": "REG-CHAKRA-MXE9UYWV-FOJZ5",
+    "email": "integration.test.mxe9uywo@raageshambattu.com",
+    "webhookUrl": "https://connect.pabbly.com/webhook-listener/webhook/IjU3NjYwNTZjMDYzMzA0MzA1MjZlNTUzNyI_3D_pc/IjU3NjcwNTY4MDYzZjA0MzE1MjY0NTUzYzUxMzEi_pc",
+    "httpCode": 404,
+    "status": "failed_pabbly_workflow_deactivated",
+    "message": "Pabbly returned HTTP 404: {\"status\":\"error\",\"message\":\"Workflow deactivated\"}\n",
+    "responseSnippet": "{\"status\":\"error\",\"message\":\"Workflow deactivated\"}\n"
   }
 ]

@@ -125,7 +125,26 @@ export function initBootcampPage() {
     });
   });
 
-  // 4. Mobile Sticky Registration Bar (shows after scrolling past hero)
+  // 4. Testimonials Gallery Expand/Collapse ("View All 4 Stories")
+  const storiesToggleBtn = document.getElementById('btn-toggle-all-stories');
+  const story4Card = document.getElementById('story-4-card');
+  if (storiesToggleBtn && story4Card) {
+    storiesToggleBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const isExpanded = storiesToggleBtn.getAttribute('data-expanded') === 'true';
+      if (isExpanded) {
+        story4Card.classList.add('hidden');
+        storiesToggleBtn.textContent = 'View All 4 Stories';
+        storiesToggleBtn.setAttribute('data-expanded', 'false');
+      } else {
+        story4Card.classList.remove('hidden');
+        storiesToggleBtn.textContent = 'Show Less Stories';
+        storiesToggleBtn.setAttribute('data-expanded', 'true');
+      }
+    });
+  }
+
+  // 5. Mobile Sticky Registration Bar (shows after scrolling past hero)
   const stickyBar = document.getElementById('mbb-mobile-sticky-bar');
   const heroSection = document.getElementById('hero');
   const regCard = document.getElementById('register');

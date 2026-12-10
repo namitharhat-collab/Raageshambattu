@@ -89,11 +89,11 @@
     "utmTerm": null,
     "fbclid": null,
     "gclid": null,
-    "pabblyDeliveryStatus": "pending",
-    "pabblyDeliveryAttemptedAt": null,
+    "pabblyDeliveryStatus": "failed",
+    "pabblyDeliveryAttemptedAt": "2026-12-09T07:20:32.342Z",
     "pabblyDeliveryMessageId": null,
-    "pabblyDeliveryError": null,
-    "pabblyRetryCount": 0
+    "pabblyDeliveryError": "HTTP 404",
+    "pabblyRetryCount": 5
   },
   {
     "registrationId": "REG-EVENT-MXE9W0AO-SV7R7",
