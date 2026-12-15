@@ -17,7 +17,7 @@ function getEventConfig() {
     eventId: 'ev-manifestat-5f4aa4',
     eventSlug: 'manifestation-blueprint-bootcamp',
     eventTitle: 'Manifestation Blueprint Bootcamp',
-    eventDate: 'Wednesday, 16 December 2026',
+    eventDate: 'Sunday, 20 December 2026',
     eventTime: '8:00 PM–10:00 PM IST',
     language: 'Malayalam',
     paymentPageUrl: RAZORPAY_PAYMENT_URL,
