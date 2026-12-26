@@ -611,6 +611,8 @@
 }
 
 .mbb-carousel-controls {
+  position: relative;
+  z-index: 5;
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
@@ -627,8 +629,13 @@
   border: 1px solid rgba(230, 184, 76, 0.45);
   color: #f6d983;
   cursor: pointer;
+  touch-action: manipulation;
   box-shadow: 0 10px 24px rgba(2, 7, 20, 0.42);
   transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.mbb-carousel-arrow svg {
+  pointer-events: none;
 }
 
 .mbb-carousel-arrow:hover:not(:disabled) {
@@ -652,6 +659,7 @@
 }
 
 .mbb-carousel-track {
+  position: relative;
   display: flex;
   width: 100%;
   gap: 1rem;
@@ -660,7 +668,7 @@
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding: 0.35rem 0.15rem 0.75rem;
+  padding: 0.35rem 0 0.75rem;
 }
 
 .mbb-carousel-track::-webkit-scrollbar {

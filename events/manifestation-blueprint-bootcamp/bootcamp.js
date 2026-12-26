@@ -135,56 +135,92 @@ export function initBootcampPage() {
   if (carouselTrack && slides.length > 0) {
     let activeIndex = 0;
     let rafId = 0;
+    let lockUntil = 0;
 
     const getMaxScroll = () => Math.max(0, carouselTrack.scrollWidth - carouselTrack.clientWidth);
 
+    const getSlideLeft = (index) => {
+      const clamped = Math.max(0, Math.min(slides.length - 1, index));
+      const rawLeft = slides[clamped].offsetLeft;
+      return Math.min(getMaxScroll(), Math.max(0, rawLeft));
+    };
+
+    const getReachablePositions = () => {
+      const maxScroll = getMaxScroll();
+      const positions = [];
+      slides.forEach((slide, i) => {
+        const left = Math.min(maxScroll, Math.max(0, slide.offsetLeft));
+        if (positions.length === 0 || left - positions[positions.length - 1].left > 8) {
+          positions.push({ index: i, left });
+        }
+      });
+      return positions;
+    };
+
+    const getCurrentPositionIdx = () => {
+      const positions = getReachablePositions();
+      const currentLeft = carouselTrack.scrollLeft;
+      let best = 0;
+      let bestDist = Infinity;
+      positions.forEach((p, i) => {
+        const dist = Math.abs(p.left - currentLeft);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i;
+        }
+      });
+      return { best, positions };
+    };
+
     const updateUI = (index) => {
-      activeIndex = Math.max(0, Math.min(slides.length - 1, index));
+      const positions = getReachablePositions();
+      const maxSlideIdx = positions.length ? positions[positions.length - 1].index : slides.length - 1;
+      activeIndex = Math.max(0, Math.min(maxSlideIdx, index));
       dots.forEach((dot, i) => {
         const isCurrent = i === activeIndex;
         dot.classList.toggle('is-active', isCurrent);
         dot.setAttribute('aria-current', isCurrent ? 'true' : 'false');
       });
       if (prevBtn) {
-        prevBtn.disabled = carouselTrack.scrollLeft <= 4;
+        prevBtn.disabled = activeIndex <= 0;
       }
       if (nextBtn) {
-        nextBtn.disabled = carouselTrack.scrollLeft >= getMaxScroll() - 4;
+        nextBtn.disabled = activeIndex >= maxSlideIdx;
       }
     };
 
-    const getSlideLeft = (slide) => slide.offsetLeft - carouselTrack.offsetLeft;
+    const scrollToPosition = (posIdx) => {
+      const positions = getReachablePositions();
+      if (!positions.length) return;
+      const clampedPos = Math.max(0, Math.min(positions.length - 1, posIdx));
+      const target = positions[clampedPos];
+      lockUntil = Date.now() + 500;
+      activeIndex = target.index;
+      updateUI(activeIndex);
+      carouselTrack.scrollTo({ left: target.left, behavior: 'smooth' });
+    };
 
     const scrollToSlide = (index) => {
-      const clamped = Math.max(0, Math.min(slides.length - 1, index));
-      const maxScroll = getMaxScroll();
-      const targetLeft = Math.min(maxScroll, Math.max(0, getSlideLeft(slides[clamped])));
-      carouselTrack.scrollTo({ left: targetLeft, behavior: 'smooth' });
-      activeIndex = clamped;
-      dots.forEach((dot, i) => {
-        const isCurrent = i === activeIndex;
-        dot.classList.toggle('is-active', isCurrent);
-        dot.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+      const targetLeft = getSlideLeft(index);
+      const positions = getReachablePositions();
+      let bestPos = 0;
+      let bestDist = Infinity;
+      positions.forEach((p, i) => {
+        const dist = Math.abs(p.left - targetLeft);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestPos = i;
+        }
       });
+      scrollToPosition(bestPos);
     };
 
     const syncFromScroll = () => {
-      const maxScroll = getMaxScroll();
-      const currentLeft = carouselTrack.scrollLeft;
-      if (maxScroll > 0 && currentLeft >= maxScroll - 6) {
-        updateUI(slides.length - 1);
-        return;
+      if (Date.now() < lockUntil) return;
+      const { best, positions } = getCurrentPositionIdx();
+      if (positions[best]) {
+        updateUI(positions[best].index);
       }
-      let closestIdx = 0;
-      let closestDist = Infinity;
-      slides.forEach((slide, i) => {
-        const dist = Math.abs(getSlideLeft(slide) - currentLeft);
-        if (dist < closestDist) {
-          closestDist = dist;
-          closestIdx = i;
-        }
-      });
-      updateUI(closestIdx);
     };
 
     carouselTrack.addEventListener(
@@ -197,27 +233,18 @@ export function initBootcampPage() {
     );
 
     if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
-        const step = slides[0].getBoundingClientRect().width;
-        const target = Math.max(0, carouselTrack.scrollLeft - step);
-        if (target <= 4) {
-          scrollToSlide(0);
-        } else {
-          carouselTrack.scrollTo({ left: target, behavior: 'smooth' });
-        }
+      prevBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const { best } = getCurrentPositionIdx();
+        scrollToPosition(best - 1);
       });
     }
 
     if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        const maxScroll = getMaxScroll();
-        const step = slides[0].getBoundingClientRect().width;
-        const target = Math.min(maxScroll, carouselTrack.scrollLeft + step);
-        if (target >= maxScroll - 4) {
-          scrollToSlide(slides.length - 1);
-        } else {
-          carouselTrack.scrollTo({ left: target, behavior: 'smooth' });
-        }
+      nextBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const { best } = getCurrentPositionIdx();
+        scrollToPosition(best + 1);
       });
     }
 
@@ -231,14 +258,19 @@ export function initBootcampPage() {
     carouselTrack.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        scrollToSlide(activeIndex - 1);
+        const { best } = getCurrentPositionIdx();
+        scrollToPosition(best - 1);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        scrollToSlide(activeIndex + 1);
+        const { best } = getCurrentPositionIdx();
+        scrollToPosition(best + 1);
       }
     });
 
-    window.addEventListener('resize', () => updateUI(activeIndex), { passive: true });
+    window.addEventListener('resize', () => {
+      const { best, positions } = getCurrentPositionIdx();
+      updateUI(positions[best] ? positions[best].index : 0);
+    }, { passive: true });
     updateUI(0);
   }
 
