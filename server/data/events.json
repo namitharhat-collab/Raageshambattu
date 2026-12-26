@@ -866,34 +866,34 @@
     "registrationStatus": "open",
     "showOnListing": true,
     "maxParticipants": null,
-    "registrationDeadline": "2026-12-20T12:12:00+05:30",
+    "registrationDeadline": "2027-01-03T19:00:00+05:30",
     "htmlLang": "en",
     "featured": false,
     "mode": "Online",
     "platform": "Zoom",
     "location": "",
     "category": "",
-    "dateDisplay": "Sunday, 20 December 2026",
-    "dateShort": "20 Dec 2026",
-    "timeDisplay": "8:00 PM–10:00 PM",
-    "timeShort": "8:00–10:00 PM",
+    "dateDisplay": "Sunday, January 3, 2027",
+    "dateShort": "Jan 3, 2027",
+    "timeDisplay": "7:00 PM–9:00 PM",
+    "timeShort": "7:00–9:00 PM",
     "accessNote": "",
     "duration": "2 Hours",
     "timezone": "IST",
     "language": "Malayalam",
     "format": "Live Online Webinar",
-    "startDateISO": "2026-12-20T20:00:00+05:30",
-    "endDateISO": "2026-12-20T22:00:00+05:30",
+    "startDateISO": "2027-01-03T19:00:00+05:30",
+    "endDateISO": "2027-01-03T21:00:00+05:30",
     "price": {
-      "amount": 99,
+      "amount": 0,
       "currency": "INR",
-      "label": "₹99"
+      "label": "FREE"
     },
     "payment": {
-      "type": "paid",
-      "gateway": "razorpay",
-      "pageUrl": "https://rzp.io/rzp/78Wggrn",
-      "redirectEnabled": true
+      "type": "free",
+      "gateway": "none",
+      "pageUrl": "",
+      "redirectEnabled": false
     },
     "learningCards": [
       {
@@ -924,11 +924,11 @@
     ],
     "faqs": [],
     "registrationForm": {
-      "badgeText": "REGISTRATION OPEN",
-      "heading": "Reserve Free Spot",
+      "badgeText": "FREE LIVE EVENT",
+      "heading": "Register for FREE",
       "scheduleText": "",
-      "submitButtonText": "Reserve My Spot",
-      "subNote": "Limited Seats · 120-Minute Live Session",
+      "submitButtonText": "Register for FREE",
+      "subNote": "100% FREE · 120-Minute Live Session",
       "fullNameLabel": "Full Name",
       "emailLabel": "Email Address",
       "phoneLabel": "WhatsApp Number",
@@ -1002,6 +1002,6 @@
     "id": "ev-manifestat-5f4aa4",
     "preserveStaticHtml": true,
     "createdAt": "2026-12-08T06:42:42+00:00",
-    "updatedAt": "2026-12-08T06:56:55+00:00"
+    "updatedAt": "2026-12-26T06:15:00+00:00"
   }
 ]

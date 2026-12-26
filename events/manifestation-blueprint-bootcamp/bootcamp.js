@@ -1,11 +1,11 @@
 /**
  * Manifestation Blueprint Bootcamp — Scoped Event Controller
  * Reuses /api/register-webinar (+ PHP fallback) and /js/analytics.js.
- * Redirects to exact Razorpay payment URL after registration validation & persistence.
+ * Redirects directly to the existing Thank You page after registration validation & persistence.
  */
-import { trackEvent, getUtmParameters } from '../../js/analytics.js';
+import { trackEvent, getUtmParameters, appendUtmToUrl } from '../../js/analytics.js';
 
-const RAZORPAY_PAYMENT_URL = 'https://rzp.io/rzp/78Wggrn';
+const THANK_YOU_URL = '/events/manifestation-blueprint-bootcamp/thank-you';
 const BACKEND_API_URL = '/api/register-webinar';
 const BACKEND_PHP_URL = '/api/register-webinar.php';
 
@@ -17,10 +17,10 @@ function getEventConfig() {
     eventId: 'ev-manifestat-5f4aa4',
     eventSlug: 'manifestation-blueprint-bootcamp',
     eventTitle: 'Manifestation Blueprint Bootcamp',
-    eventDate: 'Sunday, 20 December 2026',
-    eventTime: '8:00 PM–10:00 PM IST',
+    eventDate: 'Sunday, January 3, 2027',
+    eventTime: '7:00 PM–9:00 PM IST',
     language: 'Malayalam',
-    paymentPageUrl: RAZORPAY_PAYMENT_URL,
+    thankYouUrl: THANK_YOU_URL,
   };
 }
 
@@ -78,18 +78,18 @@ export function initBootcampPage() {
     );
   }
 
-  // 2. Track direct Razorpay CTA clicks without adding sensitive data to query string
+  // 2. Track registration CTA clicks redirecting to the on-page registration form
   document.addEventListener('click', (e) => {
-    const cta = e.target.closest('[data-razorpay-cta]');
+    const cta = e.target.closest('[data-register-cta]');
     if (!cta) return;
     const locationTag = cta.getAttribute('data-location-tag') || 'page_cta';
-    const ctaText = cta.textContent ? cta.textContent.trim().replace(/\s+/g, ' ') : 'Join Now';
+    const ctaText = cta.textContent ? cta.textContent.trim().replace(/\s+/g, ' ') : 'Register for FREE';
     trackEvent('cta_click', {
       event_slug: cfg.eventSlug,
       event_title: cfg.eventTitle,
       cta_location: locationTag,
       cta_text: ctaText,
-      destination: 'razorpay_checkout',
+      destination: 'registration_form',
       ...getUtmParameters(),
     });
   });
@@ -175,7 +175,7 @@ export function initBootcampPage() {
     updateStickyBar();
   }
 
-  // 5. Hero Registration Form Validation, Persistence & Razorpay Redirect
+  // 5. Hero Registration Form Validation, Persistence & Thank You Redirect
   const form = document.getElementById('mbb-registration-form');
   if (!form) return;
 
@@ -288,7 +288,7 @@ export function initBootcampPage() {
     }
 
     if (hasErr) {
-      showGeneralError('Please fill in all required fields accurately to proceed to payment.');
+      showGeneralError('Please fill in all required fields accurately to complete your registration.');
       const firstInvalid = form.querySelector('[aria-invalid="true"]');
       if (firstInvalid && typeof firstInvalid.focus === 'function') {
         firstInvalid.focus();
@@ -301,7 +301,7 @@ export function initBootcampPage() {
       submitBtn.disabled = true;
       submitBtn.setAttribute('aria-busy', 'true');
       submitBtn.innerHTML =
-        '<svg class="animate-spin h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg><span>Proceeding to Razorpay...</span>';
+        '<svg class="animate-spin h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg><span>Registering...</span>';
     }
 
     const curUtms = getUtmParameters();
@@ -381,9 +381,9 @@ export function initBootcampPage() {
         eventDate: data.eventDate || cfg.eventDate,
         eventTime: data.eventTime || cfg.eventTime,
         language: cfg.language,
-        isPaidEvent: true,
-        paymentStatus: 'pending',
-        paymentGateway: 'razorpay',
+        isPaidEvent: false,
+        paymentStatus: 'free',
+        paymentGateway: 'none',
       };
       try {
         sessionStorage.setItem('lastRegistration', JSON.stringify(regRecord));
@@ -391,30 +391,27 @@ export function initBootcampPage() {
       } catch {}
 
       trackEvent(
-        'InitiateCheckout',
+        'registration_success',
         {
           registration_id: data.registrationId,
           event_slug: cfg.eventSlug,
           event_title: cfg.eventTitle,
-          value: 99,
-          currency: 'INR',
-          payment_status: 'pending',
+          payment_status: 'free',
           ...curUtms,
         },
-        { once: true, dedupeKey: `checkout_${data.registrationId}` }
+        { once: true, dedupeKey: data.registrationId }
       );
 
-      // Redirect cleanly to exact Razorpay URL without sensitive query parameters
-      const targetPaymentUrl =
-        data.paymentPageUrl && /^https:\/\/rzp\.io\//i.test(data.paymentPageUrl)
-          ? data.paymentPageUrl
-          : RAZORPAY_PAYMENT_URL;
+      const fallbackThankYou =
+        (typeof data.thankYouUrl === 'string' && data.thankYouUrl.startsWith('/') ? data.thankYouUrl : '') ||
+        (cfg.thankYouUrl && cfg.thankYouUrl.startsWith('/') ? cfg.thankYouUrl : THANK_YOU_URL);
+      const targetThankYouUrl = appendUtmToUrl(fallbackThankYou, { regId: data.registrationId });
 
       if (submitBtn) {
-        submitBtn.innerHTML = '<span>Redirecting to Razorpay...</span>';
+        submitBtn.innerHTML = '<span>Redirecting...</span>';
       }
 
-      window.location.href = targetPaymentUrl;
+      window.location.href = targetThankYouUrl;
       return;
     }
 
