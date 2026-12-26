@@ -274,6 +274,58 @@ export function initBootcampPage() {
     updateUI(0);
   }
 
+  // 4b. WhatsApp Client Testimonials Mobile Slider Pagination Dots
+  const waTrack = document.getElementById('mbb-wa-track');
+  const waDots = Array.from(document.querySelectorAll('[data-mbb-wa-dot]'));
+  const waCards = waTrack ? Array.from(waTrack.querySelectorAll('.mbb-wa-card')) : [];
+
+  if (waTrack && waCards.length > 0 && waDots.length > 0) {
+    let waRafId = 0;
+
+    const setWaActiveDot = (idx) => {
+      const clamped = Math.max(0, Math.min(waCards.length - 1, idx));
+      waDots.forEach((dot, i) => {
+        const isCurrent = i === clamped;
+        dot.classList.toggle('is-active', isCurrent);
+        dot.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+      });
+    };
+
+    const syncWaDots = () => {
+      if (window.innerWidth >= 768) return;
+      const currentLeft = waTrack.scrollLeft;
+      let best = 0;
+      let bestDist = Infinity;
+      waCards.forEach((card, i) => {
+        const dist = Math.abs(card.offsetLeft - currentLeft);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i;
+        }
+      });
+      setWaActiveDot(best);
+    };
+
+    waTrack.addEventListener(
+      'scroll',
+      () => {
+        if (waRafId) cancelAnimationFrame(waRafId);
+        waRafId = requestAnimationFrame(syncWaDots);
+      },
+      { passive: true }
+    );
+
+    waDots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.getAttribute('data-mbb-wa-dot') || 0);
+        if (waCards[idx]) {
+          waTrack.scrollTo({ left: waCards[idx].offsetLeft, behavior: 'smooth' });
+          setWaActiveDot(idx);
+        }
+      });
+    });
+  }
+
   // 5. Mobile Sticky Registration Bar (shows after scrolling past hero)
   const stickyBar = document.getElementById('mbb-mobile-sticky-bar');
   const heroSection = document.getElementById('hero');
