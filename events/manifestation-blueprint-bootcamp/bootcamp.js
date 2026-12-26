@@ -125,23 +125,121 @@ export function initBootcampPage() {
     });
   });
 
-  // 4. Testimonials Gallery Expand/Collapse ("View All 4 Stories")
-  const storiesToggleBtn = document.getElementById('btn-toggle-all-stories');
-  const story4Card = document.getElementById('story-4-card');
-  if (storiesToggleBtn && story4Card) {
-    storiesToggleBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const isExpanded = storiesToggleBtn.getAttribute('data-expanded') === 'true';
-      if (isExpanded) {
-        story4Card.classList.add('hidden');
-        storiesToggleBtn.textContent = 'View All 4 Stories';
-        storiesToggleBtn.setAttribute('data-expanded', 'false');
-      } else {
-        story4Card.classList.remove('hidden');
-        storiesToggleBtn.textContent = 'Show Less Stories';
-        storiesToggleBtn.setAttribute('data-expanded', 'true');
+  // 4. Testimonials 5-Card Horizontal Carousel (Desktop arrows + Mobile swipe + Dots)
+  const carouselTrack = document.getElementById('mbb-testimonials-track');
+  const prevBtn = document.getElementById('mbb-carousel-prev');
+  const nextBtn = document.getElementById('mbb-carousel-next');
+  const dots = Array.from(document.querySelectorAll('[data-mbb-carousel-dot]'));
+  const slides = carouselTrack ? Array.from(carouselTrack.querySelectorAll('.mbb-carousel-slide')) : [];
+
+  if (carouselTrack && slides.length > 0) {
+    let activeIndex = 0;
+    let rafId = 0;
+
+    const getMaxScroll = () => Math.max(0, carouselTrack.scrollWidth - carouselTrack.clientWidth);
+
+    const updateUI = (index) => {
+      activeIndex = Math.max(0, Math.min(slides.length - 1, index));
+      dots.forEach((dot, i) => {
+        const isCurrent = i === activeIndex;
+        dot.classList.toggle('is-active', isCurrent);
+        dot.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+      });
+      if (prevBtn) {
+        prevBtn.disabled = carouselTrack.scrollLeft <= 4;
+      }
+      if (nextBtn) {
+        nextBtn.disabled = carouselTrack.scrollLeft >= getMaxScroll() - 4;
+      }
+    };
+
+    const getSlideLeft = (slide) => slide.offsetLeft - carouselTrack.offsetLeft;
+
+    const scrollToSlide = (index) => {
+      const clamped = Math.max(0, Math.min(slides.length - 1, index));
+      const maxScroll = getMaxScroll();
+      const targetLeft = Math.min(maxScroll, Math.max(0, getSlideLeft(slides[clamped])));
+      carouselTrack.scrollTo({ left: targetLeft, behavior: 'smooth' });
+      activeIndex = clamped;
+      dots.forEach((dot, i) => {
+        const isCurrent = i === activeIndex;
+        dot.classList.toggle('is-active', isCurrent);
+        dot.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+      });
+    };
+
+    const syncFromScroll = () => {
+      const maxScroll = getMaxScroll();
+      const currentLeft = carouselTrack.scrollLeft;
+      if (maxScroll > 0 && currentLeft >= maxScroll - 6) {
+        updateUI(slides.length - 1);
+        return;
+      }
+      let closestIdx = 0;
+      let closestDist = Infinity;
+      slides.forEach((slide, i) => {
+        const dist = Math.abs(getSlideLeft(slide) - currentLeft);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestIdx = i;
+        }
+      });
+      updateUI(closestIdx);
+    };
+
+    carouselTrack.addEventListener(
+      'scroll',
+      () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(syncFromScroll);
+      },
+      { passive: true }
+    );
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        const step = slides[0].getBoundingClientRect().width;
+        const target = Math.max(0, carouselTrack.scrollLeft - step);
+        if (target <= 4) {
+          scrollToSlide(0);
+        } else {
+          carouselTrack.scrollTo({ left: target, behavior: 'smooth' });
+        }
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const maxScroll = getMaxScroll();
+        const step = slides[0].getBoundingClientRect().width;
+        const target = Math.min(maxScroll, carouselTrack.scrollLeft + step);
+        if (target >= maxScroll - 4) {
+          scrollToSlide(slides.length - 1);
+        } else {
+          carouselTrack.scrollTo({ left: target, behavior: 'smooth' });
+        }
+      });
+    }
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.getAttribute('data-mbb-carousel-dot') || 0);
+        scrollToSlide(idx);
+      });
+    });
+
+    carouselTrack.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        scrollToSlide(activeIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        scrollToSlide(activeIndex + 1);
       }
     });
+
+    window.addEventListener('resize', () => updateUI(activeIndex), { passive: true });
+    updateUI(0);
   }
 
   // 5. Mobile Sticky Registration Bar (shows after scrolling past hero)

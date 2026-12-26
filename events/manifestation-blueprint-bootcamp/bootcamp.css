@@ -601,84 +601,177 @@
   box-shadow: 0 6px 18px rgba(230, 184, 76, 0.3);
 }
 
-/* Scoped Testimonials Section (adapted from Awaken Your 7 Chakras stories) */
-.mbb-testimonial-toggle {
+/* Scoped 5-Card Testimonials Carousel */
+.mbb-carousel-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.mbb-carousel-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.mbb-carousel-arrow {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.65rem 1.15rem;
-  border-radius: 0.75rem;
-  background: rgba(15, 35, 72, 0.85);
-  border: 1px solid rgba(112, 189, 255, 0.35);
-  color: #82c6ff;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  background: rgba(15, 35, 72, 0.9);
+  border: 1px solid rgba(230, 184, 76, 0.45);
+  color: #f6d983;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(3, 8, 22, 0.35);
-  transition: border-color 0.22s ease, background 0.22s ease, color 0.22s ease, transform 0.22s ease;
+  box-shadow: 0 10px 24px rgba(2, 7, 20, 0.42);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
 }
 
-.mbb-testimonial-toggle:hover {
-  border-color: rgba(230, 184, 76, 0.55);
-  background: rgba(230, 184, 76, 0.14);
-  color: #f6d983;
+.mbb-carousel-arrow:hover:not(:disabled) {
+  background: rgba(230, 184, 76, 0.18);
+  border-color: #f6d983;
   transform: translateY(-1px);
 }
 
-.mbb-testimonial-card {
-  height: 100%;
-  border-radius: 1.35rem;
-  overflow: hidden;
-  background: linear-gradient(160deg, rgba(20, 46, 94, 0.86) 0%, rgba(11, 27, 58, 0.96) 100%);
-  border: 1px solid rgba(112, 189, 255, 0.22);
-  box-shadow:
-    0 18px 40px rgba(3, 8, 22, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  text-align: left;
-  cursor: pointer;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+.mbb-carousel-arrow:active:not(:disabled) {
+  transform: scale(0.96);
 }
 
-.mbb-testimonial-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(230, 184, 76, 0.5);
-  box-shadow:
-    0 24px 50px rgba(2, 7, 20, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+.mbb-carousel-arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
-.mbb-testimonial-card:focus-visible {
+.mbb-carousel-arrow:focus-visible {
   outline: 2px solid #f6d983;
   outline-offset: 2px;
 }
 
-.mbb-testimonial-card:hover .mbb-testimonial-headline {
-  color: #f6d983;
+.mbb-carousel-track {
+  display: flex;
+  width: 100%;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0.35rem 0.15rem 0.75rem;
 }
 
-.mbb-testimonial-play {
-  background: linear-gradient(135deg, #f6d983 0%, #e0ab3c 100%);
-  color: #081226;
-  box-shadow: 0 10px 26px rgba(224, 171, 60, 0.45);
+.mbb-carousel-track::-webkit-scrollbar {
+  display: none;
 }
 
-.mbb-testimonial-badge {
-  display: inline-block;
-  padding: 0.28rem 0.72rem;
+.mbb-carousel-slide {
+  flex: 0 0 85%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+@media (min-width: 640px) {
+  .mbb-carousel-slide {
+    flex: 0 0 68%;
+  }
+}
+
+@media (min-width: 768px) {
+  .mbb-carousel-track {
+    gap: 1.5rem;
+  }
+  .mbb-carousel-slide {
+    flex: 0 0 calc((100% - 1.5rem) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .mbb-carousel-slide {
+    flex: 0 0 calc((100% - 1.5rem) / 2);
+  }
+}
+
+.mbb-testimonial-img-card {
+  position: relative;
+  height: 100%;
+  border-radius: 1.35rem;
+  overflow: hidden;
+  background: #08142b;
+  border: 1px solid rgba(230, 184, 76, 0.28);
+  box-shadow:
+    0 18px 42px rgba(2, 7, 20, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.mbb-testimonial-img-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(246, 217, 131, 0.62);
+  box-shadow:
+    0 24px 52px rgba(2, 7, 20, 0.62),
+    0 0 0 1px rgba(112, 189, 255, 0.16);
+}
+
+.mbb-testimonial-img-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.mbb-carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+}
+
+.mbb-carousel-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  padding: 0;
+  border: 0;
   border-radius: 9999px;
-  background: rgba(8, 20, 43, 0.88);
-  border: 1px solid rgba(230, 184, 76, 0.4);
-  color: #f6d983;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(112, 189, 255, 0.34);
+  cursor: pointer;
+  transition: width 0.24s ease, background-color 0.24s ease, opacity 0.24s ease;
+}
+
+.mbb-carousel-dot:hover {
+  background: rgba(246, 217, 131, 0.72);
+}
+
+.mbb-carousel-dot.is-active {
+  width: 1.85rem;
+  background: linear-gradient(90deg, #f6d983 0%, #e6b84c 100%);
+}
+
+.mbb-carousel-dot:focus-visible {
+  outline: 2px solid #f6d983;
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .mbb-carousel-controls {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mbb-carousel-track {
+    scroll-behavior: auto;
+  }
+  .mbb-testimonial-img-card,
+  .mbb-carousel-arrow,
+  .mbb-carousel-dot {
+    transition: none !important;
+  }
 }
 
 /* Five Pillars Grid: 6-column layout on desktop for 3 + 2 balanced symmetry */

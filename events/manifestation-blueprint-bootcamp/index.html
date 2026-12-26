@@ -914,10 +914,10 @@
         </section>
 
         <!-- ===================================================================
-             TESTIMONIALS / COMMUNITY REFLECTIONS (REUSED FROM AWAKEN YOUR 7 CHAKRAS)
+             TESTIMONIALS / COMMUNITY REFLECTIONS (5 NEW TESTIMONIAL CARDS)
              =================================================================== -->
         <section id="testimonials" class="mbb-sec-testimonials py-20 sm:py-24">
-          <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12 text-left">
+          <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10 text-left">
             <div data-reveal="fade-up" class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div class="space-y-3 max-w-2xl">
                 <div class="mbb-eyebrow">
@@ -928,210 +928,110 @@
                   Real Experiences. <span class="mbb-gold-text">Personal Journeys.</span>
                 </h2>
                 <p class="text-sm sm:text-base mbb-text-soft leading-relaxed">
-                  Explore the experiences shared by people from our community.
+                  Explore genuine reflections shared by participants from our community.
                 </p>
               </div>
-              <button
-                id="btn-toggle-all-stories"
-                data-expanded="false"
-                type="button"
-                class="mbb-testimonial-toggle self-start sm:self-auto shrink-0"
-              >
-                View All 4 Stories
-              </button>
+              <div class="mbb-carousel-controls shrink-0" aria-label="Testimonial carousel navigation">
+                <button
+                  id="mbb-carousel-prev"
+                  type="button"
+                  class="mbb-carousel-arrow"
+                  aria-label="Previous testimonial"
+                  aria-controls="mbb-testimonials-track"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+                </button>
+                <button
+                  id="mbb-carousel-next"
+                  type="button"
+                  class="mbb-carousel-arrow"
+                  aria-label="Next testimonial"
+                  aria-controls="mbb-testimonials-track"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                </button>
+              </div>
             </div>
 
-            <div data-stagger="90" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-              <!-- Story 1 -->
-              <div class="h-full">
-                <div
-                  role="button"
-                  tabindex="0"
-                  class="group mbb-testimonial-card"
-                  aria-label="Watch testimonial video: I Am Very Much Free"
-                  data-video-src="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES.mp4"
-                  data-video-poster="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES.jpg"
-                  data-video-theme="Emotional Freedom &amp; Inner Peace"
-                  data-video-headline="I Am Very Much Free"
-                  data-video-quote="After years of carrying emotional weight and heavy expectations, the inner shift felt like breathing fresh air for the first time. The feeling of freedom from within changed how I relate to everything."
-                  data-video-participant="Client Transformation Story"
-                >
-                  <div>
-                    <div class="relative aspect-video bg-black overflow-hidden">
-                      <img
-                        src="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES.jpg"
-                        alt="Thumbnail of I Am Very Much Free"
-                        loading="lazy"
-                        class="w-full h-full object-cover card-zoom-img opacity-90 group-hover:opacity-100"
-                      />
-                      <div class="absolute inset-0 bg-[#102A56]/30 group-hover:bg-[#102A56]/20 transition-colors flex items-center justify-center">
-                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full mbb-testimonial-play flex items-center justify-center group-hover:scale-110 transition-transform">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 ml-0.5" aria-hidden="true">
-                            <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path>
-                          </svg>
-                        </div>
-                      </div>
-                      <div class="absolute bottom-3 left-3">
-                        <span class="mbb-testimonial-badge">Watch Story</span>
-                      </div>
-                    </div>
-                    <div class="p-6 space-y-2.5">
-                      <span class="text-xs font-semibold uppercase tracking-wider mbb-text-azure block">Emotional Freedom &amp; Inner Peace</span>
-                      <h3 class="mbb-serif mbb-testimonial-headline text-lg sm:text-xl text-white leading-snug transition-colors">"I Am Very Much Free"</h3>
-                      <p class="text-xs sm:text-sm mbb-text-soft italic leading-relaxed line-clamp-3">"After years of carrying emotional weight and heavy expectations, the inner shift felt like breathing fresh air for the first time. The feeling of freedom from within changed how I relate to everything."</p>
-                    </div>
+            <div class="mbb-carousel-wrapper" role="region" aria-roledescription="carousel" aria-label="Participant Testimonials">
+              <div id="mbb-testimonials-track" class="mbb-carousel-track" tabindex="0">
+                <!-- Testimonial 1 -->
+                <article class="mbb-carousel-slide" aria-label="Testimonial 1 of 5">
+                  <div class="mbb-testimonial-img-card">
+                    <img
+                      src="/assets/testimonials/testimonial-1.png"
+                      alt="Testimonial from Rino: I used to be someone who overthought everything. That has completely changed and those inner blocks are gone. My shop business has grown tremendously, and my wife is now carrying twins — something we truly wished for. These 21 days have been remarkable."
+                      width="1200"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
-                  <div class="px-6 pb-6 pt-0 text-xs mbb-text-gold font-semibold flex items-center gap-1.5">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true">
-                      <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path>
-                    </svg>
-                    <span>Click to play video reflection</span>
+                </article>
+
+                <!-- Testimonial 2 -->
+                <article class="mbb-carousel-slide" aria-label="Testimonial 2 of 5">
+                  <div class="mbb-testimonial-img-card">
+                    <img
+                      src="/assets/testimonials/testimonial-2.png"
+                      alt="Testimonial from Lakshmi Soman: Everything has turned positive for me. I joined mainly for my brother, and seeing the huge change in him has been the biggest gift. My overthinking and negative thoughts have reduced greatly, and my relationships at work and with my husband are going wonderfully well."
+                      width="1200"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
-                </div>
+                </article>
+
+                <!-- Testimonial 3 -->
+                <article class="mbb-carousel-slide" aria-label="Testimonial 3 of 5">
+                  <div class="mbb-testimonial-img-card">
+                    <img
+                      src="/assets/testimonials/testimonial-3.png"
+                      alt="Testimonial from Liju S Soman: When I joined, I was going through a negative and struggling phase with very disturbed sleep and career uncertainty. Now I am recovering well and sleeping peacefully again. I am currently in job training and looking forward to permanent confirmation soon."
+                      width="1200"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </article>
+
+                <!-- Testimonial 4 -->
+                <article class="mbb-carousel-slide" aria-label="Testimonial 4 of 5">
+                  <div class="mbb-testimonial-img-card">
+                    <img
+                      src="/assets/testimonials/testimonial-4.png"
+                      alt="Testimonial from G Santhosh Kumar: I used to be affected heavily by negativity, overthinking, and laziness. Through these sessions, I was able to let go of almost all of it. I now see real progress in my work, approach life with a deeply positive mindset, and feel much stronger moving forward."
+                      width="1200"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </article>
+
+                <!-- Testimonial 5 -->
+                <article class="mbb-carousel-slide" aria-label="Testimonial 5 of 5">
+                  <div class="mbb-testimonial-img-card">
+                    <img
+                      src="/assets/testimonials/testimonial-5.png"
+                      alt="Testimonial from Sreeja Jagadish: Since starting this practice, positive shifts have been unfolding even in the smallest things. After years of a strained bond with my brother, he unexpectedly reached out with a heartfelt gift — a moment I had wished for over many years. I feel truly grateful."
+                      width="1200"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </article>
               </div>
 
-              <!-- Story 2 -->
-              <div class="h-full">
-                <div
-                  role="button"
-                  tabindex="0"
-                  class="group mbb-testimonial-card"
-                  aria-label="Watch testimonial video: I Manifested The Exact Friend I Wanted"
-                  data-video-src="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES-1.mp4"
-                  data-video-poster="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES-1.jpg"
-                  data-video-theme="Relationship Mastery &amp; Energetic Resonance"
-                  data-video-headline="I Manifested The Exact Friend I Wanted"
-                  data-video-quote="When you understand that who enters your life mirrors what you internally accept and project, everything clicks. Aligning my beliefs attracted the authentic connection I had been longing for."
-                  data-video-participant="Client Transformation Story"
-                >
-                  <div>
-                    <div class="relative aspect-video bg-black overflow-hidden">
-                      <img
-                        src="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES-1.jpg"
-                        alt="Thumbnail of I Manifested The Exact Friend I Wanted"
-                        loading="lazy"
-                        class="w-full h-full object-cover card-zoom-img opacity-90 group-hover:opacity-100"
-                      />
-                      <div class="absolute inset-0 bg-[#102A56]/30 group-hover:bg-[#102A56]/20 transition-colors flex items-center justify-center">
-                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full mbb-testimonial-play flex items-center justify-center group-hover:scale-110 transition-transform">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 ml-0.5" aria-hidden="true">
-                            <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path>
-                          </svg>
-                        </div>
-                      </div>
-                      <div class="absolute bottom-3 left-3">
-                        <span class="mbb-testimonial-badge">Watch Story</span>
-                      </div>
-                    </div>
-                    <div class="p-6 space-y-2.5">
-                      <span class="text-xs font-semibold uppercase tracking-wider mbb-text-azure block">Relationship Mastery &amp; Energetic Resonance</span>
-                      <h3 class="mbb-serif mbb-testimonial-headline text-lg sm:text-xl text-white leading-snug transition-colors">"I Manifested The Exact Friend I Wanted"</h3>
-                      <p class="text-xs sm:text-sm mbb-text-soft italic leading-relaxed line-clamp-3">"When you understand that who enters your life mirrors what you internally accept and project, everything clicks. Aligning my beliefs attracted the authentic connection I had been longing for."</p>
-                    </div>
-                  </div>
-                  <div class="px-6 pb-6 pt-0 text-xs mbb-text-gold font-semibold flex items-center gap-1.5">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true">
-                      <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path>
-                    </svg>
-                    <span>Click to play video reflection</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Story 3 -->
-              <div class="h-full">
-                <div
-                  role="button"
-                  tabindex="0"
-                  class="group mbb-testimonial-card"
-                  aria-label="Watch testimonial video: The Heavy Cloud Has Lifted Completely"
-                  data-video-src="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES-2.mp4"
-                  data-video-poster="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES-2.jpg"
-                  data-video-theme="Subconscious Healing &amp; Emotional Renewal"
-                  data-video-headline="The Heavy Cloud Has Lifted Completely"
-                  data-video-quote="I lived with chronic heaviness and self-doubt for so long that I thought it was just who I was. Working on the subconscious patterns broke the loop. Life feels clear, peaceful, and full of light."
-                  data-video-participant="Client Transformation Story"
-                >
-                  <div>
-                    <div class="relative aspect-video bg-black overflow-hidden">
-                      <img
-                        src="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES-2.jpg"
-                        alt="Thumbnail of The Heavy Cloud Has Lifted Completely"
-                        loading="lazy"
-                        class="w-full h-full object-cover card-zoom-img opacity-90 group-hover:opacity-100"
-                      />
-                      <div class="absolute inset-0 bg-[#102A56]/30 group-hover:bg-[#102A56]/20 transition-colors flex items-center justify-center">
-                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full mbb-testimonial-play flex items-center justify-center group-hover:scale-110 transition-transform">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 ml-0.5" aria-hidden="true">
-                            <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path>
-                          </svg>
-                        </div>
-                      </div>
-                      <div class="absolute bottom-3 left-3">
-                        <span class="mbb-testimonial-badge">Watch Story</span>
-                      </div>
-                    </div>
-                    <div class="p-6 space-y-2.5">
-                      <span class="text-xs font-semibold uppercase tracking-wider mbb-text-azure block">Subconscious Healing &amp; Emotional Renewal</span>
-                      <h3 class="mbb-serif mbb-testimonial-headline text-lg sm:text-xl text-white leading-snug transition-colors">"The Heavy Cloud Has Lifted Completely"</h3>
-                      <p class="text-xs sm:text-sm mbb-text-soft italic leading-relaxed line-clamp-3">"I lived with chronic heaviness and self-doubt for so long that I thought it was just who I was. Working on the subconscious patterns broke the loop. Life feels clear, peaceful, and full of light."</p>
-                    </div>
-                  </div>
-                  <div class="px-6 pb-6 pt-0 text-xs mbb-text-gold font-semibold flex items-center gap-1.5">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true">
-                      <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path>
-                    </svg>
-                    <span>Click to play video reflection</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Story 4 (toggled via View All 4 Stories) -->
-              <div id="story-4-card" class="h-full hidden">
-                <div
-                  role="button"
-                  tabindex="0"
-                  class="group mbb-testimonial-card"
-                  aria-label="Watch testimonial video: Overthinking Has Decreased Significantly"
-                  data-video-src="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES-3.mp4"
-                  data-video-poster="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES-3.jpg"
-                  data-video-theme="Mind Training &amp; Calming Inner Dialogue"
-                  data-video-headline="Overthinking Has Decreased Significantly"
-                  data-video-quote="My mind used to race endlessly with scenarios and fears. Learning Raagesh's method gave me the internal pause button. The calm clarity I have now is priceless."
-                  data-video-participant="Client Transformation Story"
-                >
-                  <div>
-                    <div class="relative aspect-video bg-black overflow-hidden">
-                      <img
-                        src="/assets/Videos/RAAGESH-AMBATTU-SUCCESS-STORIES-3.jpg"
-                        alt="Thumbnail of Overthinking Has Decreased Significantly"
-                        loading="lazy"
-                        class="w-full h-full object-cover card-zoom-img opacity-90 group-hover:opacity-100"
-                      />
-                      <div class="absolute inset-0 bg-[#102A56]/30 group-hover:bg-[#102A56]/20 transition-colors flex items-center justify-center">
-                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full mbb-testimonial-play flex items-center justify-center group-hover:scale-110 transition-transform">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 ml-0.5" aria-hidden="true">
-                            <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path>
-                          </svg>
-                        </div>
-                      </div>
-                      <div class="absolute bottom-3 left-3">
-                        <span class="mbb-testimonial-badge">Watch Story</span>
-                      </div>
-                    </div>
-                    <div class="p-6 space-y-2.5">
-                      <span class="text-xs font-semibold uppercase tracking-wider mbb-text-azure block">Mind Training &amp; Calming Inner Dialogue</span>
-                      <h3 class="mbb-serif mbb-testimonial-headline text-lg sm:text-xl text-white leading-snug transition-colors">"Overthinking Has Decreased Significantly"</h3>
-                      <p class="text-xs sm:text-sm mbb-text-soft italic leading-relaxed line-clamp-3">"My mind used to race endlessly with scenarios and fears. Learning Raagesh's method gave me the internal pause button. The calm clarity I have now is priceless."</p>
-                    </div>
-                  </div>
-                  <div class="px-6 pb-6 pt-0 text-xs mbb-text-gold font-semibold flex items-center gap-1.5">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true">
-                      <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path>
-                    </svg>
-                    <span>Click to play video reflection</span>
-                  </div>
-                </div>
+              <div class="mbb-carousel-dots" role="tablist" aria-label="Choose a testimonial">
+                <button type="button" class="mbb-carousel-dot is-active" data-mbb-carousel-dot="0" aria-label="Go to testimonial 1" aria-current="true"></button>
+                <button type="button" class="mbb-carousel-dot" data-mbb-carousel-dot="1" aria-label="Go to testimonial 2" aria-current="false"></button>
+                <button type="button" class="mbb-carousel-dot" data-mbb-carousel-dot="2" aria-label="Go to testimonial 3" aria-current="false"></button>
+                <button type="button" class="mbb-carousel-dot" data-mbb-carousel-dot="3" aria-label="Go to testimonial 4" aria-current="false"></button>
+                <button type="button" class="mbb-carousel-dot" data-mbb-carousel-dot="4" aria-label="Go to testimonial 5" aria-current="false"></button>
               </div>
             </div>
 
@@ -1420,7 +1320,6 @@
     </script>
     <script type="module" src="/js/main.js"></script>
     <script type="module" src="/js/scroll-reveal.js"></script>
-    <script type="module" src="/js/video-modal.js"></script>
     <script type="module" src="/events/manifestation-blueprint-bootcamp/bootcamp.js"></script>
   </body>
 </html>
