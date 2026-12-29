@@ -18,7 +18,7 @@ function getEventConfig() {
     eventSlug: 'manifestation-blueprint-bootcamp',
     eventTitle: 'Manifestation Blueprint Bootcamp',
     eventDate: 'Sunday, January 3, 2027',
-    eventTime: '7:00 PM–9:00 PM IST',
+    eventTime: '8:00 PM–9:30 PM IST',
     language: 'Malayalam',
     thankYouUrl: THANK_YOU_URL,
   };
@@ -274,21 +274,39 @@ export function initBootcampPage() {
     updateUI(0);
   }
 
-  // 4b. WhatsApp Client Testimonials Mobile Slider Pagination Dots
+  // 4b. WhatsApp Client Testimonials Mobile Slider Controls + Lightbox Viewer
   const waTrack = document.getElementById('mbb-wa-track');
   const waDots = Array.from(document.querySelectorAll('[data-mbb-wa-dot]'));
   const waCards = waTrack ? Array.from(waTrack.querySelectorAll('.mbb-wa-card')) : [];
+  const waPrevBtn = document.getElementById('mbb-wa-prev');
+  const waNextBtn = document.getElementById('mbb-wa-next');
+  const waCounter = document.getElementById('mbb-wa-counter');
 
-  if (waTrack && waCards.length > 0 && waDots.length > 0) {
+  if (waTrack && waCards.length > 0) {
     let waRafId = 0;
+    let waActiveIdx = 0;
 
     const setWaActiveDot = (idx) => {
       const clamped = Math.max(0, Math.min(waCards.length - 1, idx));
+      waActiveIdx = clamped;
       waDots.forEach((dot, i) => {
         const isCurrent = i === clamped;
         dot.classList.toggle('is-active', isCurrent);
         dot.setAttribute('aria-current', isCurrent ? 'true' : 'false');
       });
+      if (waCounter) {
+        waCounter.textContent = `${clamped + 1} / ${waCards.length}`;
+      }
+      if (waPrevBtn) waPrevBtn.disabled = clamped <= 0;
+      if (waNextBtn) waNextBtn.disabled = clamped >= waCards.length - 1;
+    };
+
+    const scrollToWaCard = (idx) => {
+      const clamped = Math.max(0, Math.min(waCards.length - 1, idx));
+      if (waCards[clamped]) {
+        waTrack.scrollTo({ left: waCards[clamped].offsetLeft, behavior: 'smooth' });
+        setWaActiveDot(clamped);
+      }
     };
 
     const syncWaDots = () => {
@@ -315,14 +333,105 @@ export function initBootcampPage() {
       { passive: true }
     );
 
+    if (waPrevBtn) {
+      waPrevBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        scrollToWaCard(waActiveIdx - 1);
+      });
+    }
+
+    if (waNextBtn) {
+      waNextBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        scrollToWaCard(waActiveIdx + 1);
+      });
+    }
+
     waDots.forEach((dot) => {
       dot.addEventListener('click', () => {
         const idx = Number(dot.getAttribute('data-mbb-wa-dot') || 0);
-        if (waCards[idx]) {
-          waTrack.scrollTo({ left: waCards[idx].offsetLeft, behavior: 'smooth' });
-          setWaActiveDot(idx);
-        }
+        scrollToWaCard(idx);
       });
+    });
+
+    setWaActiveDot(0);
+  }
+
+  // Lightbox viewer for full-size reading of WhatsApp feedback screenshots
+  const waLightbox = document.getElementById('mbb-wa-lightbox');
+  const waLightboxImg = document.getElementById('mbb-wa-lightbox-img');
+  const waLightboxCaption = document.getElementById('mbb-wa-lightbox-caption');
+  const waLightboxClose = document.getElementById('mbb-wa-lightbox-close');
+  const waLightboxPrev = document.getElementById('mbb-wa-lightbox-prev');
+  const waLightboxNext = document.getElementById('mbb-wa-lightbox-next');
+  const waZoomTriggers = Array.from(document.querySelectorAll('[data-wa-zoom-index]'));
+
+  if (waLightbox && waLightboxImg && waZoomTriggers.length > 0) {
+    const waItems = waCards
+      .map((card, i) => {
+        const img = card.querySelector('.mbb-wa-img-frame img');
+        return img
+          ? {
+              src: img.getAttribute('src') || '',
+              alt: img.getAttribute('alt') || `Verified client WhatsApp feedback ${i + 1}`,
+              label: `Verified Client Feedback · Message ${i + 1} of ${waCards.length}`,
+            }
+          : null;
+      })
+      .filter(Boolean);
+
+    let lbIndex = 0;
+    let lastTriggerEl = null;
+
+    const renderLightbox = (idx) => {
+      if (!waItems.length) return;
+      lbIndex = (idx + waItems.length) % waItems.length;
+      const item = waItems[lbIndex];
+      waLightboxImg.src = item.src;
+      waLightboxImg.alt = item.alt;
+      if (waLightboxCaption) waLightboxCaption.textContent = item.label;
+    };
+
+    const openLightbox = (idx, triggerEl) => {
+      lastTriggerEl = triggerEl || null;
+      renderLightbox(idx);
+      waLightbox.classList.add('is-open');
+      waLightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (waLightboxClose) waLightboxClose.focus();
+    };
+
+    const closeLightbox = () => {
+      waLightbox.classList.remove('is-open');
+      waLightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+        lastTriggerEl.focus();
+      }
+    };
+
+    waZoomTriggers.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-wa-zoom-index') || 0);
+        openLightbox(idx, btn);
+      });
+    });
+
+    if (waLightboxClose) waLightboxClose.addEventListener('click', closeLightbox);
+    if (waLightboxPrev) waLightboxPrev.addEventListener('click', () => renderLightbox(lbIndex - 1));
+    if (waLightboxNext) waLightboxNext.addEventListener('click', () => renderLightbox(lbIndex + 1));
+
+    waLightbox.addEventListener('click', (e) => {
+      if (e.target === waLightbox || e.target.hasAttribute('data-wa-lightbox-backdrop')) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!waLightbox.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') renderLightbox(lbIndex - 1);
+      else if (e.key === 'ArrowRight') renderLightbox(lbIndex + 1);
     });
   }
 

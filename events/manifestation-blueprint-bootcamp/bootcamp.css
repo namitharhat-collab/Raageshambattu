@@ -329,24 +329,24 @@
   }
 }
 
-/* Resized Banner Container — balanced dimensions below description, original 3:1 aspect ratio, zero cropping */
+/* Banner Container — balanced dimensions matching explainer video width, original 2170:725 (~3:1) aspect ratio, zero cropping */
 .mbb-banner-frame {
   width: 100%;
-  max-width: 440px;
-  border-radius: 0.9rem;
+  max-width: 620px;
+  border-radius: 0.95rem;
   overflow: hidden;
-  border: 1px solid rgba(230, 184, 76, 0.36);
+  border: 1px solid rgba(230, 184, 76, 0.4);
   background: #071228;
   box-shadow:
-    0 14px 32px rgba(2, 6, 18, 0.45),
-    0 0 0 1px rgba(112, 189, 255, 0.14);
+    0 16px 36px rgba(2, 6, 18, 0.48),
+    0 0 0 1px rgba(112, 189, 255, 0.16);
 }
 
 .mbb-banner-frame img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 1;
+  aspect-ratio: 2170 / 725;
   object-fit: contain;
 }
 
@@ -1260,13 +1260,93 @@
   line-height: 1.68;
 }
 
-/* Scoped WhatsApp Client Testimonials Section (Desktop masonry grid + Mobile swipe slider) */
+/* ==========================================================================
+   Scoped WhatsApp Client Feedback Section
+   Cohesive dark-navy & gold theme with refined WhatsApp-inspired card chrome,
+   balanced responsive masonry grid (desktop/tablet), swipe slider (mobile),
+   and full-resolution accessible lightbox viewer.
+   ========================================================================== */
 .mbb-sec-whatsapp {
   background:
-    radial-gradient(ellipse 60% 45% at 15% 20%, rgba(37, 211, 102, 0.08), transparent 65%),
-    radial-gradient(ellipse 55% 45% at 85% 80%, rgba(230, 184, 76, 0.09), transparent 65%),
-    linear-gradient(180deg, #0b1b3a 0%, #0e2249 100%);
+    radial-gradient(ellipse 55% 42% at 14% 18%, rgba(37, 211, 102, 0.09), transparent 65%),
+    radial-gradient(ellipse 52% 45% at 86% 80%, rgba(230, 184, 76, 0.1), transparent 65%),
+    linear-gradient(180deg, #0b1b3a 0%, #0d2044 52%, #0e2249 100%);
   border-bottom: 1px solid rgba(112, 189, 255, 0.16);
+}
+
+.mbb-wa-ambient {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(80px);
+  opacity: 0.4;
+}
+
+.mbb-wa-ambient--left {
+  width: 20rem;
+  height: 20rem;
+  top: 6rem;
+  left: -7rem;
+  background: rgba(37, 211, 102, 0.14);
+}
+
+.mbb-wa-ambient--right {
+  width: 24rem;
+  height: 24rem;
+  bottom: 3rem;
+  right: -8rem;
+  background: rgba(230, 184, 76, 0.12);
+}
+
+.mbb-wa-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .mbb-wa-section-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.mbb-wa-trust-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.05rem;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, rgba(16, 48, 56, 0.85) 0%, rgba(12, 29, 60, 0.92) 100%);
+  border: 1px solid rgba(37, 211, 102, 0.34);
+  box-shadow:
+    0 12px 28px rgba(2, 8, 22, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  align-self: flex-start;
+}
+
+@media (min-width: 1024px) {
+  .mbb-wa-trust-badge {
+    align-self: flex-end;
+  }
+}
+
+.mbb-wa-trust-icon {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(37, 211, 102, 0.15);
+  border: 1px solid rgba(37, 211, 102, 0.36);
+  color: #5ce897;
+  flex-shrink: 0;
+}
+
+.mbb-wa-trust-sub {
+  color: #8eeab3;
 }
 
 .mbb-wa-dot {
@@ -1285,7 +1365,7 @@
   overflow: hidden;
 }
 
-/* Mobile-first: horizontal swipe slider showing 1 card + next card preview */
+/* Mobile-first: smooth horizontal swipe carousel showing 1 card + peek of next card */
 .mbb-wa-grid {
   position: relative;
   display: flex;
@@ -1296,61 +1376,155 @@
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding: 0.25rem 0 0.75rem;
+  padding: 0.35rem 0 0.75rem;
 }
 
 .mbb-wa-grid::-webkit-scrollbar {
   display: none;
 }
 
+/* WhatsApp-style testimonial card matching the navy/gold theme */
 .mbb-wa-card {
-  flex: 0 0 85%;
+  position: relative;
+  flex: 0 0 86%;
   min-width: 0;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  border-radius: 1.25rem;
-  background: linear-gradient(160deg, rgba(20, 46, 94, 0.9) 0%, rgba(10, 25, 56, 0.97) 100%);
+  border-radius: 1.35rem;
+  background: linear-gradient(165deg, rgba(16, 39, 78, 0.94) 0%, rgba(10, 23, 52, 0.98) 100%);
   border: 1px solid rgba(112, 189, 255, 0.22);
-  padding: 0.85rem;
+  overflow: hidden;
   box-shadow:
-    0 18px 40px rgba(2, 7, 20, 0.45),
+    0 20px 44px rgba(2, 7, 20, 0.48),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.mbb-wa-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(37, 211, 102, 0.85) 0%, rgba(230, 184, 76, 0.72) 55%, rgba(112, 189, 255, 0.75) 100%);
+  opacity: 0.8;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .mbb-wa-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: rgba(37, 211, 102, 0.48);
-  box-shadow: 0 22px 46px rgba(2, 7, 20, 0.58);
+  box-shadow:
+    0 26px 54px rgba(2, 7, 20, 0.62),
+    0 0 0 1px rgba(230, 184, 76, 0.16);
 }
 
+.mbb-wa-card:hover::before {
+  opacity: 1;
+}
+
+/* WhatsApp chat header chrome */
 .mbb-wa-card-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.65rem;
-  padding: 0 0.15rem;
+  gap: 0.65rem;
+  padding: 0.85rem 0.95rem 0.72rem;
+  background: linear-gradient(90deg, rgba(11, 52, 52, 0.72) 0%, rgba(13, 33, 68, 0.85) 100%);
+  border-bottom: 1px solid rgba(37, 211, 102, 0.18);
 }
 
-.mbb-wa-pill {
+.mbb-wa-sender {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.mbb-wa-avatar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.26rem 0.7rem;
-  border-radius: 9999px;
-  background: rgba(37, 211, 102, 0.14);
-  border: 1px solid rgba(37, 211, 102, 0.34);
-  color: #6ee7a0;
-  font-size: 0.7rem;
+  justify-content: center;
+  background: rgba(37, 211, 102, 0.16);
+  border: 1px solid rgba(37, 211, 102, 0.4);
+  color: #5ee997;
+  flex-shrink: 0;
+}
+
+.mbb-wa-sender-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: left;
+}
+
+.mbb-wa-sender-title {
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  color: #f4f8ff;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mbb-wa-sender-sub {
+  font-size: 0.66rem;
+  font-weight: 500;
+  color: #8eeab3;
+  line-height: 1.25;
+  margin-top: 0.08rem;
+}
+
+.mbb-wa-verified-check {
+  color: #53bdeb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0.25rem;
+  border-radius: 9999px;
+  background: rgba(83, 189, 235, 0.12);
+}
+
+/* Interactive screenshot viewport with subtle WhatsApp-style dot wallpaper */
+.mbb-wa-img-btn {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  background:
+    radial-gradient(rgba(37, 211, 102, 0.07) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(226, 221, 211, 0.14) 0%, rgba(16, 36, 68, 0.22) 100%);
+  background-size: 14px 14px, 100% 100%;
+  border: 0;
+  cursor: zoom-in;
+  text-align: left;
+  transition: background-color 0.25s ease;
+}
+
+.mbb-wa-img-btn:focus-visible {
+  outline: 2px solid #f6d983;
+  outline-offset: -3px;
 }
 
 .mbb-wa-img-frame {
-  border-radius: 0.9rem;
+  border-radius: 0.85rem;
   overflow: hidden;
   background: #efeae2;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 24px rgba(3, 9, 24, 0.34);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.mbb-wa-card:hover .mbb-wa-img-frame {
+  transform: scale(1.012);
+  box-shadow: 0 14px 30px rgba(3, 9, 24, 0.44);
 }
 
 .mbb-wa-img-frame img {
@@ -1360,12 +1534,105 @@
   object-fit: contain;
 }
 
+/* Card footer strip */
+.mbb-wa-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.65rem 0.95rem 0.78rem;
+  border-top: 1px solid rgba(112, 189, 255, 0.14);
+  background: rgba(8, 20, 44, 0.68);
+}
+
+.mbb-wa-foot-note {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--mbb-text-muted);
+  letter-spacing: 0.02em;
+}
+
+.mbb-wa-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(230, 184, 76, 0.35);
+  background: rgba(230, 184, 76, 0.11);
+  color: #f6d983;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.mbb-wa-expand-btn:hover {
+  background: rgba(230, 184, 76, 0.22);
+  border-color: #f6d983;
+  color: #ffffff;
+}
+
+.mbb-wa-expand-btn:focus-visible {
+  outline: 2px solid #f6d983;
+  outline-offset: 2px;
+}
+
+/* Mobile slider controls */
+.mbb-wa-mobile-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+}
+
+.mbb-wa-nav-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 35, 72, 0.92);
+  border: 1px solid rgba(37, 211, 102, 0.42);
+  color: #6ee7a0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.mbb-wa-nav-btn:hover:not(:disabled) {
+  background: rgba(37, 211, 102, 0.16);
+  border-color: #5ee997;
+}
+
+.mbb-wa-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.mbb-wa-dots-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
 .mbb-wa-dots {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1.1rem;
+  gap: 0.45rem;
+}
+
+.mbb-wa-counter {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--mbb-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 @media (min-width: 768px) {
@@ -1374,7 +1641,7 @@
     columns: 2;
     column-gap: 1.5rem;
     overflow: visible;
-    padding: 0;
+    padding: 0.2rem 0 0;
   }
   .mbb-wa-card {
     display: inline-block;
@@ -1383,7 +1650,7 @@
     -webkit-column-break-inside: avoid;
     margin-bottom: 1.5rem;
   }
-  .mbb-wa-dots {
+  .mbb-wa-mobile-nav {
     display: none;
   }
 }
@@ -1395,11 +1662,155 @@
   }
 }
 
+/* Full-Size WhatsApp Lightbox Viewer */
+.mbb-wa-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+
+.mbb-wa-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mbb-wa-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 10, 24, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.mbb-wa-lightbox-dialog {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 680px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: #0c1f42;
+  border: 1px solid rgba(37, 211, 102, 0.4);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72);
+}
+
+.mbb-wa-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: linear-gradient(90deg, rgba(11, 52, 52, 0.9) 0%, rgba(13, 33, 68, 0.95) 100%);
+  border-bottom: 1px solid rgba(37, 211, 102, 0.24);
+}
+
+.mbb-wa-lightbox-close {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f4f8ff;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.mbb-wa-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(246, 217, 131, 0.6);
+}
+
+.mbb-wa-lightbox-body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 3.25rem;
+  overflow-y: auto;
+  background:
+    radial-gradient(rgba(37, 211, 102, 0.08) 1px, transparent 1px),
+    #08142b;
+  background-size: 16px 16px;
+}
+
+.mbb-wa-lightbox-img-wrap {
+  max-width: 100%;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  background: #efeae2;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52);
+}
+
+.mbb-wa-lightbox-img-wrap img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 76vh;
+  height: auto;
+  object-fit: contain;
+}
+
+.mbb-wa-lb-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 35, 72, 0.92);
+  border: 1px solid rgba(230, 184, 76, 0.45);
+  color: #f6d983;
+  cursor: pointer;
+  z-index: 3;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.mbb-wa-lb-arrow:hover {
+  background: rgba(230, 184, 76, 0.2);
+  border-color: #f6d983;
+}
+
+.mbb-wa-lb-arrow--prev { left: 0.65rem; }
+.mbb-wa-lb-arrow--next { right: 0.65rem; }
+
+@media (max-width: 639px) {
+  .mbb-wa-lightbox-body {
+    padding: 0.75rem 2.75rem;
+  }
+  .mbb-wa-lb-arrow {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+  .mbb-wa-lb-arrow--prev { left: 0.35rem; }
+  .mbb-wa-lb-arrow--next { right: 0.35rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mbb-wa-grid {
     scroll-behavior: auto;
   }
-  .mbb-wa-card {
+  .mbb-wa-card,
+  .mbb-wa-img-frame,
+  .mbb-wa-lightbox {
     transition: none !important;
   }
 }
