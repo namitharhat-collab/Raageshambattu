@@ -17,7 +17,7 @@ function getEventConfig() {
     eventId: 'ev-manifestat-5f4aa4',
     eventSlug: 'manifestation-blueprint-bootcamp',
     eventTitle: 'Manifestation Blueprint Bootcamp',
-    eventDate: 'Sunday, January 3, 2027',
+    eventDate: 'Wednesday, January 6, 2027',
     eventTime: '8:00 PM–9:30 PM IST',
     language: 'Malayalam',
     thankYouUrl: THANK_YOU_URL,
